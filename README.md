@@ -2,6 +2,8 @@
 
 ## 12.24 更新
 
+**[V1sr 头壳修复方法与完整复现步骤](./tools/V1sr-头壳修复方法.md)** · [修复脚本](./tools/repair_v1sr.py) · [修复专用依赖](./tools/requirements-v1sr.txt) · [坐标转换与验收](./MAP-CHECK.md)
+
 [V1sr 单头修复](https://deeps-touch.github.io/splat-atlas/#work/saki-v1sr) · [V1s 单头](https://deeps-touch.github.io/splat-atlas/#work/saki-head) · [V1s 保留房间](https://deeps-touch.github.io/splat-atlas/#work/saki-room) · [四份 PLY 下载](https://github.com/Deeps-Touch/splat-atlas/releases/tag/models-1224)
 
 共 38 件作品：4 个高斯场景、21 张完整 360° 全景和 13 张平面照片或局部全景。元数据来自图片 EXIF 和作者提供的模型坐标与时间，地点是粗略区域标签。保留原始 JPG，卡片和浏览采用独立 WebP。非 2:1 的局部全景、普通照片和小行星截图按平面呈现，避免强行拉伸。查看器下载菜单提供原件及可用的网页模型。箭头和方向键切换作品，丰川祥子三个版本的顶部按钮可对齐视角。移动端可捏合放大平面照片。
