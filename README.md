@@ -1,0 +1,52 @@
+# 浮光图册 · Splat Atlas
+
+[作品集](https://deeps-touch.github.io/splat-atlas/)　·　[12.23 八宝粥](https://deeps-touch.github.io/splat-atlas/#work/1223-babaozhou)　·　[空间地图](https://deeps-touch.github.io/splat-atlas/#map)
+
+纯静态站，一个图册，多个作品直达链接。首页只读目录和封面、动态预览；进入场景才下载模型。无账号、无上传接口、无服务器数据库。电脑默认高清，窄屏、触控设备或省流模式默认轻量。点击右上角画质可重载另一个版本。
+
+## 在本地运行
+
+在项目根目录运行 `python -m http.server 8080 --bind 127.0.0.1`，打开 `http://127.0.0.1:8080/`。请使用 HTTP，不要双击 HTML。网站本身不要求 Node.js 或构建过程。三维需要现代浏览器及 WebGL 2；模型不可用时可看预览。场景里拖动旋转、右键平移、滚轮缩放、双指触控，R 复位，F 全屏。全景视频默认静音，使用右上方播放器控件开声。
+
+## 建立私有媒体库
+
+准备 Python 3.10+，运行 `python -m pip install -r tools/requirements.txt`。用全新的输出文件夹，避免把旧媒体一起带走。示例：
+
+```powershell
+python tools/index_library.py "D:\精选素材" "D:\本地图库" --gps --paths
+```
+
+在网页点“本地图册”，选择生成的整个文件夹。浏览器仅在内存中读取目录和选中的媒体，不会向本站上传。刷新后恢复公开作品；本地图册不能直接分享。地图底图会向 OpenStreetMap 请求相应区域的瓦片，外链素材仍从其来源加载。`--gps` 读取照片的 EXIF 经纬度，`--paths` 保留源文件绝对路径，仅限自己本地使用。两者默认关闭。图片重新编码为 WebP、单独生成小图，普通图最大边 1920，全景 4096。视频按原样复制，如安装了 FFmpeg 会提取封面。浏览器兼容性以 H.264/AAC MP4 为佳。视频中的私密元数据需自行清理。
+
+支持 JPG / PNG / WebP、MP4 / WebM、`.360.jpg` 全景照片、`.360.mp4` 全景视频、标准 3DGS 二进制 PLY / SPLAT / SPZ / KSPLAT；`.url` 文件内写 `URL=https://...` 可指向哔哩哔哩等。全景素材需 2:1 等距柱状投影。为 `park.ply` 配 `park.cover.jpg`、`park.preview.mp4`、`park.ply.json`，可自定义封面、循环预览和作品信息。每个项目使用不同的文件名。索引器在相同来源路径下保持编号稳定，重跑会更新输出清单；不会删除已不再索引的旧文件。
+
+```json
+{
+  "title":"公园小径", "date":"2026-12-23", "place":"示例公园",
+  "location":[30.6,114.3], "path":[[30.6,114.3],[30.601,114.302]],
+  "series":"街景", "description":"从入口走到湖边。",
+  "up":[0,0,1], "target":[0,0,0], "views":[{"name":"入口","eye":[2,3,1]}],
+  "original":"https://example.com/replace-with-share-link"
+}
+```
+
+示例坐标仅演示格式，实际填 WGS84 **纬度、经度**。不填位置则归入未定位。`path` 是可选的可点击路线，需配 `location` 作为入口；街道分段可分成多项，每段各有链接。`original` 是自愿分享的网盘或原件链接。定位点靠近时合并，放大或点击聚合标记展开。模型未提供相机时按包围盒推算，离群点可能让作品显得很小，建议手工配置 `views`。可按需指定 `fov` 和近裁切距离相对目标距离的比率 `clip`。
+
+## 增加公开作品
+
+1. 只把打算公开的素材放到新目录，不要复制整个私有库。运行索引器，不加 `--gps` 和 `--paths`，检查手工提供的坐标和链接。复制所选 `media/<id>` 到本站 `media/`，把对应作品对象加入根目录 `catalog.json` 的 `items`，不覆盖已有条目。排在第一的作品在首页精选展示；每项 `id` 唯一且固定，建议英文和短横线。
+2. `type` 可用 `splat`、`photo`、`video`、`pano`、`pano-video`、`link`。`src` 是模型、图片、视频或外部播放页；`cover`、`thumbnail`、`preview`、`lite` 分别是封面、小图、预览视频和轻量模型。`src` 和 `lite` 也可填带正确扩展名、允许本域跨域访问的 HTTPS 文件直链。普通网盘分享页填 `original`，不能代替模型直链。
+3. 本地验证后，将改动推送到 `main`。GitHub Pages 从根目录发布，无需每件作品单独建仓。URL 为 `#work/作品id`，哈希路由刷新不需要重写规则。哈希不会传给社交平台的抓取器，分享卡片共用首页封面。
+
+单独转换：`python tools/convert.py scene.ply media/example --limit 218000`。要求标准浮点小端 3DGS 属性、对数尺度、logit 不透明度、wxyz 旋转。输出每点 32 字节，使用 DC 颜色、量化旋转与透明度，省略高阶球谐，非无损归档。可用 `--focus X Y Z --radius R` 给主体周围更多轻量点预算。首个作品来自修复版「1223_3DGS_八宝粥.ply」，高清 489,975 点，轻量 218,000 点，预览为 144 帧循环。请把训练工程和原始 PLY 保存在站外。
+
+首页的四个镜头按 `views` 中的图片生成，点开即可到该视角。链接末尾加 `?view=2` 表示第三个镜头（从 0 起算）。进入作品后点分享，会把当前相机位置与目标点写为 `?pose=`，允许朋友看到同一个观察方向。画幅会随对方屏幕调整。
+
+## 扩容与来源
+
+GitHub Pages 发布站点上限 1 GB，每月软流量限制 100 GB；常规 Git 单文件大于 100 MiB 会被拒绝。先采用小图、短预览和按需下载。作品增多后优先将模型、全景和视频迁到支持 CORS 的对象存储/CDN；按年份或区域分清单，按地图视口加载；大街景分段或另配支持流式 LOD 的引擎。当前版本为单清单、单模型整包加载，不是无限容量的云存储。底图使用量变大时依瓦片政策切换商业或自托管服务。
+
+- [GitHub Pages 配额](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) · [Git 文件限制](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+- 交互参考：[PLPro-A](https://github.com/Deeps-Touch/3DGS-PLPro-A)、[Scaniverse](https://scaniverse.com/map)、[SuperSplat](https://superspl.at/)。本项目的页面、数据与控制逻辑独立编写。
+- 本地依赖：[Spark 2.4.0](https://sparkjs.dev/)、[Three.js 0.184.0](https://threejs.org/)、[Leaflet 1.9.4](https://leafletjs.com/)、[MarkerCluster 1.5.3](https://github.com/Leaflet/Leaflet.markercluster)、[Lucide 0.468.0](https://lucide.dev/)，许可见 `vendor/*-LICENSE.txt`。
+- 底图 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，遵循[瓦片使用政策](https://operations.osmfoundation.org/policies/tiles/)。网络不可用时仅展示 [Natural Earth 1:110m 陆地轮廓](https://www.naturalearthdata.com/)和已有定位点。

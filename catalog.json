@@ -1,0 +1,16 @@
+{
+  "version":1,
+  "items":[{
+    "id":"1223-babaozhou", "title":"八宝粥", "date":"2026-12-23", "type":"splat",
+    "series":"桌面静物", "description":"12.23 高斯测试 · 一罐桂圆莲子八宝粥、白色键盘和红黑桌垫。换个角度，看看这张桌子上的细节。",
+    "cover":"media/1223/cover.webp", "thumbnail":"media/1223/side.webp", "preview":"media/1223/preview.mp4",
+    "src":"media/1223/full.splat", "lite":"media/1223/lite.splat", "count":489975, "liteCount":218000,
+    "location":null, "up":[0.0678,-0.99584,-0.05864],"target":[0.07499,-0.49308,0.08563],"fov":45,"clip":0.15,
+    "views":[
+      {"name":"正面","eye":[0.22075,-1.02795,1.60325],"image":"media/1223/front.webp"},
+      {"name":"侧面","eye":[1.09793,-1.5272,0.70818],"image":"media/1223/side.webp"},
+      {"name":"俯视","eye":[0.27867,-2.01924,0.95547],"image":"media/1223/above.webp"},
+      {"name":"特写","eye":[0.16498,-0.97682,0.93261],"target":[0.08176,-0.62968,0.07105],"image":"media/1223/detail.webp"}
+    ]
+  }]
+}
