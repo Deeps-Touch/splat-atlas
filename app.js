@@ -11,6 +11,16 @@ const num=count=>String(count).padStart(2,'0');
 const isLocated=item=>Array.isArray(item.location)&&item.location.length===2&&item.location.every(Number.isFinite)&&Math.abs(item.location[0])<=90&&Math.abs(item.location[1])<=180;
 const safeURL=value=>{try{const url=new URL(value,location.href);return ['https:','http:'].includes(url.protocol)?url.href:''}catch{return ''}};
 let items=[],published=[],localFiles=null,urls=new Map(),layout='grid',query='',kind='',cleanup=()=>{},toastTimer,previous='#gallery';
+let year='',featured=0,mapState=null,libraryScroll=0;
+const fullTitle=item=>[item.title,item.variant].filter(Boolean).join(' · ');
+const stamp=item=>[item.date?.replaceAll('-','.'),item.time].filter(Boolean).join(' ');
+const sizeLabel=bytes=>bytes?' · '+(bytes/1e6).toFixed(1)+' MB':'';
+function downloadLinks(item){
+  if(item.type==='link')return '';
+  const anchor=(url,label,filename,bytes,release=false)=>url?`<a href="${esc(media(url))}" download="${esc(filename)}" ${release?'target="_blank" rel="noopener"':''}>${icon('download')}<span>${label}${sizeLabel(bytes)}</span></a>`:'';
+  if(item.type==='splat')return anchor(item.ply,'原始 PLY',item.filename,item.bytes,true)+anchor(item.src,'网页模型',fullTitle(item)+'.'+item.src.split('.').pop(),item.count*32)+anchor(item.lite,'轻量模型',fullTitle(item)+'-lite.splat',item.liteCount*32);
+  return anchor(item.download||item.src,item.download?'原始 JPG':'下载文件',item.filename||item.src.split('/').pop(),item.bytes);
+}
 function media(value){
   if(!value)return '';
   if(!localFiles||/^https?:\/\//i.test(value))return safeURL(value);
@@ -27,7 +37,7 @@ function validate(data){
 function header(map=false){return `<header><div class="wrap bar"><a href="#gallery" class="brand"><img src="mark.svg" alt=""><strong>浮光图册</strong><small>SPLAT ATLAS</small></a>
   <nav><a href="#gallery" class="${map?'':'active'}">${icon('layout-grid')}作品集</a><a href="#map" class="${map?'active':''}">${icon('map')}空间地图</a></nav>
   <div class="actions"><button id="library" title="${localFiles?'切回公开图册':'选择带有 catalog.json 的本地文件夹，仅在此设备读取'}">${icon(localFiles?'globe':'folder-open')}<span>${localFiles?'公开图册':'本地图册'}</span></button><input type="file" webkitdirectory multiple hidden id="folder"><a class="git" title="GitHub 源码" aria-label="GitHub 源码" href="https://github.com/Deeps-Touch/splat-atlas" target="_blank" rel="noopener">${icon('github')}</a></div></div></header>`}
-function switchLibrary(next,files){cleanup();for(const url of urls.values())URL.revokeObjectURL(url);urls.clear();items=next;localFiles=files;query=kind='';route()}
+function switchLibrary(next,files){cleanup();for(const url of urls.values())URL.revokeObjectURL(url);urls.clear();items=next;localFiles=files;query=kind=year='';featured=libraryScroll=0;mapState=null;route()}
 function bindHeader(){
   el('library').onclick=()=>localFiles?switchLibrary(published,null):el('folder').click();
   el('folder').onchange=async event=>{try{
@@ -45,21 +55,32 @@ async function share(item,live){
   try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:item.title+' · 浮光图册',url});else{await navigator.clipboard.writeText(url);notify('作品链接已复制')}}catch(error){if(error.name!=='AbortError')window.prompt('复制作品链接',url)}
 }
 function picture(item,path=item.thumbnail||item.cover){return media(path)?`<img loading="lazy" src="${esc(media(path))}" alt="${esc(item.title)}">`:`<span class="placeholder">${icon(glyphs[item.type])}</span>`}
-function filtered(){return items.filter(item=>(!kind||item.type===kind)&&[item.title,item.series,item.date,item.description,item.place].join(' ').toLowerCase().includes(query.toLowerCase().trim()))}
-function filters(){return `<div class="filters"><label>${icon('search')}<input id="search" type="search" placeholder="搜索作品" value="${esc(query)}" aria-label="搜索作品"></label><select id="kind" aria-label="作品类型"><option value="">全部类型</option>${[...new Set(items.map(item=>item.type))].map(type=>`<option ${kind===type?'selected':''} value="${type}">${labels[type]}</option>`).join('')}</select></div>`}
-function bindFilters(render){el('search').oninput=event=>{query=event.target.value;render()};el('kind').onchange=event=>{kind=event.target.value;render()}}
-function card(item){return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span></div><div class="caption"><div><h3>${esc(item.title)}</h3><small>${esc([item.series,item.date?.replaceAll('-','.')].filter(Boolean).join('　/　'))}</small></div>${icon('arrow-up-right')}</div></a>`}
+function filtered(){return items.filter(item=>(!kind||item.type===kind)&&(!year||item.date?.startsWith(year))&&[fullTitle(item),item.series,item.date,item.time,item.description,item.place,item.filename].join(' ').toLowerCase().includes(query.toLowerCase().trim()))}
+function filters(){
+  const opts=[...new Set(items.map(item=>item.type))].map(type=>`<option ${kind===type?'selected':''} value="${type}">${labels[type]}</option>`).join('');
+  const years=[...new Set(items.map(item=>item.date?.slice(0,4)).filter(Boolean))].sort().reverse().map(value=>`<option ${year===value?'selected':''}>${esc(value)}</option>`).join('');
+  return `<div class="filters"><label>${icon('search')}<input id="search" type="search" placeholder="搜索作品、地点或文件名" value="${esc(query)}" aria-label="搜索作品"></label><select id="kind" aria-label="作品类型"><option value="">全部类型</option>${opts}</select><select id="year" aria-label="拍摄年份"><option value="">全部年份</option>${years}</select></div>`
+}
+function bindFilters(render){el('search').oninput=event=>{query=event.target.value;render()};el('kind').onchange=event=>{kind=event.target.value;render()};el('year').onchange=event=>{year=event.target.value;render()}}
+function card(item){
+  return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${esc(fullTitle(item))}</h3><small>${esc(stamp(item)||item.series)}</small></div>${icon('arrow-up-right')}</div></a>`
+}
 function gallery(){
-  const item=items[0];previous='#gallery';
+  const picks=items.filter(item=>item.type==='splat').slice(0,6);
+  const item=picks[featured]||items[0];previous='#gallery';
   const hero=!item?'':`<section class="hero"><div class="reel">${picture(item,item.cover)}${item.preview?`<video id="film" muted playsinline loop preload="metadata" poster="${esc(media(item.cover))}" src="${esc(media(item.preview))}"></video>`:''}</div><div class="shade"></div>
     <div class="heroText"><div class="kicker"><b></b> 精选作品 <span>/</span> ${esc(item.date?.replaceAll('-','.'))}</div><h1>${esc(item.title)}</h1>
     <div class="sub">${icon(glyphs[item.type])}${labels[item.type]}<em></em>${esc(item.series||'个人作品')}${item.count?`<em></em>${Number(item.count).toLocaleString('en-US')} 点`:''}</div>
     <div class="heroActions"><a class="primary" href="${link(item)}">${item.type==='splat'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
     ${item.preview?`<div class="movie">${button('play','play','播放预览')}<span>动态预览</span><div><i id="progress"></i></div></div>`:''}</section>`;
   root.innerHTML=header()+`<main class="wrap home">${hero}<div class="tools"><h2>${localFiles?'本地作品':'全部作品'} <sup id="number"></sup></h2>${filters()}<div class="switch">${button('grid','layout-grid','网格视图')}${button('list','list','列表视图')}</div></div><div id="cards"></div><footer><span>© Deeps-Touch</span><span>浮光图册　/　SPLAT ATLAS</span></footer></main>`;
-  if(item?.views?.some(view=>view.image)){
-    document.querySelector('.hero').insertAdjacentHTML('afterend',`<section class="angles"><div class="angleLabel"><small>CAMERA INDEX</small><h2>选个角度</h2></div><div class="angleGrid">${item.views.map((view,i)=>view.image?`<a href="${link(item)}?view=${i}" class="angle"><img src="${esc(media(view.image))}" alt=""><div><small>${num(i+1)}</small><strong>${esc(view.name)}</strong></div>${icon('arrow-up-right')}</a>`:'').join('')}</div></section>`);
+  if(picks.length>1){
+    document.querySelector('.hero').insertAdjacentHTML('beforeend',`<div class="filmStrip">${picks.map((entry,i)=>`<button class="${i===featured?'current':''}" data-pick="${i}" aria-label="预览${esc(fullTitle(entry))}">${picture(entry)}<span>${esc(entry.variant||entry.title)}</span></button>`).join('')}</div>`);
+    for(const btn of root.querySelectorAll('[data-pick]'))btn.onclick=()=>{featured=+btn.dataset.pick;cleanup();gallery()};
   }
+  const sections=[['','全部'],['splat','3DGS'],['pano','360° 全景'],['photo','照片']].filter(([type])=>!type||items.some(i=>i.type===type));
+  root.querySelector('.tools').insertAdjacentHTML('afterend',`<div class="facets">${sections.map(([type,label])=>`<button data-kind="${type}">${label}<span>${items.filter(entry=>!type||entry.type===type).length}</span></button>`).join('')}<a href="#map">${icon('map-pinned')}地图浏览</a></div>`);
+  for(const btn of root.querySelectorAll('[data-kind]'))btn.onclick=()=>{el('kind').value=btn.dataset.kind;el('kind').dispatchEvent(new Event('change'))};
   bindHeader();if(el('share'))el('share').onclick=()=>share(item);
   const video=el('film');if(video){
     const sync=()=>{if(!video.isConnected)return;const label=video.paused?'播放预览':'暂停预览';el('play').innerHTML=icon(video.paused?'play':'pause');el('play').title=label;el('play').setAttribute('aria-label',label);draw()};
@@ -69,29 +90,52 @@ function gallery(){
   }
   const render=()=>{
     const results=filtered();el('number').textContent=num(results.length);el('cards').className=layout;
+    for(const btn of root.querySelectorAll('[data-kind]'))btn.classList.toggle('chosen',btn.dataset.kind===kind);
     el('cards').innerHTML=results.map(card).join('')||'<p class="empty">没有匹配的作品</p>';
     for(const mode of ['grid','list']){el(mode).classList.toggle('selected',layout===mode);el(mode).onclick=()=>{layout=mode;render()}}
     for(const clip of el('cards').querySelectorAll('video')){
       const parent=clip.closest('a');parent.onmouseenter=parent.onfocus=()=>{if(!clip.src)clip.src=clip.dataset.src;clip.play().catch(()=>{})};clip.onplaying=()=>clip.classList.add('visible');parent.onmouseleave=parent.onblur=()=>{clip.pause();clip.classList.remove('visible')};
     }draw();
-  };bindFilters(render);render();cleanup=()=>{if(video){video.ontimeupdate=video.onplay=video.onpause=null;video.pause()}for(const clip of root.querySelectorAll('.thumb video'))clip.pause()};
+  };bindFilters(render);render();root.querySelectorAll(".card").forEach(card=>card.onclick=()=>{libraryScroll=scrollY});if(libraryScroll)scrollTo(0,libraryScroll);cleanup=()=>{if(video){video.ontimeupdate=video.onplay=video.onpause=null;video.pause()}for(const clip of root.querySelectorAll('.thumb video'))clip.pause()};
 }
 function viewer(item){
   const splat=item.type==='splat',immersive=splat||item.type.startsWith('pano'),hasMovie=!!media(item.preview);
   let lite=!!item.lite&&(matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true),controller,live,cycle=0;
   document.body.className='viewing';document.title=item.title+' · '+(item.id==='1223-babaozhou'?'12.23 高斯测试':'浮光图册');
   const external=safeURL(item.original||'');
-  root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${previous}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(item.title)}</strong><small>${esc([labels[item.type],item.date].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
+  root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${previous}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(fullTitle(item))}</strong><small>${esc([labels[item.type],stamp(item)].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${item.type!=='link'?button('download','download','下载'):''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
   <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">打开原件链接 ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
+  const downloads=downloadLinks(item),pair=item.pair&&items.find(entry=>entry.id===item.pair);
+  el('details').insertAdjacentHTML('beforeend',`<dl class="metadata"><dt>拍摄时间</dt><dd>${esc(stamp(item)||'未记录')}</dd>${item.filename?`<dt>文件名</dt><dd>${esc(item.filename)}</dd>`:''}${item.width?`<dt>原图尺寸</dt><dd>${item.width} × ${item.height}</dd>`:''}${isLocated(item)?`<dt>GPS · WGS84</dt><dd>${item.location.join(', ')}</dd>`:''}</dl>${isLocated(item)?'<button id="locate">'+icon('map-pin')+' 在地图中查看</button>':''}`);
+  if(el('locate'))el('locate').onclick=()=>{mapState={focus:item.id};kind=query=year='';location.hash='#map'};
+  if(el('download')){
+    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div id="saveList" hidden><div>下载文件${button('closeSave','x','关闭下载')}</div>${downloads}</div>`);
+    el('download').onclick=()=>{el('details').hidden=true;el('saveList').hidden=!el('saveList').hidden};
+    el('closeSave').onclick=()=>el('saveList').hidden=true;
+  }
+  if(pair){
+    const variants=items.filter(entry=>entry.pair&&entry.title===item.title);
+    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${esc(entry.id==='saki-v1sr'?'V1sr 修复版':entry.variant)}</button>`).join('')}</div>`);
+    for(const btn of root.querySelectorAll('[data-version]'))btn.onclick=()=>{
+      const target=variants.find(v=>v.id===btn.dataset.version);if(!target||target===item)return;
+      const coords=live?[...live.camera.position.toArray(),...live.controls.target.toArray()].map((n,i)=>(n+target.offset[i%3]-item.offset[i%3]).toFixed(6)):[];
+      location.hash=link(target)+(coords.length?'?pose='+coords.join(','):'');
+    };
+  }
+  const group=filtered().filter(entry=>splat?entry.type==='splat':['photo','pano'].includes(entry.type));
+  const pos=group.indexOf(item);
+  if(pos>=0&&group.length>1){
+    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<a class="step prev" href="${link(group[(pos+group.length-1)%group.length])}" aria-label="上一个作品">${icon('chevron-left')}</a><a class="step next" href="${link(group[(pos+1)%group.length])}" aria-label="下一个作品">${icon('chevron-right')}</a>`);
+  }
   const stop=()=>{controller?.abort();live=null;stage.querySelectorAll('video').forEach(video=>video.pause());stage.replaceChildren();bottom.replaceChildren();loading.hidden=true};
   const exit=()=>{cycle++;stop();document.removeEventListener('keydown',keys);document.removeEventListener('fullscreenchange',fsChange)};cleanup=exit;
-  el('info').onclick=()=>el('details').hidden=!el('details').hidden;el('close').onclick=()=>el('details').hidden=true;
+  el('info').onclick=()=>{if(el('saveList'))el('saveList').hidden=true;el('details').hidden=!el('details').hidden};el('close').onclick=()=>el('details').hidden=true;
   if(el('share'))el('share').onclick=()=>share(item,live);
   function fsChange(){el('fullscreen').innerHTML=icon(document.fullscreenElement?'minimize':'maximize');draw()}
   el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.querySelector('.viewer').classList.toggle('minimal')}catch{notify('浏览器不支持全屏')}};
   document.addEventListener('fullscreenchange',fsChange);
-  function keys(event){if(event.target.tagName==='SELECT')return;if(event.key==='Escape')el('details').hidden=true;if(event.key.toLowerCase()==='r')el('reset')?.click();if(event.key.toLowerCase()==='f')el('fullscreen').click()}
+  function keys(event){if(event.target.tagName==='SELECT')return;if(event.key==='Escape'){el('details').hidden=true;if(el('saveList'))el('saveList').hidden=true}if(event.key==='ArrowLeft')root.querySelector('.prev')?.click();if(event.key==='ArrowRight')root.querySelector('.next')?.click();if(event.key.toLowerCase()==='r')el('reset')?.click();if(event.key.toLowerCase()==='f')el('fullscreen').click()}
   document.addEventListener('keydown',keys);
   if(el('quality')){el('quality').value=lite?'lite':'full';el('quality').onchange=()=>{lite=el('quality').value==='lite';load()}}
   function movie(message=''){
@@ -102,7 +146,20 @@ function viewer(item){
   async function load(){
     const run=++cycle;stop();controller=new AbortController();const signal=controller.signal;
     el('stats').textContent=item.count?`${lite?'轻量':'高清'} · ${Number(lite?item.liteCount:item.count).toLocaleString('en-US')} 个高斯点`:labels[item.type];
-    if(!immersive){const src=esc(media(item.src));stage.innerHTML=item.type==='link'?`<div class="outside">${picture(item,item.cover)}<a href="${src}" class="primary" target="_blank" rel="noopener">到视频平台观看 ${icon('external-link')}</a></div>`:item.type==='photo'?`<img class="screen" src="${src}" alt="${esc(item.title)}">`:`<video class="screen" src="${src}" controls playsinline></video>`;draw();return}
+    if(item.type==='photo'){
+      stage.innerHTML=`<img class="screen photoView" draggable="false" src="${esc(media(item.src))}" alt="${esc(item.title)}">`;
+      bottom.innerHTML=`<div class="dock">${button('minus','minus','缩小')}${button('reset','scan','适应窗口')}${button('plus','plus','放大')}</div>`;
+      const img=stage.firstChild;let zoom=1,x=0,y=0;const pointers=new Map();
+      const apply=()=>{const maxX=(zoom-1)*innerWidth/2,maxY=(zoom-1)*innerHeight/2;x=Math.max(-maxX,Math.min(maxX,x));y=Math.max(-maxY,Math.min(maxY,y));img.style.transform='translate('+x+'px,'+y+'px) scale('+zoom+')'};
+      const adjust=value=>{zoom=Math.min(8,Math.max(1,value));apply()};
+      el('minus').onclick=()=>adjust(zoom/1.4);el('plus').onclick=()=>adjust(zoom*1.4);el('reset').onclick=()=>adjust(1);
+      img.onwheel=e=>{e.preventDefault();adjust(zoom*Math.exp(-e.deltaY*.001))};img.ondblclick=()=>adjust(zoom>1?1:2.5);
+      img.onpointerdown=e=>{img.setPointerCapture(e.pointerId);pointers.set(e.pointerId,e)};
+      img.onpointerup=img.onpointercancel=e=>pointers.delete(e.pointerId);
+      img.onpointermove=e=>{const old=pointers.get(e.pointerId);if(!old)return;const other=[...pointers.values()].find(v=>v!==old);if(other){const dist=p=>Math.hypot(p.clientX-other.clientX,p.clientY-other.clientY);adjust(zoom*dist(e)/Math.max(dist(old),1))}else{x+=e.clientX-old.clientX;y+=e.clientY-old.clientY;apply()}pointers.set(e.pointerId,e)};
+      draw();return;
+    }
+    if(!immersive){const src=esc(media(item.src));stage.innerHTML=item.type==='link'?`<div class="outside">${picture(item,item.cover)}<a href="${src}" class="primary" target="_blank" rel="noopener">到视频平台观看 ${icon('external-link')}</a></div>`:`<video class="screen" src="${src}" controls playsinline></video>`;draw();return}
     loading.hidden=false;loading.innerHTML=`<span id="status">正在准备场景</span><progress id="bar"></progress>${hasMovie?'<button id="skip">先看动态预览</button>':''}`;if(el('skip'))el('skip').onclick=()=>movie();
     if(media(item.cover))stage.style.backgroundImage=`linear-gradient(#0c1013aa,#0c1013aa),url("${encodeURI(media(item.cover))}")`;
     const manual=()=>el('spin')?.classList.remove('on');
@@ -114,6 +171,10 @@ function viewer(item){
       const presets=item.views?.length>1?`<div class="presets">${item.views.map((view,index)=>`<button data-view="${index}" class="${index?'':'on'}">${esc(view.name)}</button>`).join('')}</div>`:'';
       bottom.innerHTML=`${presets}<div class="dock">${button('spin','rotate-3d','自动环绕','<span>环绕</span>')}${button('reset','scan','恢复初始视角','<span>复位</span>')}<em></em>${button('minus','minus','缩小')}${button('plus','plus','放大')}${hasMovie?'<em></em>'+button('movie','clapperboard','动态预览','<span>预览</span>'):''}</div>`;
       const choose=(index,immediate=false)=>{live.setMode('orbit');manual();live.view(index,immediate);for(const btn of bottom.querySelectorAll('[data-view]'))btn.classList.toggle('on',+btn.dataset.view===index)};
+      if(item.type==='pano'){
+        bottom.querySelector('.dock').insertAdjacentHTML('beforeend',button('flat','image','查看展开图','<span>展开</span>'));
+        el('flat').onclick=()=>{const flat=stage.querySelector('.flat');if(flat){flat.remove();el('flat').classList.remove('on')}else{stage.insertAdjacentHTML('beforeend',`<img class="screen flat" src="${esc(media(item.src))}" alt="全景展开图">`);el('flat').classList.add('on')}};
+      }
       const params=new URLSearchParams(location.hash.split('?')[1]),preset=Number(params.get('view'));
       const pose=params.get('pose')?.split(',').map(Number);
       if(pose?.length===6&&pose.every(n=>Number.isFinite(n)&&Math.abs(n)<1e6)){
@@ -129,32 +190,88 @@ function viewer(item){
 }
 let leaflet;
 function loadScript(src){return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=reject;document.head.append(script)})}
+import {wgs2gcj,gcj2wgs} from './vendor/coordinates.js';
+let baseStyle='street';
 async function mapPage(){
   previous='#map';document.body.className='mapping';document.title='空间地图 · 浮光图册';
-  root.innerHTML=header(true)+`<main class="mapwrap"><div id="map"></div><aside><div class="map-title"><h2>空间地图</h2>${button('fit','scan','查看全部位置')}</div>${filters()}<div id="places"></div></aside></main>`;bindHeader();draw();
-  let map,group,paths,dead=false;cleanup=()=>{dead=true;map?.remove()};
+  root.innerHTML=header(true)+`<main class="mapwrap"><div id="map"></div><aside><div class="map-title"><h2>空间地图 <sup id="total"></sup></h2>${button('fit','scan','查看全部位置')}</div>${filters()}<div id="places"></div></aside></main>`;bindHeader();draw();
+  let map,group,paths,dead=false,hoverTimer,tile,labelsLayer;
+  cleanup=()=>{dead=true;clearTimeout(hoverTimer);if(map){mapState={center:map.getCenter(),zoom:map.getZoom(),scroll:root.querySelector('aside')?.scrollTop};map.remove()}};
   leaflet??=loadScript('vendor/leaflet.js').then(()=>loadScript('vendor/leaflet.markercluster.js'));
   try{await leaflet}catch{notify('地图组件加载失败，请刷新');return}if(dead)return;
-  const geo=window.L;map=geo.map('map',{zoomControl:false,worldCopyJump:true,minZoom:2,maxZoom:19,attributionControl:false}).setView([28,105],4);
-  geo.control.zoom({position:'topright'}).addTo(map);geo.control.attribution({prefix:false}).addAttribution('© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors · Natural Earth').addTo(map);
-  const tiles=geo.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,updateWhenIdle:true,className:'basemap'}).addTo(map);
-  fetch('vendor/land.json').then(resp=>resp.json()).then(data=>{if(dead)return;map.createPane('land');map.getPane('land').style.zIndex=150;geo.geoJSON(data,{pane:'land',interactive:false,style:{color:'#b1bcb6',fillColor:'#eef0e8',fillOpacity:1,weight:1}}).addTo(map)}).catch(()=>{});
-  let shown=false,loaded=0;tiles.on('tileload',()=>loaded++);tiles.on('tileerror',()=>{if(!shown&&!loaded){shown=true;notify('街道底图暂不可用，保留离线轮廓和作品位置')}});
-  group=geo.markerClusterGroup({maxClusterRadius:62,showCoverageOnHover:false,iconCreateFunction:cluster=>geo.divIcon({className:'cluster',html:String(cluster.getChildCount()),iconSize:[42,42]})}).addTo(map);paths=geo.layerGroup().addTo(map);
-  const fit=()=>{const bounds=group.getBounds();if(bounds.isValid())map.fitBounds(bounds,{maxZoom:15,padding:[70,70]});else map.setView([28,105],4)};el('fit').onclick=fit;
-  function render(){
-    group.clearLayers();paths.clearLayers();const results=filtered(),located=results.filter(isLocated),other=results.filter(item=>!isLocated(item));
-    const row=item=>`<div class="place"><a href="${link(item)}">${picture(item)}<div><strong>${esc(item.title)}</strong><small>${esc(item.place||labels[item.type])}</small></div></a>${isLocated(item)?`<button data-pin="${esc(item.id)}" aria-label="定位到作品">${icon('locate-fixed')}</button>`:`<a href="${link(item)}" aria-label="打开作品">${icon('arrow-up-right')}</a>`}</div>`;
-    el('places').innerHTML=`<h4>已定位 · ${located.length}</h4>${located.map(row).join('')}${other.length?`<h4>未定位 · ${other.length}</h4>${other.map(row).join('')}`:''}${!results.length?'<p>没有匹配的作品</p>':!located.length?'<p>当前作品没有坐标，可从列表直接查看。</p>':''}`;
-    const pins=new Map();for(const item of located){
-      const point=geo.marker(item.location,{title:item.title,icon:geo.divIcon({className:'pin',html:picture(item),iconSize:[54,54],iconAnchor:[27,54]})});
-      point.bindPopup(`<a class="popup" href="${link(item)}">${picture(item)}<strong>${esc(item.title)} ↗</strong><small>${esc(item.place||labels[item.type])}</small></a>`);group.addLayer(point);pins.set(item.id,point);
-      if(item.path?.length>1)geo.polyline(item.path,{color:'#ff5727',weight:6}).on('click',()=>location.hash=link(item)).addTo(paths);
+  const geo=window.L,mapRoot=el('map');
+  map=geo.map('map',{zoomControl:false,worldCopyJump:true,minZoom:2,maxZoom:20,attributionControl:false}).setView([28.7,115.92],9);
+  geo.control.zoom({position:'topright'}).addTo(map);geo.control.attribution({prefix:false}).addAttribution('Natural Earth').addTo(map);
+  map.createPane('land');map.getPane('land').style.zIndex=150;
+  fetch('vendor/land.json').then(resp=>resp.json()).then(data=>{if(!dead)geo.geoJSON(data,{pane:'land',interactive:false,style:{color:'#b1bcb6',fillColor:'#eef0e8',fillOpacity:1,weight:1}}).addTo(map)}).catch(()=>{});
+  const styles={
+    street:{title:'街道',url:'https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}',credit:'© 高德地图'},
+    satellite:{title:'卫星',url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',credit:'© Esri, Maxar, Earthstar Geographics'},
+    osm:{title:'OSM',url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',credit:'© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'}
+  };
+  const project=([lat,lng])=>baseStyle==='street'?wgs2gcj(lng,lat).reverse():[lat,lng];
+  const chooser=geo.control({position:'topleft'});chooser.onAdd=()=>{
+    const box=geo.DomUtil.create('div','baseSwitch');box.innerHTML=Object.entries(styles).map(([key,style])=>`<button data-base="${key}">${style.title}</button>`).join('');geo.DomEvent.disableClickPropagation(box);return box
+  };chooser.addTo(map);
+  function setBase(key){
+    const center=map.getCenter(),actual=baseStyle==='street'?gcj2wgs(center.lng,center.lat).reverse():[center.lat,center.lng];
+    if(tile)map.removeLayer(tile);if(labelsLayer)map.removeLayer(labelsLayer);baseStyle=key;
+    const style=styles[key];map.setView(project(actual),map.getZoom(),{animate:false});
+    mapRoot.dataset.loading='正在加载'+style.title+'底图…';
+    tile=geo.tileLayer(style.url,{maxNativeZoom:key==='osm'?19:18,maxZoom:20,subdomains:'1234',attribution:style.credit,updateWhenIdle:true}).addTo(map);
+    let loaded=0,errors=0;
+    const ready=()=>{if(!dead&&baseStyle===key)delete mapRoot.dataset.loading};
+    tile.on('tileload',()=>{loaded++;ready()});tile.on('load',ready);
+    tile.on('tileerror',()=>{if(++errors===4&&!loaded&&!dead&&baseStyle===key){ready();notify('底图加载较慢，可切换其他底图')}});
+    if(key==='satellite')labelsLayer=geo.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}',{maxNativeZoom:18,maxZoom:20,opacity:.84,updateWhenIdle:true}).addTo(map);
+    for(const btn of mapRoot.querySelectorAll('[data-base]'))btn.classList.toggle('active',btn.dataset.base===key);
+  }
+  setBase(baseStyle);
+  const cover=item=>picture(item).replace('loading="lazy"','loading="eager"');
+  group=geo.markerClusterGroup({maxClusterRadius:54,showCoverageOnHover:false,spiderfyDistanceMultiplier:2.25,iconCreateFunction:cluster=>{
+    const members=cluster.getAllChildMarkers();const lead=members.find(m=>m.entry.type==='splat')||members[0];
+    return geo.divIcon({className:'mapStack',html:cover(lead.entry)+'<b>'+members.length+'</b>',iconSize:[62,52]})
+  }}).addTo(map);paths=geo.layerGroup().addTo(map);
+  const fit=()=>{const bounds=group.getBounds();if(bounds.isValid())map.fitBounds(bounds,{maxZoom:16,padding:[48,52],animate:false});else map.setView([28,105],4)};el('fit').onclick=fit;
+  const pins=new Map();
+  function focusPin(id){
+    const m=pins.get(id);if(!m)return;
+    map.setView(project(m.entry.location),Math.max(17,map.getZoom()),{animate:false});
+    group.zoomToShowLayer(m,()=>{if(!dead&&pins.get(id)===m)m.openPopup()})
+  }
+  const summary=item=>`<div class="mapSummary">${cover(item)}<strong>${esc(fullTitle(item))}</strong><small>${labels[item.type]} · ${esc(stamp(item))}</small></div>`;
+  function render(refit=true){
+    clearTimeout(hoverTimer);map.closePopup();group.clearLayers();paths.clearLayers();pins.clear();
+    const results=filtered(),located=results.filter(isLocated),other=results.filter(item=>!isLocated(item));
+    el('total').textContent=num(located.length);
+    const row=item=>`<div class="place"><a href="${link(item)}">${picture(item)}<div><strong>${esc(fullTitle(item))}</strong><small>${esc([item.place,labels[item.type],item.date].filter(Boolean).join(' · '))}</small></div></a>${isLocated(item)?`<button data-pin="${esc(item.id)}" aria-label="地图定位：${esc(fullTitle(item))}">${icon('locate-fixed')}</button>`:''}</div>`;
+    el('places').innerHTML=located.map(row).join('')+(other.length?'<h4>未定位 · '+other.length+'</h4>'+other.map(row).join(''):'')+(!results.length?'<p>没有匹配的作品</p>':'');
+    for(const item of located){
+      const point=geo.marker(project(item.location),{alt:fullTitle(item),icon:geo.divIcon({className:'pin photoPin',html:cover(item),iconSize:[54,54],iconAnchor:[27,27],popupAnchor:[0,-22]})});point.entry=item;
+      point.bindPopup(`<a class="openWork" href="${link(item)}">${summary(item)}<span>打开作品 ↗</span></a>`,{maxWidth:230,minWidth:195,autoPanPadding:[16,34]});
+      point.on('mouseover',()=>{clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{if(!dead&&!point.isPopupOpen()&&map.hasLayer(point))point.bindTooltip(summary(item),{direction:'top',offset:[0,-30],className:'peek',opacity:1}).openTooltip()},420)});
+      point.on('mouseout click',()=>{clearTimeout(hoverTimer);point.unbindTooltip()});
+      group.addLayer(point);pins.set(item.id,point);
+      if(item.path?.length>1)geo.polyline(item.path.map(project),{color:'#ff5727',weight:6}).on('click',()=>location.hash=link(item)).addTo(paths);
     }
-    for(const btn of el('places').querySelectorAll('button'))btn.onclick=()=>{const marker=pins.get(btn.dataset.pin);group.zoomToShowLayer(marker,()=>{map.panTo(marker.getLatLng());marker.openPopup()})};fit();draw();
-  }bindFilters(render);render();
+    for(const btn of el('places').querySelectorAll('[data-pin]'))btn.onclick=()=>focusPin(btn.dataset.pin);
+    if(refit)fit();draw();
+  }
+  group.on('clustermouseover',event=>{
+    const cluster=event.layer;clearTimeout(hoverTimer);hoverTimer=setTimeout(()=>{
+      if(dead||!map.hasLayer(cluster))return;
+      const members=cluster.getAllChildMarkers();cluster.bindTooltip(`<strong>附近 ${members.length} 件作品</strong><div class="stackPeek">${members.slice(0,3).map(m=>cover(m.entry)).join('')}</div>点击展开`,{direction:'top',offset:[0,-28],className:'peek',opacity:1}).openTooltip()
+    },380)
+  });
+  group.on('clustermouseout clusterclick',event=>{clearTimeout(hoverTimer);event.layer.unbindTooltip()});
+  for(const btn of mapRoot.querySelectorAll('[data-base]'))btn.onclick=()=>{if(btn.dataset.base!==baseStyle){setBase(btn.dataset.base);render(false)}};
+  bindFilters(()=>render());render(!mapState?.center);
+  if(mapState?.center){map.setView(mapState.center,mapState.zoom,{animate:false});root.querySelector('aside').scrollTop=mapState.scroll||0}
+  if(mapState?.focus)focusPin(mapState.focus);
 }
 function route(){
+  const savedScroll=location.hash.startsWith('#work/')&&root.querySelector('.home')?scrollY:0;
+  if(root.querySelector('.home'))libraryScroll=savedScroll;
   cleanup();cleanup=()=>{};window.scrollTo(0,0);document.body.className='';document.title='浮光图册 · SPLAT ATLAS';
   const hash=location.hash;if(hash==='#map')return mapPage();
   if(hash.startsWith('#work/')){const found=items.find(item=>link(item)===hash.split('?')[0]);if(found)return viewer(found);notify('这个图册中未找到该作品')}

@@ -1,5 +1,15 @@
 # 浮光图册 · Splat Atlas
 
+## 12.24 更新
+
+[V1sr 单头修复](https://deeps-touch.github.io/splat-atlas/#work/saki-v1sr) · [V1s 单头](https://deeps-touch.github.io/splat-atlas/#work/saki-head) · [V1s 保留房间](https://deeps-touch.github.io/splat-atlas/#work/saki-room) · [四份 PLY 下载](https://github.com/Deeps-Touch/splat-atlas/releases/tag/models-1224)
+
+共 38 件作品：4 个高斯场景、21 张完整 360° 全景和 13 张平面照片或局部全景。元数据来自图片 EXIF 和作者提供的模型坐标与时间，地点是粗略区域标签。保留原始 JPG，卡片和浏览采用独立 WebP。非 2:1 的局部全景、普通照片和小行星截图按平面呈现，避免强行拉伸。查看器下载菜单提供原件及可用的网页模型。箭头和方向键切换作品，丰川祥子三个版本的顶部按钮可对齐视角。移动端可捏合放大平面照片。
+
+修复仅针对单头源文件：安装 NumPy 与 SciPy 后，在仓库根目录运行 `python tools/repair_v1sr.py 原版单头.ply 修复版.ply media/saki-v1sr`。按原始坐标系、尺度和顶点结构调整面部及发区过薄高斯点的局部透明度与厚度，在头部内侧添加 25,382 个按邻域颜色插值的遮挡点，保留原始外层高阶球谐。V1sr 共 320,142 个点；轻量版 227,000 点。未重新训练，不对未拍摄区域做真实纹理还原。可通过 `?view=1`、`?view=2`、`?view=3` 查看侧脸、后脑和头顶。
+
+地图支持高德街道、Esri World Imagery 卫星影像与 OSM，坐标转换来自 [PanoGeoTagger](https://github.com/Deeps-Touch/pano-geotagger)，MIT 授权见 vendor/PanoGeoTagger-LICENSE.txt。保留 WGS84 原坐标，仅高德显示时转换。底图来自第三方在线服务。鼠标停留可预览，点击标记可打开作品，同地点继续放大后可展开多个标记。
+
 [作品集](https://deeps-touch.github.io/splat-atlas/)　·　[12.23 八宝粥](https://deeps-touch.github.io/splat-atlas/#work/1223-babaozhou)　·　[空间地图](https://deeps-touch.github.io/splat-atlas/#map)
 
 纯静态站，一个图册，多个作品直达链接。首页只读目录和封面、动态预览；进入场景才下载模型。无账号、无上传接口、无服务器数据库。电脑默认高清，窄屏、触控设备或省流模式默认轻量。点击右上角画质可重载另一个版本。
