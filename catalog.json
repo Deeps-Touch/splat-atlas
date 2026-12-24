@@ -2,10 +2,258 @@
   "version": 2,
   "items": [
     {
+      "id": "saki-v41",
+      "title": "丰川祥子",
+      "variant": "V4.1",
+      "series": "V4.1 · 单头",
+      "type": "splat",
+      "pair": "saki-v42",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "alignOrigin": [
+        0,
+        0,
+        0
+      ],
+      "alignScale": [
+        1,
+        1,
+        1
+      ],
+      "description": "12243DGS_丰川祥子_GPTv4.1 · 单头原版",
+      "date": "2026-12-23",
+      "time": "23:29:05",
+      "place": "南昌",
+      "location": [
+        28.6905802,
+        115.9445477
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 46,
+      "target": [
+        0.0,
+        -0.84,
+        0.0
+      ],
+      "views": [
+        {
+          "name": "正面",
+          "eye": [
+            0.0,
+            -0.558433,
+            5.372627
+          ],
+          "target": [
+            0.0,
+            -0.84,
+            0.0
+          ],
+          "image": "media/saki-v41/0.webp"
+        },
+        {
+          "name": "右脸",
+          "eye": [
+            -0.927687,
+            1.500529,
+            3.1142
+          ],
+          "target": [
+            0.0,
+            -0.28,
+            0.42
+          ],
+          "image": "media/saki-v41/1.webp"
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            4.206382,
+            -0.100075,
+            1.20616
+          ],
+          "target": [
+            0.0,
+            -0.56,
+            0.0
+          ],
+          "image": "media/saki-v41/2.webp"
+        },
+        {
+          "name": "后脑",
+          "eye": [
+            1.588974,
+            -0.179711,
+            -6.373026
+          ],
+          "target": [
+            0.0,
+            -1.22,
+            0.0
+          ],
+          "image": "media/saki-v41/3.webp"
+        },
+        {
+          "name": "头顶",
+          "eye": [
+            -0.616567,
+            3.492527,
+            1.897599
+          ],
+          "target": [
+            0.0,
+            -0.26,
+            0.0
+          ],
+          "image": "media/saki-v41/4.webp"
+        }
+      ],
+      "count": 333403,
+      "liteCount": 236000,
+      "src": "media/saki-v41/full.sog",
+      "srcBytes": 5127374,
+      "lite": "media/saki-v41/lite.splat",
+      "cover": "media/saki-v41/cover.webp",
+      "thumbnail": "media/saki-v41/0.webp",
+      "filename": "12243DGS_丰川祥子_GPTv4.1.ply",
+      "bytes": 54679098,
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/sakiko-v4/saki-v41.ply"
+    },
+    {
+      "id": "saki-v42",
+      "title": "丰川祥子",
+      "variant": "V4.2",
+      "series": "V4.2 · 右脸修复",
+      "type": "splat",
+      "pair": "saki-v41",
+      "offset": [
+        0,
+        0,
+        0
+      ],
+      "alignOrigin": [
+        0,
+        0,
+        0
+      ],
+      "alignScale": [
+        1,
+        1,
+        1
+      ],
+      "description": "12243DGS_丰川祥子_GPTv4.2 · 右脸内层补强，选择右脸视角切换对比。",
+      "date": "2026-12-23",
+      "time": "23:29:05",
+      "place": "南昌",
+      "location": [
+        28.6905802,
+        115.9445477
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 46,
+      "target": [
+        0.0,
+        -0.84,
+        0.0
+      ],
+      "views": [
+        {
+          "name": "正面",
+          "eye": [
+            0.0,
+            -0.558433,
+            5.372627
+          ],
+          "target": [
+            0.0,
+            -0.84,
+            0.0
+          ],
+          "image": "media/saki-v42/0.webp"
+        },
+        {
+          "name": "右脸",
+          "eye": [
+            -0.927687,
+            1.500529,
+            3.1142
+          ],
+          "target": [
+            0.0,
+            -0.28,
+            0.42
+          ],
+          "image": "media/saki-v42/1.webp"
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            4.206382,
+            -0.100075,
+            1.20616
+          ],
+          "target": [
+            0.0,
+            -0.56,
+            0.0
+          ],
+          "image": "media/saki-v42/2.webp"
+        },
+        {
+          "name": "后脑",
+          "eye": [
+            1.588974,
+            -0.179711,
+            -6.373026
+          ],
+          "target": [
+            0.0,
+            -1.22,
+            0.0
+          ],
+          "image": "media/saki-v42/3.webp"
+        },
+        {
+          "name": "头顶",
+          "eye": [
+            -0.616567,
+            3.492527,
+            1.897599
+          ],
+          "target": [
+            0.0,
+            -0.26,
+            0.0
+          ],
+          "image": "media/saki-v42/4.webp"
+        }
+      ],
+      "count": 334984,
+      "liteCount": 236000,
+      "src": "media/saki-v42/full.sog",
+      "srcBytes": 5144754,
+      "lite": "media/saki-v42/lite.splat",
+      "cover": "media/saki-v42/cover.webp",
+      "thumbnail": "media/saki-v42/0.webp",
+      "filename": "12243DGS_丰川祥子_GPTv4.2.ply",
+      "bytes": 54938382,
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/sakiko-v4/saki-v42.ply"
+    },
+    {
       "id": "saki-v1sr",
       "title": "丰川祥子",
-      "variant": "单头修复",
-      "series": "V1sr · 单头修复",
+      "variant": "V1.1",
+      "series": "V1.1 · 单头修复版",
       "type": "splat",
       "pair": "saki-head",
       "offset": [
@@ -13,7 +261,7 @@
         0,
         0
       ],
-      "description": "V1sr · 加固面部、后脑与头顶的遮挡层，保留发梢轮廓。切换版本可在同一视角对比。",
+      "description": "V1.1 · 加固面部、后脑与头顶的遮挡层，保留发梢轮廓。切换版本可在同一视角对比。",
       "date": "2026-12-23",
       "time": "23:29:05",
       "place": "南昌",
@@ -99,13 +347,23 @@
       "thumbnail": "media/saki-v1sr/1.webp",
       "filename": "丰川祥子V1sr单头修复.ply",
       "bytes": 75555018,
-      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/models-1224/saki-v1sr.ply"
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/models-1224/saki-v1sr.ply",
+      "alignOrigin": [
+        0.035,
+        -2.85,
+        -0.012
+      ],
+      "alignScale": [
+        0.69,
+        -0.69,
+        -0.69
+      ]
     },
     {
       "id": "saki-head",
       "title": "丰川祥子",
-      "variant": "单头",
-      "series": "V1s · 单头",
+      "variant": "V1",
+      "series": "V1 · 单头",
       "type": "splat",
       "pair": "saki-room",
       "offset": [
@@ -113,7 +371,7 @@
         0,
         0
       ],
-      "description": "丰川祥子 V1s · 单头版",
+      "description": "丰川祥子 V1 · 单头版",
       "date": "2026-12-23",
       "time": "23:29:05",
       "place": "南昌",
@@ -199,13 +457,23 @@
       "thumbnail": "media/saki-head/2.webp",
       "filename": "丰川祥子V1s单头.ply",
       "bytes": 69564866,
-      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/models-1224/saki-head.ply"
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/models-1224/saki-head.ply",
+      "alignOrigin": [
+        0.035,
+        -2.85,
+        -0.012
+      ],
+      "alignScale": [
+        0.69,
+        -0.69,
+        -0.69
+      ]
     },
     {
       "id": "saki-room",
       "title": "丰川祥子",
-      "variant": "保留房间",
-      "series": "V1s · 保留房间",
+      "variant": "V1r",
+      "series": "V1r · 保留房间",
       "type": "splat",
       "pair": "saki-v1sr",
       "offset": [
@@ -213,7 +481,7 @@
         -2.598001,
         2.291
       ],
-      "description": "丰川祥子 V1s · 保留房间版",
+      "description": "丰川祥子 V1r · 保留房间版",
       "date": "2026-12-23",
       "time": "23:29:05",
       "place": "南昌",
@@ -299,7 +567,17 @@
       "thumbnail": "media/saki-room/0.webp",
       "filename": "丰川祥子V1s保留房间.ply",
       "bytes": 126103858,
-      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/models-1224/saki-room.ply"
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/models-1224/saki-room.ply",
+      "alignOrigin": [
+        -0.26,
+        -5.448001,
+        2.279
+      ],
+      "alignScale": [
+        0.69,
+        -0.69,
+        -0.69
+      ]
     },
     {
       "id": "1223-babaozhou",

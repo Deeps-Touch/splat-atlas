@@ -18,7 +18,7 @@ const sizeLabel=bytes=>bytes?' · '+(bytes/1e6).toFixed(1)+' MB':'';
 function downloadLinks(item){
   if(item.type==='link')return '';
   const anchor=(url,label,filename,bytes,release=false)=>url?`<a href="${esc(media(url))}" download="${esc(filename)}" ${release?'target="_blank" rel="noopener"':''}>${icon('download')}<span>${label}${sizeLabel(bytes)}</span></a>`:'';
-  if(item.type==='splat')return anchor(item.ply,'原始 PLY',item.filename,item.bytes,true)+anchor(item.src,'网页模型',fullTitle(item)+'.'+item.src.split('.').pop(),item.count*32)+anchor(item.lite,'轻量模型',fullTitle(item)+'-lite.splat',item.liteCount*32);
+  if(item.type==='splat')return anchor(item.ply,'原始 PLY',item.filename,item.bytes,true)+anchor(item.src,'网页模型',fullTitle(item)+'.'+item.src.split('.').pop(),item.srcBytes||item.count*32)+anchor(item.lite,'轻量模型',fullTitle(item)+'-lite.splat',item.liteCount*32);
   return anchor(item.download||item.src,item.download?'原始 JPG':'下载文件',item.filename||item.src.split('/').pop(),item.bytes);
 }
 function media(value){
@@ -100,7 +100,7 @@ function gallery(){
 }
 function viewer(item){
   const splat=item.type==='splat',immersive=splat||item.type.startsWith('pano'),hasMovie=!!media(item.preview);
-  let lite=!!item.lite&&(matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true),controller,live,cycle=0;
+  let lite=!!item.lite&&!item.src.endsWith('.sog')&&(matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true),controller,live,cycle=0;
   document.body.className='viewing';document.title=item.title+' · '+(item.id==='1223-babaozhou'?'12.23 高斯测试':'浮光图册');
   const external=safeURL(item.original||'');
   root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${previous}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(fullTitle(item))}</strong><small>${esc([labels[item.type],stamp(item)].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${item.type!=='link'?button('download','download','下载'):''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
@@ -115,11 +115,21 @@ function viewer(item){
     el('closeSave').onclick=()=>el('saveList').hidden=true;
   }
   if(pair){
-    const variants=items.filter(entry=>entry.pair&&entry.title===item.title);
-    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${esc(entry.id==='saki-v1sr'?'V1sr 修复版':entry.variant)}</button>`).join('')}</div>`);
+    const order=['V1','V1r','V1.1','V4.1','V4.2'];
+    const variants=items.filter(entry=>entry.pair&&entry.title===item.title)
+      .sort((a,b)=>order.indexOf(a.variant)-order.indexOf(b.variant));
+    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${esc(entry.variant)}</button>`).join('')}</div>`);
     for(const btn of root.querySelectorAll('[data-version]'))btn.onclick=()=>{
       const target=variants.find(v=>v.id===btn.dataset.version);if(!target||target===item)return;
-      const coords=live?[...live.camera.position.toArray(),...live.controls.target.toArray()].map((n,i)=>(n+target.offset[i%3]-item.offset[i%3]).toFixed(6)):[];
+      // Express both the eye and orbit pivot in head-relative coordinates.
+      const align=(n,i)=>{
+        const k=i%3;
+        if(item.alignScale&&target.alignScale){
+          return (target.alignOrigin[k]+(n-item.alignOrigin[k])*target.alignScale[k]/item.alignScale[k]).toFixed(6);
+        }
+        return (n+(target.offset?.[k]||0)-(item.offset?.[k]||0)).toFixed(6);
+      };
+      const coords=live?[...live.camera.position.toArray(),...live.controls.target.toArray()].map(align):[];
       location.hash=link(target)+(coords.length?'?pose='+coords.join(','):'');
     };
   }

@@ -1,14 +1,22 @@
 # 浮光图册 · Splat Atlas
 
+## 丰川祥子 V4.1 与 V4.2
+
+[**V4.1 头壳如何制作 · 筛图、训练、晒图与修补空洞**](tools/sakiko-v4/README.md) · [V4.2 修复脚本](tools/sakiko-v4/repair_v42.py) · [下载两版原始 PLY](https://github.com/Deeps-Touch/splat-atlas/releases/tag/sakiko-v4)
+
+[打开封面 V4.1](https://deeps-touch.github.io/splat-atlas/#work/saki-v41) · [从右脸查看 V4.2](https://deeps-touch.github.io/splat-atlas/#work/saki-v42?view=1)。在查看器顶部切换 V1 单头、V1r 保留房间、V1.1 单头修复、V4.1 和 V4.2。两个 V4 版本共用相机坐标，跨代按头部中心和比例近似对齐。
+
+![丰川祥子 V4.1 四视图](tools/sakiko-v4/views.jpg)
+
 ## 12.24 更新
 
 **[V1sr 头壳修复方法与完整复现步骤](./tools/V1sr-头壳修复方法.md)** · [修复脚本](./tools/repair_v1sr.py) · [修复专用依赖](./tools/requirements-v1sr.txt) · [坐标转换与验收](./MAP-CHECK.md)
 
-[V1sr 单头修复](https://deeps-touch.github.io/splat-atlas/#work/saki-v1sr) · [V1s 单头](https://deeps-touch.github.io/splat-atlas/#work/saki-head) · [V1s 保留房间](https://deeps-touch.github.io/splat-atlas/#work/saki-room) · [四份 PLY 下载](https://github.com/Deeps-Touch/splat-atlas/releases/tag/models-1224)
+[V1.1 单头修复](https://deeps-touch.github.io/splat-atlas/#work/saki-v1sr) · [V1 单头](https://deeps-touch.github.io/splat-atlas/#work/saki-head) · [V1r 保留房间](https://deeps-touch.github.io/splat-atlas/#work/saki-room) · [四份 PLY 下载](https://github.com/Deeps-Touch/splat-atlas/releases/tag/models-1224)
 
-共 38 件作品：4 个高斯场景、21 张完整 360° 全景和 13 张平面照片或局部全景。元数据来自图片 EXIF 和作者提供的模型坐标与时间，地点是粗略区域标签。保留原始 JPG，卡片和浏览采用独立 WebP。非 2:1 的局部全景、普通照片和小行星截图按平面呈现，避免强行拉伸。查看器下载菜单提供原件及可用的网页模型。箭头和方向键切换作品，丰川祥子三个版本的顶部按钮可对齐视角。移动端可捏合放大平面照片。
+共 40 件作品，含 6 个高斯场景、21 张完整 360° 全景和 13 张平面照片或局部全景。元数据来自图片 EXIF 和作者提供的模型坐标与时间，地点是粗略区域标签。保留原始 JPG，卡片和浏览采用独立 WebP。非 2:1 的局部全景、普通照片和小行星截图按平面呈现，避免强行拉伸。查看器下载菜单提供原件及可用的网页模型。箭头和方向键切换作品，丰川祥子五个版本的顶部按钮可对齐视角。移动端可捏合放大平面照片。
 
-修复仅针对单头源文件：安装 NumPy 与 SciPy 后，在仓库根目录运行 `python tools/repair_v1sr.py 原版单头.ply 修复版.ply media/saki-v1sr`。按原始坐标系、尺度和顶点结构调整面部及发区过薄高斯点的局部透明度与厚度，在头部内侧添加 25,382 个按邻域颜色插值的遮挡点，保留原始外层高阶球谐。V1sr 共 320,142 个点；轻量版 227,000 点。未重新训练，不对未拍摄区域做真实纹理还原。可通过 `?view=1`、`?view=2`、`?view=3` 查看侧脸、后脑和头顶。
+修复仅针对单头源文件：安装 NumPy 与 SciPy 后，在仓库根目录运行 `python tools/repair_v1sr.py 原版单头.ply 修复版.ply media/saki-v1sr`。按原始坐标系、尺度和顶点结构调整面部及发区过薄高斯点的局部透明度与厚度，在头部内侧添加 25,382 个按邻域颜色插值的遮挡点，保留原始外层高阶球谐。V1.1（原 V1sr）共 320,142 个点；轻量版 227,000 点。未重新训练，不对未拍摄区域做真实纹理还原。可通过 `?view=1`、`?view=2`、`?view=3` 查看侧脸、后脑和头顶。
 
 地图支持高德街道、Esri World Imagery 卫星影像与 OSM，坐标转换来自 [PanoGeoTagger](https://github.com/Deeps-Touch/pano-geotagger)，MIT 授权见 vendor/PanoGeoTagger-LICENSE.txt。保留 WGS84 原坐标，仅高德显示时转换。底图来自第三方在线服务。鼠标停留可预览，点击标记可打开作品，同地点继续放大后可展开多个标记。
 
