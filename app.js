@@ -20,7 +20,7 @@ function downloadLinks(item){
   const anchor=(url,label,filename,bytes,release=false)=>url?`<a href="${esc(media(url))}" download="${esc(filename)}" ${release?'target="_blank" rel="noopener"':''}>${icon('download')}<span>${label}${sizeLabel(bytes)}</span></a>`:'';
   const film=item.previewBytes?anchor(item.preview,'运镜预览 · MP4',fullTitle(item)+'-preview.mp4',item.previewBytes):'';
   if(item.type==='model')return anchor(item.src,'三维模型 · GLB',fullTitle(item)+'.glb',item.srcBytes)+film;
-  if(item.type==='splat')return anchor(item.ply,'原始 PLY',item.filename,item.bytes,true)+anchor(item.src,'网页模型',fullTitle(item)+'.'+item.src.split('.').pop(),item.srcBytes||item.count*32)+anchor(item.lite,'轻量模型',fullTitle(item)+'-lite.splat',item.liteCount*32)+film;
+  if(item.type==='splat')return anchor(item.ply,'原始 PLY',item.filename,item.bytes,true)+anchor(item.src,'网页模型',fullTitle(item)+'.'+item.src.split('.').pop(),item.srcBytes||item.count*32)+anchor(item.lite,'轻量模型',fullTitle(item)+'-lite.'+item.lite?.split('.').pop(),item.liteBytes||item.liteCount*32)+film;
   return anchor(item.download||item.src,item.download?'原始 JPG':'下载文件',item.filename||item.src.split('/').pop(),item.bytes);
 }
 function media(value){

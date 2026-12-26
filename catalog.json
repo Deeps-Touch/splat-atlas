@@ -96,9 +96,10 @@
           0
         ]
       },
-      "lite": "media/torch-v11/lite.splat",
+      "lite": "media/torch-v11/mobile.sog",
       "preview": "media/torch-v11/preview.mp4",
-      "previewBytes": 7348407
+      "previewBytes": 7348407,
+      "liteBytes": 8660064
     },
     {
       "id": "guitar-699",
@@ -164,8 +165,11 @@
           ]
         }
       ],
-      "lite": "media/guitar-699/lite.splat",
-      "liteCount": 250000
+      "lite": "media/guitar-699/mobile.sog",
+      "liteCount": 250000,
+      "liteBytes": 3333652,
+      "preview": "media/guitar-699/preview.mp4",
+      "previewBytes": 3181515
     },
     {
       "id": "torch-v13",
@@ -591,9 +595,10 @@
           0
         ]
       },
-      "lite": "media/torch-v10/lite.splat",
+      "lite": "media/torch-v10/mobile.sog",
       "preview": "media/torch-v10/preview.mp4",
-      "previewBytes": 6373334
+      "previewBytes": 6373334,
+      "liteBytes": 8747700
     },
     {
       "id": "saki-v41",
