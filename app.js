@@ -1,6 +1,6 @@
 const root=document.querySelector('#app');
-const labels={splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
-const glyphs={splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
+const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
+const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
 const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const icon=name=>`<i data-lucide="${name}"></i>`;
 const draw=()=>window.lucide?.createIcons();
@@ -18,6 +18,7 @@ const sizeLabel=bytes=>bytes?' · '+(bytes/1e6).toFixed(1)+' MB':'';
 function downloadLinks(item){
   if(item.type==='link')return '';
   const anchor=(url,label,filename,bytes,release=false)=>url?`<a href="${esc(media(url))}" download="${esc(filename)}" ${release?'target="_blank" rel="noopener"':''}>${icon('download')}<span>${label}${sizeLabel(bytes)}</span></a>`:'';
+  if(item.type==='model')return anchor(item.src,'三维模型 · GLB',fullTitle(item)+'.glb',item.srcBytes);
   if(item.type==='splat')return anchor(item.ply,'原始 PLY',item.filename,item.bytes,true)+anchor(item.src,'网页模型',fullTitle(item)+'.'+item.src.split('.').pop(),item.srcBytes||item.count*32)+anchor(item.lite,'轻量模型',fullTitle(item)+'-lite.splat',item.liteCount*32);
   return anchor(item.download||item.src,item.download?'原始 JPG':'下载文件',item.filename||item.src.split('/').pop(),item.bytes);
 }
@@ -51,7 +52,7 @@ function bindHeader(){
 async function share(item,live){
   if(localFiles)return notify('本地作品仅此设备可见，发布后即可分享');
   const pose=live?[...live.camera.position.toArray(),...live.controls.target.toArray()].map(value=>value.toFixed(5)).join(','):'';
-  const url=new URL(link(item)+(pose?'?pose='+pose:''),location.href).href;
+  const url=new URL(link(item)+(live?.walk?.active?'?walk=1':pose?'?pose='+pose:''),location.href).href;
   try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:item.title+' · 浮光图册',url});else{await navigator.clipboard.writeText(url);notify('作品链接已复制')}}catch(error){if(error.name!=='AbortError')window.prompt('复制作品链接',url)}
 }
 function picture(item,path=item.thumbnail||item.cover){return media(path)?`<img loading="lazy" src="${esc(media(path))}" alt="${esc(item.title)}">`:`<span class="placeholder">${icon(glyphs[item.type])}</span>`}
@@ -66,19 +67,19 @@ function card(item){
   return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${esc(fullTitle(item))}</h3><small>${esc(stamp(item)||item.series)}</small></div>${icon('arrow-up-right')}</div></a>`
 }
 function gallery(){
-  const picks=items.filter(item=>item.type==='splat').slice(0,6);
+  const picks=items.filter(item=>item.type==='splat'||item.type==='model').slice(0,6);
   const item=picks[featured]||items[0];previous='#gallery';
   const hero=!item?'':`<section class="hero"><div class="reel">${picture(item,item.cover)}${item.preview?`<video id="film" muted playsinline loop preload="metadata" poster="${esc(media(item.cover))}" src="${esc(media(item.preview))}"></video>`:''}</div><div class="shade"></div>
     <div class="heroText"><div class="kicker"><b></b> 精选作品 <span>/</span> ${esc(item.date?.replaceAll('-','.'))}</div><h1>${esc(item.title)}</h1>
     <div class="sub">${icon(glyphs[item.type])}${labels[item.type]}<em></em>${esc(item.series||'个人作品')}${item.count?`<em></em>${Number(item.count).toLocaleString('en-US')} 点`:''}</div>
-    <div class="heroActions"><a class="primary" href="${link(item)}">${item.type==='splat'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
+    <div class="heroActions"><a class="primary" href="${link(item)}">${item.type==='splat'||item.type==='model'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
     ${item.preview?`<div class="movie">${button('play','play','播放预览')}<span>动态预览</span><div><i id="progress"></i></div></div>`:''}</section>`;
-  root.innerHTML=header()+`<main class="wrap home">${hero}<div class="tools"><h2>${localFiles?'本地作品':'全部作品'} <sup id="number"></sup></h2>${filters()}<div class="switch">${button('grid','layout-grid','网格视图')}${button('list','list','列表视图')}</div></div><div id="cards"></div><footer><span>© Deeps-Touch</span><span>浮光图册　/　SPLAT ATLAS</span></footer></main>`;
+  root.innerHTML=header()+`<main class="wrap home">${hero}<div class="tools"><h2>${localFiles?'本地作品':'全部作品'} <sup id="number"></sup></h2>${filters()}<div class="switch">${button('grid','layout-grid','网格视图')}${button('list','list','列表视图')}</div></div><div id="cards"></div><footer><span>© Deeps-Touch</span><a href="/cutbook/3dgs/">3DGS 制作指南 ↗</a><a href="/1217-pages/">所有页面 ↗</a><span>SPLAT ATLAS</span></footer></main>`;
   if(picks.length>1){
-    document.querySelector('.hero').insertAdjacentHTML('beforeend',`<div class="filmStrip">${picks.map((entry,i)=>`<button class="${i===featured?'current':''}" data-pick="${i}" aria-label="预览${esc(fullTitle(entry))}">${picture(entry)}<span>${esc(entry.variant||entry.title)}</span></button>`).join('')}</div>`);
+    document.querySelector('.hero').insertAdjacentHTML('beforeend',`<div class="filmStrip">${picks.map((entry,i)=>`<button class="${i===featured?'current':''}" data-pick="${i}" aria-label="预览${esc(fullTitle(entry))}">${picture(entry)}<span>${esc(entry.short||entry.variant||entry.title)}</span></button>`).join('')}</div>`);
     for(const btn of root.querySelectorAll('[data-pick]'))btn.onclick=()=>{featured=+btn.dataset.pick;cleanup();gallery()};
   }
-  const sections=[['','全部'],['splat','3DGS'],['pano','360° 全景'],['photo','照片']].filter(([type])=>!type||items.some(i=>i.type===type));
+  const sections=[['','全部'],['splat','3DGS'],['model','建模'],['pano','360° 全景'],['photo','照片']].filter(([type])=>!type||items.some(i=>i.type===type));
   root.querySelector('.tools').insertAdjacentHTML('afterend',`<div class="facets">${sections.map(([type,label])=>`<button data-kind="${type}">${label}<span>${items.filter(entry=>!type||entry.type===type).length}</span></button>`).join('')}<a href="#map">${icon('map-pinned')}地图浏览</a></div>`);
   for(const btn of root.querySelectorAll('[data-kind]'))btn.onclick=()=>{el('kind').value=btn.dataset.kind;el('kind').dispatchEvent(new Event('change'))};
   bindHeader();if(el('share'))el('share').onclick=()=>share(item);
@@ -99,14 +100,15 @@ function gallery(){
   };bindFilters(render);render();root.querySelectorAll(".card").forEach(card=>card.onclick=()=>{libraryScroll=scrollY});if(libraryScroll)scrollTo(0,libraryScroll);cleanup=()=>{if(video){video.ontimeupdate=video.onplay=video.onpause=null;video.pause()}for(const clip of root.querySelectorAll('.thumb video'))clip.pause()};
 }
 function viewer(item){
-  const splat=item.type==='splat',immersive=splat||item.type.startsWith('pano'),hasMovie=!!media(item.preview);
-  let lite=!!item.lite&&!item.src.endsWith('.sog')&&(matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true),controller,live,cycle=0;
+  const splat=item.type==='splat'||item.type==='model',immersive=splat||item.type.startsWith('pano'),hasMovie=!!media(item.preview);
+  let lite=!!item.lite&&(!item.src.endsWith('.sog')||item.walk)&&(matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true),controller,live,cycle=0;
   document.body.className='viewing';document.title=item.title+' · '+(item.id==='1223-babaozhou'?'12.23 高斯测试':'浮光图册');
   const external=safeURL(item.original||'');
   root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${previous}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(fullTitle(item))}</strong><small>${esc([labels[item.type],stamp(item)].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${item.type!=='link'?button('download','download','下载'):''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
   <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">打开原件链接 ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
   const downloads=downloadLinks(item),pair=item.pair&&items.find(entry=>entry.id===item.pair);
+  if(item.walk)el('details').insertAdjacentHTML('beforeend','<p>步行模式 · WASD 移动，拖动环视，空格跳跃，Shift 加速。准星瞄准附近地面，E 搭建，Q 拆除，R 回起点，Esc 退出。方块仅保存在此浏览器中。墙体与台阶碰撞为近似范围。</p>');
   el('details').insertAdjacentHTML('beforeend',`<dl class="metadata"><dt>拍摄时间</dt><dd>${esc(stamp(item)||'未记录')}</dd>${item.filename?`<dt>文件名</dt><dd>${esc(item.filename)}</dd>`:''}${item.width?`<dt>原图尺寸</dt><dd>${item.width} × ${item.height}</dd>`:''}${isLocated(item)?`<dt>GPS · WGS84</dt><dd>${item.location.join(', ')}</dd>`:''}</dl>${isLocated(item)?'<button id="locate">'+icon('map-pin')+' 在地图中查看</button>':''}`);
   if(el('locate'))el('locate').onclick=()=>{mapState={focus:item.id};kind=query=year='';location.hash='#map'};
   if(el('download')){
@@ -115,7 +117,7 @@ function viewer(item){
     el('closeSave').onclick=()=>el('saveList').hidden=true;
   }
   if(pair){
-    const order=['V1','V1r','V1.1','V4.1','V4.2'];
+    const order=['3DGS','近地建模','18.9m 全景','39.3m 全景','V1','V1r','V1.0','V1.1','V1.3 建模','V4.1','V4.2','V1 建模'];
     const variants=items.filter(entry=>entry.pair&&entry.title===item.title)
       .sort((a,b)=>order.indexOf(a.variant)-order.indexOf(b.variant));
     root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${esc(entry.variant)}</button>`).join('')}</div>`);
@@ -129,11 +131,11 @@ function viewer(item){
         }
         return (n+(target.offset?.[k]||0)-(item.offset?.[k]||0)).toFixed(6);
       };
-      const coords=live?[...live.camera.position.toArray(),...live.controls.target.toArray()].map(align):[];
-      location.hash=link(target)+(coords.length?'?pose='+coords.join(','):'');
+      const coords=live&&!live.walk?.active&&(!target.noPose&&!item.noPose)?[...live.camera.position.toArray(),...live.controls.target.toArray()].map(align):[];
+      location.hash=link(target)+(live?.walk?.active&&target.walk?'?walk=1':coords.length?'?pose='+coords.join(','):'');
     };
   }
-  const group=filtered().filter(entry=>splat?entry.type==='splat':['photo','pano'].includes(entry.type));
+  const group=filtered().filter(entry=>splat?['splat','model'].includes(entry.type):['photo','pano'].includes(entry.type));
   const pos=group.indexOf(item);
   if(pos>=0&&group.length>1){
     root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<a class="step prev" href="${link(group[(pos+group.length-1)%group.length])}" aria-label="上一个作品">${icon('chevron-left')}</a><a class="step next" href="${link(group[(pos+1)%group.length])}" aria-label="下一个作品">${icon('chevron-right')}</a>`);
@@ -145,7 +147,7 @@ function viewer(item){
   function fsChange(){el('fullscreen').innerHTML=icon(document.fullscreenElement?'minimize':'maximize');draw()}
   el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.querySelector('.viewer').classList.toggle('minimal')}catch{notify('浏览器不支持全屏')}};
   document.addEventListener('fullscreenchange',fsChange);
-  function keys(event){if(event.target.tagName==='SELECT')return;if(event.key==='Escape'){el('details').hidden=true;if(el('saveList'))el('saveList').hidden=true}if(event.key==='ArrowLeft')root.querySelector('.prev')?.click();if(event.key==='ArrowRight')root.querySelector('.next')?.click();if(event.key.toLowerCase()==='r')el('reset')?.click();if(event.key.toLowerCase()==='f')el('fullscreen').click()}
+  function keys(event){if(live?.walk?.active)return;if(event.target.tagName==='SELECT')return;if(event.key==='Escape'){el('details').hidden=true;if(el('saveList'))el('saveList').hidden=true}if(event.key==='ArrowLeft')root.querySelector('.prev')?.click();if(event.key==='ArrowRight')root.querySelector('.next')?.click();if(event.key.toLowerCase()==='r')el('reset')?.click();if(event.key.toLowerCase()==='f')el('fullscreen').click()}
   document.addEventListener('keydown',keys);
   if(el('quality')){el('quality').value=lite?'lite':'full';el('quality').onchange=()=>{lite=el('quality').value==='lite';load()}}
   function movie(message=''){
@@ -175,22 +177,29 @@ function viewer(item){
     const manual=()=>el('spin')?.classList.remove('on');
     try{
       const {mount}=await import('./scene.js');if(run!==cycle)return;
-      const result=await mount(stage,item,media(lite?item.lite:item.src),(bytes,total)=>{if(signal.aborted)return;el('status').textContent=bytes===total?'正在绘制高斯点':`场景加载中 · ${(bytes/1e6).toFixed(1)} MB`;if(total)el('bar').value=bytes/total},signal,manual,lite);
+      const settings=localFiles&&typeof item.walk==='string'?{...item,sky:item.sky?media(item.sky):null,walk:JSON.parse(await localFiles.get(item.walk).text())}:item;
+      const result=await mount(stage,settings,media(lite?item.lite:item.src),(bytes,total)=>{if(signal.aborted)return;el('status').textContent=bytes===total?'正在绘制高斯点':`场景加载中 · ${(bytes/1e6).toFixed(1)} MB`;if(total)el('bar').value=bytes/total},signal,manual,lite);
       if(run!==cycle)return;live=result;loading.hidden=true;
       live.canvas.addEventListener('webglcontextlost',()=>{if(!signal.aborted)movie('显存不足，已切换预览')},{once:true});
       const presets=item.views?.length>1?`<div class="presets">${item.views.map((view,index)=>`<button data-view="${index}" class="${index?'':'on'}">${esc(view.name)}</button>`).join('')}</div>`:'';
       bottom.innerHTML=`${presets}<div class="dock">${button('spin','rotate-3d','自动环绕','<span>环绕</span>')}${button('reset','scan','恢复初始视角','<span>复位</span>')}<em></em>${button('minus','minus','缩小')}${button('plus','plus','放大')}${hasMovie?'<em></em>'+button('movie','clapperboard','动态预览','<span>预览</span>'):''}</div>`;
       const choose=(index,immediate=false)=>{live.setMode('orbit');manual();live.view(index,immediate);for(const btn of bottom.querySelectorAll('[data-view]'))btn.classList.toggle('on',+btn.dataset.view===index)};
+      if(item.arc){el('spin').title='左右巡览';el('spin').setAttribute('aria-label','左右巡览');el('spin').querySelector('span').textContent='巡览'}
       if(item.type==='pano'){
         bottom.querySelector('.dock').insertAdjacentHTML('beforeend',button('flat','image','查看展开图','<span>展开</span>'));
         el('flat').onclick=()=>{const flat=stage.querySelector('.flat');if(flat){flat.remove();el('flat').classList.remove('on')}else{stage.insertAdjacentHTML('beforeend',`<img class="screen flat" src="${esc(media(item.src))}" alt="全景展开图">`);el('flat').classList.add('on')}};
       }
       const params=new URLSearchParams(location.hash.split('?')[1]),preset=Number(params.get('view'));
+      if(live.walk){
+        bottom.querySelector('.dock').insertAdjacentHTML('afterbegin',button('walk','footprints','第一人称步行','<span>步行</span>')+'<em></em>');
+        el('walk').onclick=()=>{live.setMode('orbit');manual();live.walk.toggle(true);el('walk').blur()};
+      }
       const pose=params.get('pose')?.split(',').map(Number);
       if(pose?.length===6&&pose.every(n=>Number.isFinite(n)&&Math.abs(n)<1e6)){
         live.camera.position.fromArray(pose);live.controls.target.fromArray(pose,3);live.controls.update();live.refresh();
         for(const btn of bottom.querySelectorAll('[data-view]'))btn.classList.remove('on')
       }else if(Number.isInteger(preset)&&item.views?.[preset])choose(preset,true);
+      if(live.walk&&params.get('walk')==='1')el('walk').click();
       for(const btn of bottom.querySelectorAll('[data-view]'))btn.onclick=()=>choose(+btn.dataset.view);
       el('spin').onclick=()=>live.setMode(el('spin').classList.toggle('on')?'turn':'orbit');el('reset').onclick=()=>choose(0);
       el('plus').onclick=()=>live.adjust(.82);el('minus').onclick=()=>live.adjust(1.22);if(el('movie'))el('movie').onclick=()=>movie();draw();

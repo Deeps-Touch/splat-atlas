@@ -1,5 +1,15 @@
 # 浮光图册 · Splat Atlas
 
+## 南昌 · 火炬广场与 699 夜航
+
+[火炬广场初版](https://deeps-touch.github.io/splat-atlas/#work/torch-v10) · [天空修复版](https://deeps-touch.github.io/splat-atlas/#work/torch-v11) · [步行进入阶梯剧场](https://deeps-touch.github.io/splat-atlas/#work/torch-v13?walk=1) · [高位全景](https://deeps-touch.github.io/splat-atlas/#work/guitar-pano20) · [低位全景](https://deeps-touch.github.io/splat-atlas/#work/guitar-pano58) · [丰川祥子表面网格](https://deeps-touch.github.io/splat-atlas/#work/saki-mesh)
+
+查看器顶部切换同一场景的不同版本。火炬广场旧版与修复版均保留完整高斯数量并提供 69.5 万点的移动端版本。两版在 Three.js 中统一为 Y 向上，原始 PLY 映射为 (16.5x, 16.5(z+0.184), −16.5y)。尺度以台阶估计。V1.1 将部分低空云层外移，保留原实拍建筑。V1.3 是近似重建的结构网格，背景从实拍高斯投影为远景，无法提供完整的远景视差。头壳网格由多机位纹理投影得到，发丝及下颌仍可见局部接缝。
+
+点「步行」切换到人眼高度。WASD 移动，按住 Shift 加速，拖动环视，空格跳跃，R 回到起点，Esc 返回环绕。手机用左侧摇杆和右侧滑动。对准近处地面或方块，按 E 放置、Q 拆除，或点底部按钮。最多放置 96 个方块，保存在当前浏览器内。碰撞采用按建筑轮廓近似拟合的盒体，远景、树叶及细节没有独立碰撞。
+
+浏览器使用 Three.js r184 的 GLTFLoader、SkeletonUtils 与 BufferGeometryUtils，许可证随 vendor 目录一并提供。本地体验时请从 HTTP 服务启动站点。查看 [3DGS 制作指南](https://deeps-touch.github.io/cutbook/3dgs/) 或 [仓库目录](https://deeps-touch.github.io/1217-pages/#repositories)。
+
 ## 丰川祥子 V4.1 与 V4.2
 
 [**V4.1 头壳如何制作 · 筛图、训练、晒图与修补空洞**](tools/sakiko-v4/README.md) · [V4.2 修复脚本](tools/sakiko-v4/repair_v42.py) · [下载两版原始 PLY](https://github.com/Deeps-Touch/splat-atlas/releases/tag/sakiko-v4)

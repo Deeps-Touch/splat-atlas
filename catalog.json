@@ -2,6 +2,461 @@
   "version": 2,
   "items": [
     {
+      "id": "torch-v11",
+      "title": "火炬广场主建筑",
+      "variant": "V1.1",
+      "series": "暮色柱廊 · 天空修复",
+      "type": "splat",
+      "pair": "torch-v10",
+      "description": "依据实拍高斯调整近顶云层，减弱少量悬浮核。点击步行可从台阶前进入广场。尺度按现场台阶估算，碰撞范围经过简化。",
+      "date": "2026-12-26",
+      "place": "南昌 · 火炬广场",
+      "location": [
+        28.6910533,
+        115.9441187
+      ],
+      "target": [
+        -0.825,
+        4.356,
+        -0.33
+      ],
+      "views": [
+        {
+          "name": "全景",
+          "eye": [
+            -13.53,
+            12.111,
+            21.45
+          ],
+          "target": [
+            -0.825,
+            4.356,
+            -0.33
+          ]
+        },
+        {
+          "name": "柱廊",
+          "eye": [
+            -11.88,
+            3.4485,
+            7.095
+          ],
+          "target": [
+            -5.115,
+            6.006,
+            -5.445
+          ]
+        },
+        {
+          "name": "阶前",
+          "eye": [
+            -2.475,
+            1.9635,
+            3.96
+          ],
+          "target": [
+            9.24,
+            4.686,
+            -1.32
+          ]
+        },
+        {
+          "name": "俯瞰",
+          "eye": [
+            -1.65,
+            29.436,
+            -0.825
+          ],
+          "target": [
+            -2.475,
+            4.686,
+            1.65
+          ]
+        }
+      ],
+      "fov": 51,
+      "walk": "media/torch-v11/walk.json",
+      "bg": "#9eb3cc",
+      "src": "media/torch-v11/full.sog",
+      "srcBytes": 40605976,
+      "cover": "media/torch-v11/cover.webp",
+      "short": "火炬",
+      "count": 2999520,
+      "liteCount": 695000,
+      "transform": {
+        "scale": 16.5,
+        "position": [
+          0,
+          3.036,
+          0
+        ],
+        "rotate": [
+          -1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "lite": "media/torch-v11/lite.splat",
+      "preview": "media/torch-v11/preview.mp4"
+    },
+    {
+      "id": "torch-v13",
+      "title": "火炬广场主建筑",
+      "variant": "V1.3 建模",
+      "series": "阶梯剧场 · 结构模型",
+      "type": "model",
+      "pair": "torch-v11",
+      "description": "以实拍高斯和全景影像为参照重建的结构模型。着重呈现阶梯、柱廊与地坪，尺寸为近似值。",
+      "date": "2026-12-26",
+      "place": "南昌 · 火炬广场",
+      "location": [
+        28.6910533,
+        115.9441187
+      ],
+      "target": [
+        -0.825,
+        4.356,
+        -0.33
+      ],
+      "views": [
+        {
+          "name": "全景",
+          "eye": [
+            -13.53,
+            12.111,
+            21.45
+          ],
+          "target": [
+            -0.825,
+            4.356,
+            -0.33
+          ]
+        },
+        {
+          "name": "柱廊",
+          "eye": [
+            -11.88,
+            3.4485,
+            7.095
+          ],
+          "target": [
+            -5.115,
+            6.006,
+            -5.445
+          ]
+        },
+        {
+          "name": "阶前",
+          "eye": [
+            -2.475,
+            1.9635,
+            3.96
+          ],
+          "target": [
+            9.24,
+            4.686,
+            -1.32
+          ]
+        },
+        {
+          "name": "俯瞰",
+          "eye": [
+            -1.65,
+            29.436,
+            -0.825
+          ],
+          "target": [
+            -2.475,
+            4.686,
+            1.65
+          ]
+        }
+      ],
+      "fov": 51,
+      "walk": "media/torch-v11/walk.json",
+      "bg": "#9eb3cc",
+      "src": "media/torch-v13/main.glb",
+      "srcBytes": 8654656,
+      "cover": "media/torch-v13/cover.webp",
+      "short": "剧场",
+      "light": 1.86,
+      "sun": 2.0,
+      "sky": "media/torch-v13/sky.jpg"
+    },
+    {
+      "title": "丰川祥子",
+      "alignOrigin": [
+        0,
+        0,
+        0
+      ],
+      "alignScale": [
+        1,
+        1,
+        1
+      ],
+      "date": "2026-12-23",
+      "time": "23:29:05",
+      "place": "南昌",
+      "location": [
+        28.6905802,
+        115.9445477
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 46,
+      "target": [
+        0.0,
+        -0.84,
+        0.0
+      ],
+      "views": [
+        {
+          "name": "正面",
+          "eye": [
+            0,
+            -0.92,
+            7.88
+          ],
+          "target": [
+            0,
+            -1.27,
+            0
+          ]
+        },
+        {
+          "name": "面部",
+          "eye": [
+            0,
+            -0.2,
+            3.72
+          ],
+          "target": [
+            0,
+            -0.32,
+            0.6
+          ]
+        },
+        {
+          "name": "右脸",
+          "eye": [
+            -1.46,
+            0.09,
+            3.5
+          ],
+          "target": [
+            0,
+            -0.29,
+            0.41
+          ]
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            4.206382,
+            -0.100075,
+            1.20616
+          ],
+          "target": [
+            0.0,
+            -0.56,
+            0.0
+          ]
+        },
+        {
+          "name": "后脑",
+          "eye": [
+            1.588974,
+            -0.179711,
+            -6.373026
+          ],
+          "target": [
+            0.0,
+            -1.22,
+            0.0
+          ]
+        }
+      ],
+      "id": "saki-mesh",
+      "variant": "V1 建模",
+      "type": "model",
+      "series": "单头 · 表面网格",
+      "pair": "saki-v42",
+      "description": "从单头高斯提取表面，使用 16 个机位投影纹理。约 23.5 万三角面。发束、下颌侧面有接缝，局部为近似网格。",
+      "src": "media/saki-mesh/main.glb",
+      "srcBytes": 11657396,
+      "cover": "media/saki-mesh/cover.webp",
+      "short": "头壳",
+      "bg": "#22282e"
+    },
+    {
+      "id": "guitar-pano58",
+      "title": "699 电吉他",
+      "type": "pano",
+      "series": "Mini 3 · 夜航全景",
+      "variant": "18.9m 全景",
+      "date": "2026-12-27",
+      "place": "南昌 · 699",
+      "location": [
+        28.67050047,
+        115.93695958
+      ],
+      "width": 6144,
+      "height": 3072,
+      "src": "media/guitar-pano58/sphere.jpg",
+      "bytes": 3754960,
+      "cover": "media/guitar-pano58/cover.webp",
+      "description": "无人机相对高度约 18.9 米。由同一机位的多张实拍照片拼接，天顶缺失部分经色彩延展处理。",
+      "views": [
+        {
+          "name": "琴身",
+          "eye": [
+            0.009960555324681397,
+            0.00034992854604336195,
+            -0.0008154064241990209
+          ]
+        }
+      ],
+      "fov": 79,
+      "noPose": true,
+      "pair": "guitar-pano20",
+      "time": "00:25:46"
+    },
+    {
+      "id": "guitar-pano20",
+      "title": "699 电吉他",
+      "type": "pano",
+      "series": "Mini 3 · 夜航全景",
+      "variant": "39.3m 全景",
+      "date": "2026-12-27",
+      "place": "南昌 · 699",
+      "location": [
+        28.67053158,
+        115.93688461
+      ],
+      "width": 6144,
+      "height": 3072,
+      "src": "media/guitar-pano20/sphere.jpg",
+      "bytes": 3931063,
+      "cover": "media/guitar-pano20/cover.webp",
+      "description": "无人机相对高度约 39.3 米。由同一机位的多张实拍照片拼接，天顶缺失部分经色彩延展处理。",
+      "views": [
+        {
+          "name": "琴身",
+          "eye": [
+            0.00816103262483442,
+            0.0052949062645648816,
+            -0.0023154943631673486
+          ]
+        }
+      ],
+      "fov": 79,
+      "noPose": true,
+      "pair": "guitar-pano58",
+      "time": "00:11:42"
+    },
+    {
+      "id": "torch-v10",
+      "title": "火炬广场主建筑",
+      "variant": "V1.0",
+      "series": "全景实拍 · 初版",
+      "type": "splat",
+      "pair": "torch-v11",
+      "description": "DJI Osmo 360 拍摄的广场主建筑。初版保留低空高斯，适合与修复版对照。",
+      "date": "2026-12-26",
+      "place": "南昌 · 火炬广场",
+      "location": [
+        28.6910533,
+        115.9441187
+      ],
+      "target": [
+        -0.825,
+        4.356,
+        -0.33
+      ],
+      "views": [
+        {
+          "name": "全景",
+          "eye": [
+            -13.53,
+            12.111,
+            21.45
+          ],
+          "target": [
+            -0.825,
+            4.356,
+            -0.33
+          ]
+        },
+        {
+          "name": "柱廊",
+          "eye": [
+            -11.88,
+            3.4485,
+            7.095
+          ],
+          "target": [
+            -5.115,
+            6.006,
+            -5.445
+          ]
+        },
+        {
+          "name": "阶前",
+          "eye": [
+            -2.475,
+            1.9635,
+            3.96
+          ],
+          "target": [
+            9.24,
+            4.686,
+            -1.32
+          ]
+        },
+        {
+          "name": "俯瞰",
+          "eye": [
+            -1.65,
+            29.436,
+            -0.825
+          ],
+          "target": [
+            -2.475,
+            4.686,
+            1.65
+          ]
+        }
+      ],
+      "fov": 51,
+      "walk": "media/torch-v11/walk.json",
+      "bg": "#9eb3cc",
+      "src": "media/torch-v10/full.sog",
+      "srcBytes": 48891046,
+      "cover": "media/torch-v10/cover.webp",
+      "short": "初版",
+      "count": 2999661,
+      "liteCount": 695000,
+      "transform": {
+        "scale": 16.5,
+        "position": [
+          0,
+          3.036,
+          0
+        ],
+        "rotate": [
+          -1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "lite": "media/torch-v10/lite.splat",
+      "preview": "media/torch-v10/preview.mp4"
+    },
+    {
       "id": "saki-v41",
       "title": "丰川祥子",
       "variant": "V4.1",
@@ -178,8 +633,7 @@
             0.0,
             -0.84,
             0.0
-          ],
-          "image": "media/saki-v42/0.webp"
+          ]
         },
         {
           "name": "右脸",
@@ -192,8 +646,7 @@
             0.0,
             -0.28,
             0.42
-          ],
-          "image": "media/saki-v42/1.webp"
+          ]
         },
         {
           "name": "侧面",
@@ -206,8 +659,7 @@
             0.0,
             -0.56,
             0.0
-          ],
-          "image": "media/saki-v42/2.webp"
+          ]
         },
         {
           "name": "后脑",
@@ -220,8 +672,7 @@
             0.0,
             -1.22,
             0.0
-          ],
-          "image": "media/saki-v42/3.webp"
+          ]
         },
         {
           "name": "头顶",
@@ -234,8 +685,7 @@
             0.0,
             -0.26,
             0.0
-          ],
-          "image": "media/saki-v42/4.webp"
+          ]
         }
       ],
       "count": 334984,
