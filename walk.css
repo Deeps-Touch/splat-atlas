@@ -15,3 +15,8 @@
 @media(max-width:360px){.viewer .dock button{padding:0 8px}.viewer .dock em{margin:0}.walkStick{left:12px;width:92px;height:92px}.walkTools{right:10px}}
 @media(max-height:440px){.walkHint{display:none}.walkTools{bottom:12px}.walkStick{bottom:16px}}
 
+
+.reel video[data-portrait],.thumb video[data-portrait]{object-fit:contain!important;background:#10121b}
+.reel:has(video[data-portrait])>img{filter:blur(28px) brightness(.54);transform:scale(1.15)}
+.home .reel video[data-portrait]{background:transparent;object-position:66% center}
+@media(max-width:650px){.home .reel video[data-portrait]{object-position:center 30%}}

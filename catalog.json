@@ -97,7 +97,75 @@
         ]
       },
       "lite": "media/torch-v11/lite.splat",
-      "preview": "media/torch-v11/preview.mp4"
+      "preview": "media/torch-v11/preview.mp4",
+      "previewBytes": 7348407
+    },
+    {
+      "id": "guitar-699",
+      "type": "splat",
+      "title": "699 电吉他",
+      "series": "Mini 3 · 夜间航拍",
+      "short": "电吉他",
+      "variant": "3DGS",
+      "pair": "guitar-pano58",
+      "noPose": true,
+      "date": "2026-12-27",
+      "time": "00:18",
+      "description": "航拍实景以琴身正面为主。左右拖动查看正面弧线，步行模式为低机位外推，背后与近地细节缺少实拍覆盖。上方可切换两处全景。",
+      "place": "南昌 · 699",
+      "location": [
+        28.6706873,
+        115.9368749
+      ],
+      "src": "media/guitar-699/full.sog",
+      "srcBytes": 8471771,
+      "count": 604233,
+      "cover": "media/guitar-699/cover.webp",
+      "bg": "#0e111a",
+      "walk": "media/guitar-699/walk.json",
+      "fov": 62,
+      "arc": true,
+      "target": [
+        0,
+        16.2,
+        0
+      ],
+      "views": [
+        {
+          "name": "正面",
+          "eye": [
+            4,
+            24,
+            43
+          ]
+        },
+        {
+          "name": "左侧",
+          "eye": [
+            -21,
+            20,
+            30
+          ]
+        },
+        {
+          "name": "右侧",
+          "eye": [
+            21,
+            20,
+            30
+          ]
+        },
+        {
+          "name": "高位",
+          "eye": [
+            0,
+            37,
+            37
+          ]
+        }
+      ],
+      "lite": "media/guitar-699/lite.splat",
+      "liteCount": 250000
     },
     {
       "id": "torch-v13",
@@ -181,7 +249,75 @@
       "short": "剧场",
       "light": 1.86,
       "sun": 2.0,
-      "sky": "media/torch-v13/sky.jpg"
+      "sky": "media/torch-v13/sky.jpg",
+      "preview": "media/torch-v13/preview.mp4",
+      "previewBytes": 6624714
+    },
+    {
+      "id": "guitar-mesh",
+      "type": "model",
+      "title": "699 电吉他",
+      "series": "Mini 3 · 结构示意",
+      "short": "街景",
+      "variant": "近地建模",
+      "pair": "guitar-699",
+      "noPose": true,
+      "date": "2026-12-27",
+      "time": "00:18",
+      "description": "依据航拍影像制作的近地漫游模型。琴身、铺装、商铺与花坛为近似几何，周边远景经简化。点击步行可走近琴身。",
+      "place": "南昌 · 699",
+      "location": [
+        28.6706873,
+        115.9368749
+      ],
+      "src": "media/guitar-mesh/main.glb",
+      "srcBytes": 4693084,
+      "cover": "media/guitar-mesh/cover.webp",
+      "bg": "#0e111a",
+      "walk": "media/guitar-mesh/walk.json",
+      "fov": 62,
+      "arc": true,
+      "target": [
+        0,
+        16.2,
+        0
+      ],
+      "views": [
+        {
+          "name": "正面",
+          "eye": [
+            4,
+            24,
+            43
+          ]
+        },
+        {
+          "name": "左侧",
+          "eye": [
+            -21,
+            20,
+            30
+          ]
+        },
+        {
+          "name": "右侧",
+          "eye": [
+            21,
+            20,
+            30
+          ]
+        },
+        {
+          "name": "高位",
+          "eye": [
+            0,
+            37,
+            37
+          ]
+        }
+      ],
+      "preview": "media/guitar-mesh/preview.mp4",
+      "previewBytes": 7021532
     },
     {
       "title": "丰川祥子",
@@ -290,7 +426,9 @@
       "srcBytes": 11657396,
       "cover": "media/saki-mesh/cover.webp",
       "short": "头壳",
-      "bg": "#22282e"
+      "bg": "#22282e",
+      "preview": "media/saki-mesh/preview.mp4",
+      "previewBytes": 2031325
     },
     {
       "id": "guitar-pano58",
@@ -454,7 +592,8 @@
         ]
       },
       "lite": "media/torch-v10/lite.splat",
-      "preview": "media/torch-v10/preview.mp4"
+      "preview": "media/torch-v10/preview.mp4",
+      "previewBytes": 6373334
     },
     {
       "id": "saki-v41",

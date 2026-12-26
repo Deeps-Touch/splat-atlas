@@ -18,8 +18,9 @@ const sizeLabel=bytes=>bytes?' · '+(bytes/1e6).toFixed(1)+' MB':'';
 function downloadLinks(item){
   if(item.type==='link')return '';
   const anchor=(url,label,filename,bytes,release=false)=>url?`<a href="${esc(media(url))}" download="${esc(filename)}" ${release?'target="_blank" rel="noopener"':''}>${icon('download')}<span>${label}${sizeLabel(bytes)}</span></a>`:'';
-  if(item.type==='model')return anchor(item.src,'三维模型 · GLB',fullTitle(item)+'.glb',item.srcBytes);
-  if(item.type==='splat')return anchor(item.ply,'原始 PLY',item.filename,item.bytes,true)+anchor(item.src,'网页模型',fullTitle(item)+'.'+item.src.split('.').pop(),item.srcBytes||item.count*32)+anchor(item.lite,'轻量模型',fullTitle(item)+'-lite.splat',item.liteCount*32);
+  const film=item.previewBytes?anchor(item.preview,'运镜预览 · MP4',fullTitle(item)+'-preview.mp4',item.previewBytes):'';
+  if(item.type==='model')return anchor(item.src,'三维模型 · GLB',fullTitle(item)+'.glb',item.srcBytes)+film;
+  if(item.type==='splat')return anchor(item.ply,'原始 PLY',item.filename,item.bytes,true)+anchor(item.src,'网页模型',fullTitle(item)+'.'+item.src.split('.').pop(),item.srcBytes||item.count*32)+anchor(item.lite,'轻量模型',fullTitle(item)+'-lite.splat',item.liteCount*32)+film;
   return anchor(item.download||item.src,item.download?'原始 JPG':'下载文件',item.filename||item.src.split('/').pop(),item.bytes);
 }
 function media(value){
@@ -64,12 +65,12 @@ function filters(){
 }
 function bindFilters(render){el('search').oninput=event=>{query=event.target.value;render()};el('kind').onchange=event=>{kind=event.target.value;render()};el('year').onchange=event=>{year=event.target.value;render()}}
 function card(item){
-  return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${esc(fullTitle(item))}</h3><small>${esc(stamp(item)||item.series)}</small></div>${icon('arrow-up-right')}</div></a>`
+  return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video ${item.id==='guitar-699'?'data-portrait':''} muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${esc(fullTitle(item))}</h3><small>${esc(stamp(item)||item.series)}</small></div>${icon('arrow-up-right')}</div></a>`
 }
 function gallery(){
   const picks=items.filter(item=>item.type==='splat'||item.type==='model').slice(0,6);
   const item=picks[featured]||items[0];previous='#gallery';
-  const hero=!item?'':`<section class="hero"><div class="reel">${picture(item,item.cover)}${item.preview?`<video id="film" muted playsinline loop preload="metadata" poster="${esc(media(item.cover))}" src="${esc(media(item.preview))}"></video>`:''}</div><div class="shade"></div>
+  const hero=!item?'':`<section class="hero"><div class="reel">${picture(item,item.cover)}${item.preview?`<video id="film" ${item.id==='guitar-699'?'data-portrait':''} muted playsinline loop preload="metadata"  poster="${esc(media(item.cover))}" src="${esc(media(item.preview))}"></video>`:''}</div><div class="shade"></div>
     <div class="heroText"><div class="kicker"><b></b> 精选作品 <span>/</span> ${esc(item.date?.replaceAll('-','.'))}</div><h1>${esc(item.title)}</h1>
     <div class="sub">${icon(glyphs[item.type])}${labels[item.type]}<em></em>${esc(item.series||'个人作品')}${item.count?`<em></em>${Number(item.count).toLocaleString('en-US')} 点`:''}</div>
     <div class="heroActions"><a class="primary" href="${link(item)}">${item.type==='splat'||item.type==='model'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
