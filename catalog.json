@@ -2,13 +2,13 @@
   "version": 2,
   "items": [
     {
-      "id": "torch-v11",
+      "id": "torch-v10",
       "title": "火炬广场主建筑",
-      "variant": "V1.1",
-      "series": "暮色柱廊 · 天空修复",
+      "variant": "V1.0",
+      "series": "全景实拍 · 初版",
       "type": "splat",
-      "pair": "torch-v10",
-      "description": "依据实拍高斯调整近顶云层，减弱少量悬浮核。点击步行可从台阶前进入广场。尺度按现场台阶估算，碰撞范围经过简化。",
+      "pair": "torch-v11",
+      "description": "DJI Osmo 360 拍摄的广场主建筑。初版保留低空高斯，适合与修复版对照。",
       "date": "2026-12-26",
       "place": "南昌 · 火炬广场",
       "location": [
@@ -77,11 +77,11 @@
       "fov": 51,
       "walk": "media/torch-v11/walk.json",
       "bg": "#9eb3cc",
-      "src": "media/torch-v11/full.sog",
-      "srcBytes": 40605976,
-      "cover": "media/torch-v11/cover.webp",
-      "short": "火炬",
-      "count": 2999520,
+      "src": "media/torch-v10/full.sog",
+      "srcBytes": 48891046,
+      "cover": "media/torch-v10/cover.webp",
+      "short": "火炬 V1.0",
+      "count": 2999661,
       "liteCount": 695000,
       "transform": {
         "scale": 16.5,
@@ -96,10 +96,10 @@
           0
         ]
       },
-      "lite": "media/torch-v11/mobile.sog",
-      "preview": "media/torch-v11/preview.mp4",
-      "previewBytes": 7348407,
-      "liteBytes": 8660064
+      "lite": "media/torch-v10/mobile.sog",
+      "preview": "media/torch-v10/preview.mp4",
+      "previewBytes": 6373334,
+      "liteBytes": 8747700
     },
     {
       "id": "guitar-699",
@@ -172,13 +172,220 @@
       "previewBytes": 3181515
     },
     {
+      "id": "torch-v11",
+      "title": "火炬广场主建筑",
+      "variant": "V1.1.1",
+      "series": "暮色柱廊 · 中央云层修正",
+      "type": "splat",
+      "pair": "torch-v10",
+      "description": "保留 V1.0 的楼体、柱廊与树木，仅调整广场中央上方的低云。场景尺寸以台阶高度估算，碰撞范围经过简化。",
+      "date": "2026-12-26",
+      "place": "南昌 · 火炬广场",
+      "location": [
+        28.6910533,
+        115.9441187
+      ],
+      "target": [
+        -0.825,
+        4.356,
+        -0.33
+      ],
+      "views": [
+        {
+          "name": "全景",
+          "eye": [
+            -13.53,
+            12.111,
+            21.45
+          ],
+          "target": [
+            -0.825,
+            4.356,
+            -0.33
+          ]
+        },
+        {
+          "name": "柱廊",
+          "eye": [
+            -11.88,
+            3.4485,
+            7.095
+          ],
+          "target": [
+            -5.115,
+            6.006,
+            -5.445
+          ]
+        },
+        {
+          "name": "阶前",
+          "eye": [
+            -2.475,
+            1.9635,
+            3.96
+          ],
+          "target": [
+            9.24,
+            4.686,
+            -1.32
+          ]
+        },
+        {
+          "name": "俯瞰",
+          "eye": [
+            -1.65,
+            29.436,
+            -0.825
+          ],
+          "target": [
+            -2.475,
+            4.686,
+            1.65
+          ]
+        }
+      ],
+      "fov": 51,
+      "walk": "media/torch-v11/walk.json",
+      "bg": "#9eb3cc",
+      "src": "media/torch-v11/full.sog",
+      "srcBytes": 47640950,
+      "cover": "media/torch-v11/cover.webp",
+      "short": "修正版",
+      "count": 2999661,
+      "liteCount": 1340000,
+      "transform": {
+        "scale": 16.5,
+        "position": [
+          0,
+          3.036,
+          0
+        ],
+        "rotate": [
+          -1.5707963267948966,
+          0,
+          0
+        ]
+      },
+      "lite": "media/torch-v11/mobile.sog",
+      "liteBytes": 16742670
+    },
+    {
+      "title": "丰川祥子",
+      "alignOrigin": [
+        0,
+        0,
+        0
+      ],
+      "alignScale": [
+        1,
+        1,
+        1
+      ],
+      "date": "2026-12-23",
+      "time": "23:29:05",
+      "place": "南昌",
+      "location": [
+        28.6905802,
+        115.9445477
+      ],
+      "up": [
+        0,
+        1,
+        0
+      ],
+      "fov": 45,
+      "target": [
+        0,
+        -1.1,
+        0
+      ],
+      "views": [
+        {
+          "name": "正面",
+          "eye": [
+            0,
+            -0.68,
+            7.94
+          ],
+          "target": [
+            0,
+            -1.4,
+            0
+          ]
+        },
+        {
+          "name": "面部",
+          "eye": [
+            0,
+            -0.12,
+            3.4
+          ],
+          "target": [
+            0,
+            -0.26,
+            0.48
+          ]
+        },
+        {
+          "name": "右脸",
+          "eye": [
+            -1.46,
+            0.09,
+            3.5
+          ],
+          "target": [
+            0,
+            -0.29,
+            0.41
+          ]
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            4.206382,
+            -0.100075,
+            1.20616
+          ],
+          "target": [
+            0.0,
+            -0.56,
+            0.0
+          ]
+        },
+        {
+          "name": "后脑",
+          "eye": [
+            1.588974,
+            -0.179711,
+            -6.373026
+          ],
+          "target": [
+            0.0,
+            -1.22,
+            0.0
+          ]
+        }
+      ],
+      "id": "saki-mesh-v2",
+      "variant": "V2 建模",
+      "type": "model",
+      "series": "单头 · 网格重建",
+      "pair": "saki-mesh",
+      "description": "面部与发型分别建模，融合 81 个机位的纹理，约 28.28 万个三角面。使用正面原片校正五官，遮挡处的发束、耳部和下颌采用拟合补面。",
+      "src": "media/saki-mesh-v2/main.glb",
+      "srcBytes": 12384956,
+      "cover": "media/saki-mesh-v2/cover.webp",
+      "short": "头壳 V2",
+      "bg": "#22282e"
+    },
+    {
       "id": "torch-v13",
       "title": "火炬广场主建筑",
       "variant": "V1.3 建模",
       "series": "阶梯剧场 · 结构模型",
       "type": "model",
       "pair": "torch-v11",
-      "description": "以实拍高斯和全景影像为参照重建的结构模型。着重呈现阶梯、柱廊与地坪，尺寸为近似值。",
+      "description": "根据实拍台阶和柱廊重建剧场，配合更新的实景全景天空球。远景建筑采用投影展示，不具备独立视差和碰撞。",
       "date": "2026-12-26",
       "place": "南昌 · 火炬广场",
       "location": [
@@ -253,9 +460,7 @@
       "short": "剧场",
       "light": 1.86,
       "sun": 2.0,
-      "sky": "media/torch-v13/sky.jpg",
-      "preview": "media/torch-v13/preview.mp4",
-      "previewBytes": 6624714
+      "sky": "media/torch-v13/sky.jpg"
     },
     {
       "id": "guitar-mesh",
@@ -429,7 +634,7 @@
       "src": "media/saki-mesh/main.glb",
       "srcBytes": 11657396,
       "cover": "media/saki-mesh/cover.webp",
-      "short": "头壳",
+      "short": "头壳 V1",
       "bg": "#22282e",
       "preview": "media/saki-mesh/preview.mp4",
       "previewBytes": 2031325
@@ -499,106 +704,6 @@
       "noPose": true,
       "pair": "guitar-pano58",
       "time": "00:11:42"
-    },
-    {
-      "id": "torch-v10",
-      "title": "火炬广场主建筑",
-      "variant": "V1.0",
-      "series": "全景实拍 · 初版",
-      "type": "splat",
-      "pair": "torch-v11",
-      "description": "DJI Osmo 360 拍摄的广场主建筑。初版保留低空高斯，适合与修复版对照。",
-      "date": "2026-12-26",
-      "place": "南昌 · 火炬广场",
-      "location": [
-        28.6910533,
-        115.9441187
-      ],
-      "target": [
-        -0.825,
-        4.356,
-        -0.33
-      ],
-      "views": [
-        {
-          "name": "全景",
-          "eye": [
-            -13.53,
-            12.111,
-            21.45
-          ],
-          "target": [
-            -0.825,
-            4.356,
-            -0.33
-          ]
-        },
-        {
-          "name": "柱廊",
-          "eye": [
-            -11.88,
-            3.4485,
-            7.095
-          ],
-          "target": [
-            -5.115,
-            6.006,
-            -5.445
-          ]
-        },
-        {
-          "name": "阶前",
-          "eye": [
-            -2.475,
-            1.9635,
-            3.96
-          ],
-          "target": [
-            9.24,
-            4.686,
-            -1.32
-          ]
-        },
-        {
-          "name": "俯瞰",
-          "eye": [
-            -1.65,
-            29.436,
-            -0.825
-          ],
-          "target": [
-            -2.475,
-            4.686,
-            1.65
-          ]
-        }
-      ],
-      "fov": 51,
-      "walk": "media/torch-v11/walk.json",
-      "bg": "#9eb3cc",
-      "src": "media/torch-v10/full.sog",
-      "srcBytes": 48891046,
-      "cover": "media/torch-v10/cover.webp",
-      "short": "初版",
-      "count": 2999661,
-      "liteCount": 695000,
-      "transform": {
-        "scale": 16.5,
-        "position": [
-          0,
-          3.036,
-          0
-        ],
-        "rotate": [
-          -1.5707963267948966,
-          0,
-          0
-        ]
-      },
-      "lite": "media/torch-v10/mobile.sog",
-      "preview": "media/torch-v10/preview.mp4",
-      "previewBytes": 6373334,
-      "liteBytes": 8747700
     },
     {
       "id": "saki-v41",

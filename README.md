@@ -2,9 +2,9 @@
 
 ## 南昌 · 火炬广场与 699 夜航
 
-[火炬广场初版](https://deeps-touch.github.io/splat-atlas/#work/torch-v10) · [天空修复版](https://deeps-touch.github.io/splat-atlas/#work/torch-v11) · [步行进入阶梯剧场](https://deeps-touch.github.io/splat-atlas/#work/torch-v13?walk=1) · [699 电吉他高斯](https://deeps-touch.github.io/splat-atlas/#work/guitar-699) · [近地建模步行](https://deeps-touch.github.io/splat-atlas/#work/guitar-mesh?walk=1) · [高位全景](https://deeps-touch.github.io/splat-atlas/#work/guitar-pano20) · [低位全景](https://deeps-touch.github.io/splat-atlas/#work/guitar-pano58) · [丰川祥子表面网格](https://deeps-touch.github.io/splat-atlas/#work/saki-mesh)
+[火炬广场初版](https://deeps-touch.github.io/splat-atlas/#work/torch-v10) · [天空修复版](https://deeps-touch.github.io/splat-atlas/#work/torch-v11) · [步行进入阶梯剧场](https://deeps-touch.github.io/splat-atlas/#work/torch-v13?walk=1) · [699 电吉他高斯](https://deeps-touch.github.io/splat-atlas/#work/guitar-699) · [近地建模步行](https://deeps-touch.github.io/splat-atlas/#work/guitar-mesh?walk=1) · [高位全景](https://deeps-touch.github.io/splat-atlas/#work/guitar-pano20) · [低位全景](https://deeps-touch.github.io/splat-atlas/#work/guitar-pano58) · [丰川祥子 V1](https://deeps-touch.github.io/splat-atlas/#work/saki-mesh) · [丰川祥子 V2](https://deeps-touch.github.io/splat-atlas/#work/saki-mesh-v2)
 
-查看器顶部切换同一场景的不同版本。火炬广场旧版与修复版均保留完整高斯数量并提供 69.5 万点的移动端版本。两版在 Three.js 中统一为 Y 向上，原始 PLY 映射为 (16.5x, 16.5(z+0.184), −16.5y)。尺度以台阶估计。V1.1 将部分低空云层外移，保留原实拍建筑。V1.3 是近似重建的结构网格，背景从实拍高斯投影为远景，无法提供完整的远景视差。头壳网格由多机位纹理投影得到，发丝及下颌仍可见局部接缝。
+查看器顶部切换同一场景的不同版本。火炬广场 V1.0 和 V1.1.1 均保留 2,999,661 个高斯，轻量版分别为 69.5 万和 134 万点。两版在 Three.js 中统一为 Y 向上，原始 PLY 映射为 (16.5x, 16.5(z+0.184), −16.5y)。尺度以台阶估计。V1.1.1 保留原版建筑和树木，只修正剧场中央上方低云。为保留细节，修正版在常规设备上优先载入高清版，省流量或低内存设备可用轻量版。V1.3 是近似重建的结构网格，背景从实拍高斯投影为远景，无法提供完整的远景视差。头壳 V2 采用面部和发型双壳建模及多机位纹理融合，部分遮挡细节为拟合补面。
 
 699 电吉他有航拍高斯、近地建模和两处独立全景。拍摄主要覆盖正面弧线，高斯限制环绕角度，步行时低机位图像属于外推，地面和侧后方细节可能不完整。推荐用近地建模版探索广场，店面和天际线为近似重建。高斯带 25 万点轻量版，完整版保留训练后清理过的点集。
 

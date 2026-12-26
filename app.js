@@ -102,7 +102,7 @@ function gallery(){
 }
 function viewer(item){
   const splat=item.type==='splat'||item.type==='model',immersive=splat||item.type.startsWith('pano'),hasMovie=!!media(item.preview);
-  let lite=!!item.lite&&(!item.src.endsWith('.sog')||item.walk)&&(matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true),controller,live,cycle=0;
+  let lite=!!item.lite&&(!item.src.endsWith('.sog')||item.walk)&&((item.id!=='torch-v11'||(navigator.deviceMemory||4)<4)&&matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true),controller,live,cycle=0;
   document.body.className='viewing';document.title=item.title+' · '+(item.id==='1223-babaozhou'?'12.23 高斯测试':'浮光图册');
   const external=safeURL(item.original||'');
   root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${previous}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(fullTitle(item))}</strong><small>${esc([labels[item.type],stamp(item)].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${item.type!=='link'?button('download','download','下载'):''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
@@ -118,7 +118,7 @@ function viewer(item){
     el('closeSave').onclick=()=>el('saveList').hidden=true;
   }
   if(pair){
-    const order=['3DGS','近地建模','18.9m 全景','39.3m 全景','V1','V1r','V1.0','V1.1','V1.3 建模','V4.1','V4.2','V1 建模'];
+    const order=['3DGS','近地建模','18.9m 全景','39.3m 全景','V1','V1r','V1.0','V1.1','V1.1.1','V1.3 建模','V4.1','V4.2','V1 建模','V2 建模'];
     const variants=items.filter(entry=>entry.pair&&entry.title===item.title)
       .sort((a,b)=>order.indexOf(a.variant)-order.indexOf(b.variant));
     root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${esc(entry.variant)}</button>`).join('')}</div>`);
