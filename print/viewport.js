@@ -622,7 +622,7 @@ export function createViewport(host,{onMeasure=()=>{},onError=()=>{}}={}) {
       next.world=new Float64Array(next.xyz.length);
       next.geo.computeBoundingSphere();
     }catch(error){next?.geo.dispose();return report(error)}
-    if(mesh){scene.remove(mesh);mesh.geometry.dispose()}
+    clearSeats();if(mesh){scene.remove(mesh);mesh.geometry.dispose()}
     data=next;mesh=new THREE.Mesh(data.geo,resin);
     mesh.castShadow=mesh.receiveShadow=true;
     stencils=stencilMaterials.map((material,i)=>{
@@ -632,6 +632,52 @@ export function createViewport(host,{onMeasure=()=>{},onError=()=>{}}={}) {
     });
     scene.add(mesh);ready=false;
     clear();return updatePose(true);
+  }
+  let marks=[];
+  function clearSeats(){
+    for(const obj of marks){
+      obj.removeFromParent();obj.geometry.dispose();obj.material.dispose();
+    }
+    marks=[];request()
+  }
+  function seatMarks(cuts){
+    clearSeats();
+    if(!mesh||!cuts)return;
+    for(const cut of cuts){
+      const center=new V3().fromArray(cut.origin);
+      const x=new V3().fromArray(cut.axis),z=new V3().fromArray(cut.normal);
+      const y=new V3().crossVectors(z,x).normalize();
+      const r=cut.width/2,dx=(cut.length-cut.width)/2,pts=[];
+      for(let j=0;j<2;j++)for(let i=0;i<=(dx>0?40:39);i++){
+        const a=Math.PI*(i/40+j-.5);
+        pts.push(center.clone().addScaledVector(x,dx*(1-2*j)+r*Math.cos(a)).addScaledVector(y,r*Math.sin(a)).addScaledVector(z,.066));
+      }
+      const curve=new THREE.CatmullRomCurve3(pts,true);
+      const geo=new THREE.TubeGeometry(curve,184,.058,6,true);
+      const mark=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0x0c5c50,toneMapped:false}));
+      marks.push(mark);mesh.add(mark)
+    }
+    request();
+  }
+  function focusSeat(origin,normal){
+    if(!mesh||gone)return;
+    const target=mesh.localToWorld(new V3().fromArray(origin));
+    const dir=new V3().fromArray(normal).applyQuaternion(mesh.quaternion).normalize();
+    const damp=controls.enableDamping;
+    controls.enableDamping=false;controls.update();
+    viewportBounds();
+    controls.target.copy(target);
+    camera.position.copy(target).addScaledVector(dir,pose[0]*98/Math.min(1,camera.aspect));
+    camera.lookAt(target);controls.update();controls.enableDamping=damp;
+    camera.updateMatrixWorld();request();
+  }
+  function replaceForHoles(P,I,seats){
+    if(!mesh||gone)return setMesh(P,I);
+    const dir=direction(),factor=camera.position.distanceTo(controls.target)/fitRadius;
+    const anchors=Object.values(seats).map(q=>new V3().fromArray(q.matrix.map(row=>row[3])));
+    const keep=points.some(p=>anchors.some(c=>p.distanceTo(c)<22))?[]:points.map(p=>p.clone());
+    setMesh(P,I);place(dir,factor);
+    if(keep.length){points=keep;announce();request()}
   }
   const observer=new ResizeObserver(resize);
   observer.observe(root);window.addEventListener('resize',resize);
@@ -655,5 +701,5 @@ export function createViewport(host,{onMeasure=()=>{},onError=()=>{}}={}) {
     active.clear();data=mesh=null;points=[];stencils=[];
     root.remove();if(adjusted)host.style.position=oldPosition;
   }
-  return {setMesh,setTransform,setPrinter,setFinish,measure,clear,setCut,view,dispose};
+  return {setMesh,seatMarks,clearSeats,focusSeat,replaceForHoles,setTransform,setPrinter,setFinish,measure,clear,setCut,view,dispose};
 }

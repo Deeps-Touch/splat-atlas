@@ -84,3 +84,30 @@ dialog{border:none;padding:26px 30px 32px;border-radius:16px;width:min(510px,94%
 #cross:not(.large) canvas{max-height:110px}
 .stage:has(#cross:not([hidden])) #views{z-index:5}
 }
+nav{gap:4px;padding-inline:18px}
+nav button{padding-inline:3px;white-space:nowrap}
+#holeShortcut{justify-content:flex-start;color:var(--green);background:#f1f8f4;gap:7px;border-color:#c6ded3;font-size:13px}
+#holeShortcut b{margin-left:auto;font-size:13px;font-weight:600}
+#holeShortcut .lucide{width:16px;height:16px}
+#holeShortcut:hover{background:#e3f2eb}
+#mounts .lockModes,#mounts .trio{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+#mounts .trio{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#mounts .lockTop{margin:16px 0 9px}
+.sideKeys{display:flex;gap:5px}
+.sideKeys button{font-size:12px;min-height:30px;padding:4px 13px}
+#mounts button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+#mountResult{font-size:16px}
+#diagram:not(:empty){background:#f4f8f6;border-radius:10px;padding:6px 0;border:1px solid #deebe5}
+#diagram svg{display:block;width:100%;max-height:160px}
+.unitTag,#drillNote{font-size:12px;color:var(--green)}
+#drillNote{margin:7px 0 2px}
+#drillNote.issue{padding:10px;color:#9b411f;border-radius:8px;background:#fff2e9;font-size:13px}
+#mounts input:disabled,#mounts select:disabled{opacity:.6;background:#eef0ec}
+#mounts details{margin:12px 0 16px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+#mounts summary{cursor:pointer;color:var(--green);font-weight:600;font-size:13px}
+#mounts p{font-size:12px;line-height:1.7}
+#mounts dl{font-size:12px}
+#mounts input{padding-inline:8px;min-width:0}
+#mounts hr{margin-block:17px}
+#mounts .pair label,#mounts .trio label{min-width:0}
+@media(max-width:390px){nav{padding-inline:10px}nav button{font-size:13px}#mounts .trio label{font-size:12px}#holeShortcut{padding-inline:7px}}

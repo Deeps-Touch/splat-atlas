@@ -2,10 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8f5">
 <title>河妖后壳 · 打印工作台 | 浮光图册</title>
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./work.css">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./work.css?v=51">
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
 <script defer src="../vendor/lucide.min.js"></script>
-<script type="module" src="./work.js"></script>
+<script type="module" src="./work.js?v=51"></script>
 </head>
 <body>
 <header><a class="brand" id="back" href="../#work/hoyo-backshell-v16"><i data-lucide="arrow-left"></i><img src="../mark.svg" alt="">浮光图册</a><span class="slash">/</span><strong>打印工作台</strong><span class="project">河妖 · Kigurumi 后壳</span><div class="spacer"></div><a id="compare" href="https://deeps-touch.github.io/splat-atlas/compare/?a=v16&amp;b=v18" target="_blank" rel="noopener" aria-label="在线对比后壳版本，新标签页打开"><i data-lucide="columns-2"></i><span>版本对比</span></a><button class="plain" id="guide" aria-label="试印指南"><i data-lucide="book-open"></i><span>试印指南</span></button><button class="primary" id="exportTop"><i data-lucide="download"></i>导出</button></header>
@@ -27,7 +27,7 @@
 <div id="hud"><div><small id="version">实体尺寸 · mm</small><b id="size">—</b></div><div><small>头围基准换算</small><b id="headHud">59 cm</b></div><div><small>净体积</small><b id="volume">—</b></div></div>
 </div>
 <aside>
-<nav><button data-tab="sizing" aria-selected="true">尺寸与测量</button><button data-tab="layers">摆放与切片</button><button data-tab="out">导出</button></nav>
+<nav><button data-tab="sizing" aria-selected="true">尺寸与测量</button><button data-tab="mounts">装配孔</button><button data-tab="layers">摆放与切片</button><button data-tab="out">导出</button></nav>
 <div id="controls">
 <section id="sizing">
 <div class="row"><h2>目标头围</h2><button id="reset" class="link"><i data-lucide="rotate-ccw"></i>还原 59 cm</button></div>
@@ -35,15 +35,17 @@
 <input aria-label="常用头围" id="headRange" type="range" min="48" max="70" step=".1" value="59">
 <div class="ticks"><span>48</span><span>59 标准</span><span>70</span></div>
 <div class="pills"><button data-head="56">56</button><button data-head="58.2">58.2</button><button data-head="59">59</button><button data-head="59.3">59.3</button><button data-head="62">62</button></div>
-<div class="row ratio"><span>等比缩放</span><label><input id="scale" aria-label="缩放比例百分数" type="number" min="33.8983" max="203.39" step=".01" value="100"> %</label></div>
+<div class="row ratio"><span>壳体比例</span><label><input id="scale" aria-label="缩放比例百分数" type="number" min="33.8983" max="203.39" step=".01" value="100"> %</label></div>
 <p>按前后壳合戴 59 cm 换算。只有后壳模型，实际内围还受前脸和衬垫影响。</p>
+<button class="wide" id="holeShortcut" data-go="mounts"><i data-lucide="settings-2"></i>装配孔设置 <b id="holeStatus"></b><i data-lucide="chevron-right"></i></button>
 <hr><div class="row"><h2>两点测距</h2><button id="clear" class="link">清除</button></div>
 <button id="pick" class="wide"><i data-lucide="ruler"></i><span>在模型上选两点</span></button>
 <p id="pickHelp">测量表面两点的直线距离。缩放后标注会跟着更新。</p>
-<div id="distanceRow" hidden><div class="row"><b>直线距离</b><strong id="distance"></strong></div><p class="num" id="deltas"></p><div class="row"><input id="goal" type="number" aria-label="目标点距毫米" placeholder="目标距离 mm" step=".01" min=".01"><button class="secondary" id="applyDistance">按点距缩放</button></div><p id="goalNote">调整整个零件的比例，头围同步换算。</p></div>
+<div id="distanceRow" hidden><div class="row"><b>直线距离</b><strong id="distance"></strong></div><p class="num" id="deltas"></p><div class="row"><input id="goal" type="number" aria-label="目标点距毫米" placeholder="目标距离 mm" step=".01" min=".01"><button class="secondary" id="applyDistance">按点距缩放</button></div><p id="goalNote">按壳体比例换算，孔位按装配设置重建。涉及改孔区域的测点需重新选取。</p></div>
 <hr><h2>配合复核</h2><dl id="fitData"></dl><div id="hardware" class="notice"></div>
 <button class="next" data-go="layers">检查打印空间 <i data-lucide="arrow-right"></i></button>
 </section>
+<section id="mounts" hidden></section>
 <section id="layers" hidden>
 <h2>打印方式</h2><div class="pair"><label>工艺<select id="mode"><option value="fdm">FDM 熔丝</option><option value="resin">树脂光固化</option></select></label><label>材料<select id="material"></select></label></div>
 <label>成形空间预设<select id="printer"></select></label>
@@ -79,8 +81,9 @@
 <dialog id="help"><div class="row"><h2>从试条到整壳</h2><button class="icon" id="close" aria-label="关闭指南"><i data-lucide="x"></i></button></div>
 <h3>01　低成本核形</h3><p>先选配套的「双锁试条 · 留实」，用 PLA 粗样试扣。保持原始前壳时先用 59 cm，在原件上转印孔位，核对两端是否能自然合上。</p>
 <h3>02　同材料复测</h3><p>用拟生产的树脂、设备、摆放方向和后固化流程复印试条。量固化后的跨度与翘曲。只有确认底板和螺杆位置后才用带槽版。</p>
-<p>复核版的四槽整壳有三种厚度。59 cm 基准下，原厚壳面板为 3.50 mm，均衡减薄壳薄区为 3.30 mm，轻量实验壳薄区为 3.15 mm。三款共用复核版试条。字牌修正版 v2.0 仅提供原厚四槽壳，锁扣试配沿用复核版留实试条。「版本对比」会在新标签页打开在线整壳对比图。</p>
-<h3>03　整壳排版</h3><p>空间检查以摆放后的实际顶点为准。建议给支撑和底座另外留高。搜索只比较包围尺寸，需在切片器中检查接触面、支撑、薄壁与排液。不同头围会同时改变壁厚和孔距。切勿把旧试条与复核版混用。</p>
+<p>复核版的四槽整壳有三种厚度。59 cm 基准下，原厚壳面板为 3.50 mm，均衡减薄壳薄区为 3.30 mm，轻量实验壳薄区为 3.15 mm。三款共用复核版试条。字牌修正版 v2.0 采用原厚壳，锁扣试配沿用复核版留实试条。「版本对比」会在新标签页打开在线整壳对比图。</p>
+<h3>03　调整装配孔</h3><p>以各侧锁座为基准，默认固定槽长、槽宽、孔距和中心离边。选择「整件等比」可恢复传统缩放，也可分项指定。各项补偿在缩放之后仅加一次。孔位是根据五金外观反推的试装值。建议先印留实条转印孔位，再选择同参数开孔试条验证。重新载入页面会恢复默认孔位，导出时请一并保存工单。</p>
+<h3>04　整壳排版</h3><p>空间检查以摆放后的实际顶点为准。建议给支撑和底座另外留高。搜索只比较包围尺寸，需在切片器中检查接触面、支撑、薄壁与排液。改头围会改变壁厚及两侧锁座跨度。默认孔径、同侧孔距和中心离边保持固定。切勿把旧试条与复核版混用。</p>
 <p>在 <a href="https://github.com/OrcaSlicer/OrcaSlicer" target="_blank" rel="noopener">OrcaSlicer</a> 或 <a href="https://www.prusa3d.com/page/prusaslicer_424/" target="_blank" rel="noopener">PrusaSlicer</a> 选好真实机型与耗材后生成机台文件。树脂请使用对应设备的切片软件，可用 <a href="https://github.com/sn4k3/UVtools" target="_blank" rel="noopener">UVtools</a> 检查已切好的层图。</p>
 <p>本工具不直接输出机台指令。头围和材料预设是试算起点。实物尺寸请以同批样件为准。</p><p class="sources">尺寸来源　<a href="https://cdn1.bambulab.com/documentation/quick-start-a75adcb1d5d5e/Quick%20Start%20Guide%20for%20A1.pdf#page=22">A1</a>　<a href="https://store.creality.com/blogs/buying-guides/creality-k2-plus-vs-k2-pro-vs-k2">K2 系列</a>　<a href="https://us.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer">Saturn 4 Ultra 16K</a>　<a href="https://formlabs.com/global/products/form-4l-complete-package/">Form 4L</a>　<a href='https://www.uniontech3d.com/products/pilot-450-industrial-resin-sla-3d-printer.html'>PILOT 450</a></p>
 </dialog></body></html>
