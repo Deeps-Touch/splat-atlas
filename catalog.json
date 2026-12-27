@@ -1382,8 +1382,10 @@
       ],
       "recommended": "首选还原",
       "detachable": true,
-      "preview": "media/hoyo-backshell-v20/preview.mp4",
-      "previewBytes": 54192142
+      "preview": "media/hoyo-backshell-v20/small.mp4",
+      "previewBytes": 8211348,
+      "previewHD": "media/hoyo-backshell-v20/preview.mp4",
+      "previewHDBytes": 54192142
     },
     {
       "id": "manshanyao-v10",

@@ -24,7 +24,13 @@
 @media(max-width:1040px){.viewer #compareVersions span,.viewer #printWorkshop span{display:none}.viewer #compareVersions,.viewer #printWorkshop{padding:0 9px}}
 @media(max-width:700px){.viewer .versions.shellVersions{top:calc(60px + env(safe-area-inset-top));scrollbar-width:none}.viewer #compareVersions,.viewer #printWorkshop{min-width:32px;padding:0 6px}.viewer .topView:has(#compareVersions) .viewName{display:none}}
 @media(max-width:370px){.viewer .viewMenu:has(#compareVersions) button{width:29px;min-width:29px!important}.viewer .viewMenu:has(#compareVersions){gap:2px}.viewer .viewMenu:has(#compareVersions) select{max-width:49px}}
-</style><script type="module" src="app.js?v=50"></script>
+
+.viewer #bottom:has(.withResolution){bottom:calc(101px + env(safe-area-inset-bottom))}
+.viewer .back3d.withResolution{max-width:96vw;flex-wrap:wrap;justify-content:center;gap:5px;padding:5px 6px}
+#movieResolution{background:#24473f;color:#fff;border:1px solid #ffffff40;border-radius:24px;font:inherit;min-height:40px;padding:0 10px;cursor:pointer}
+#movieResolution:focus-visible{outline:2px solid white}
+@media(max-width:480px){#movieResolution{font-size:12px;min-height:36px;padding:0 5px}.viewer .withResolution #retry{font-size:12px;padding:0 9px;height:36px}}
+</style><script type="module" src="app.js?v=52"></script>
 <link rel="alternate" type="text/plain" title="AI 发布提示词" href="PUBLISH.txt">
 <link rel="alternate" type="text/plain" title="工程资料发布提示词" href="PUBLISH-DOCS.txt">
 </head>

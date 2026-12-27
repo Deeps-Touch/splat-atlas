@@ -20,7 +20,8 @@ const sizeLabel=bytes=>bytes?' · '+(bytes/1e6).toFixed(1)+' MB':'';
 function downloadLinks(item){
   if(item.type==='link')return '';
   const anchor=(url,label,filename,bytes,release=false)=>url?`<a href="${esc(media(url))}" download="${esc(filename)}" ${release?'target="_blank" rel="noopener"':''}>${icon('download')}<span>${label}${sizeLabel(bytes)}</span></a>`:'';
-  const film=item.previewBytes?anchor(item.preview,'运镜预览 · MP4',fullTitle(item)+'-preview.mp4',item.previewBytes):'';
+  const film=(item.previewBytes?anchor(item.preview,item.previewHD?'流畅预览 · 720p':'运镜预览 · MP4',fullTitle(item)+'-preview.mp4',item.previewBytes):'')+
+    (item.previewHD?anchor(item.previewHD,'高清预览 · 1080p',fullTitle(item)+'-1080p.mp4',item.previewHDBytes):'');
   if(item.type==='model'){
     const print=(item.fabrication||[]).map(file=>anchor(file.href,esc(file.label),file.file,file.bytes,true)).join('');
     return print+anchor(item.src,'三维模型 · GLB',fullTitle(item)+'.glb',item.srcBytes)+film;
@@ -184,6 +185,32 @@ function viewer(item){
     cycle++;stop();const src=media(item.preview)||media(item.cover);
     stage.innerHTML=hasMovie?`<video class="screen" autoplay muted controls loop playsinline src="${esc(src)}"></video>`:`<img class="screen" src="${esc(src)}" alt="${esc(item.title)}">`;
     bottom.innerHTML=`<div class="back3d">${esc(message)}<button id="retry">${icon('box')}返回三维</button></div>`;el('retry').onclick=load;draw();
+    const video=stage.querySelector('video');
+    if(video&&item.previewHD&&media(item.previewHD)){
+      const box=bottom.querySelector('.back3d');
+      box.classList.add('withResolution');
+      const select=document.createElement('select');
+      select.id='movieResolution';select.setAttribute('aria-label','视频清晰度');
+      select.add(new Option('流畅 720p'+sizeLabel(item.previewBytes),'720'));
+      select.add(new Option('高清 1080p'+sizeLabel(item.previewHDBytes),'1080'));
+      box.prepend(select);
+      let resume=0,playing=true;
+      const replace=()=>{
+        if(video.readyState>=1){resume=video.currentTime;playing=!video.paused}
+        video.pause();video.autoplay=false;
+        video.onloadedmetadata=()=>{
+          video.currentTime=Math.min(resume,Math.max(0,video.duration-.05));
+          if(playing)video.play().catch(()=>{});
+        };
+        video.src=select.value==='1080'?media(item.previewHD):src;
+      };
+      select.onchange=replace;
+      video.onerror=()=>{
+        if(!video.isConnected)return;
+        if(select.value==='1080'){select.value='720';replace();notify('高清暂时无法播放，已切回流畅预览')}
+        else notify('预览暂时无法加载，可从下载菜单保存原片')
+      };
+    }
   }
   async function load(){
     const run=++cycle;stop();controller=new AbortController();const signal=controller.signal;
