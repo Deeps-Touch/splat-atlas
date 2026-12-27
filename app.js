@@ -1,5 +1,5 @@
 import {lighting} from './lighting.js?v=50';
-import {filesFor,renderArchive} from './docs.js?v=46';
+import {filesFor,renderArchive} from './docs.js?v=54';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};

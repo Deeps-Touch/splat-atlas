@@ -1,0 +1,40 @@
+## 07　可复用的工具与资料索引
+
+使用原则
+按问题选择工具。每次只增补当前缺口所需的能力。记录所用提交号、许可证、操作系统、显卡后端和输入输出单位。下列「备选」是可调查的路线，不表示本项目已全部实跑。仓库如有更新，先用小样验证 API、文件格式与许可，特别是拟将成品用于商业用途时。
+
+## 原工程和复现起点
+
+[河妖后壳源工程](https://github.com/Deeps-Touch/1227-hoyo-saki-backshell)　从 README 选版本，按 docs、code、gs、micro 的说明追溯拟合、打印和验收。先查输入依赖，源码包与公开模型不包含所有原始影像。
+[浮光图册](https://github.com/Deeps-Touch/splat-atlas)　查看工作台的模型索引、毫米换算、装配孔布尔处理、工单和对比页。网页显示单位与打印单位分开验证。
+[标记打印包](https://github.com/Deeps-Touch/apriltag-print-pack)　选取家族和纸张，记录实际印刷黑边，使用同页多个标记时同步校正页内排版。另行实测的墙距、轴距和卡尺读数不跟着乘打印缩放。
+
+## 采集、转角和相机
+
+[AprilTag 官方实现](https://github.com/AprilRobotics/apriltag)　重点读 Pose Estimation 和标签尺寸图。记录角点顺序、ID、黑白分界和相机坐标。用独立已知线段检查测距。标记必须说明是贴在物体、转盘还是背景。
+[OpenCV 标定与三维重建](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html)　检查 calibrateCamera、solvePnP、projectPoints、triangulatePoints 的坐标方向及畸变参数。先把原图四角和标记中心来回投影，再上整批数据。
+[COLMAP](https://github.com/colmap/colmap) 与 [使用问题汇总](https://colmap.github.io/faq.html)　检查内参共享、相机模型和图像蒙版。转台场景先考察背景特征污染。拍摄间改变裁剪、对焦或焦距时重新核实内参。
+[hloc](https://github.com/cvg/Hierarchical-Localization) 与 [LightGlue](https://github.com/cvg/LightGlue)　备选，用于寻找跨组匹配。相似通风孔阵列容易错一排，必须用标记、对应人工点及几何内点验证。匹配数量不能单独作为可用依据。
+[Colour](https://github.com/colour-science/colour)　备选，用于检查色彩空间和转换。色板照明与拍摄照明不一致时，避免逐帧独立强制校色。
+
+## 外观模型和几何辅助
+
+[原始 3DGS 论文及项目](https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/) 与 [参考代码](https://github.com/graphdeco-inria/gaussian-splatting)　理解投影、光栅化、密度控制以及观察方向相关颜色。可见外观与唯一实体间仍需做几何推断。先确认许可证及子模块要求。
+[Spirula Studio](https://github.com/harry7557558/spirula-studio)　河妖训练脚本采用本地 Spirula 流程。新机检查实际设备、编译选项、掩膜背景、裁切和相机约定。先试训并导出、回放一小份模型。
+[gsplat](https://github.com/nerfstudio-project/gsplat) 与 [Nerfstudio](https://github.com/nerfstudio-project/nerfstudio)　备选训练与研究工具。确认本机 CUDA 和算子支持，真实执行前向、反向和存档复载后再选用。
+[2D Gaussian Splatting](https://github.com/hbb1/2d-gaussian-splatting)　备选表面路线，适合研究几何一致性。检查导出的网格在开口和薄边处是否粘连，不能跳过尺度与闭合检查。
+[Open3D 表面重建](https://www.open3d.org/docs/release/tutorial/geometry/surface_reconstruction.html) 和 [稳健核](https://www.open3d.org/docs/latest/tutorial/pipelines/robust_kernels.html)　备选，对比有向点云的重建方法，研究不同配准损失。检查缺口是否被自动封住、远离观测点的区域是否被外推。保存裁剪前后两种结果。
+
+## 曲面与制造网格
+
+[Manifold](https://github.com/elalish/manifold)　构造闭合壳体、组合加强筋和切削实体。检查布尔状态以及导出后的真实几何。局部形状接近相切时先换切削范围并检查微小面。
+[libigl](https://github.com/libigl/libigl) 和 [CGAL Polygon Mesh Processing](https://doc.cgal.org/latest/Polygon_mesh_processing/index.html)　查最近三角面、面方向、自交及网格处理。报告点云最近邻与网格最近面的区别。渲染用法线拆分后，按几何位置还原拓扑再核对。
+[Trimesh](https://trimesh.org/)　载入、处理和回读检查。初检时保留原始结构，再比较精确焊接和自动修复带来的变化。对 3MF 要处理多实例与变换。
+[Intel Embree](https://www.embree.org/)　射线求交，可用于剖面辅助、遮挡测试、内外壁交点与棚拍渲染。薄壁附近先排除自命中，按壁面标签和方向过滤对面误命中。
+[FreeCAD](https://github.com/FreeCAD/FreeCAD)　备选，用于参数化锁座、小样、剖面核对和图纸。需要 STEP 时应提供真正的几何建模依据，不能靠三角面逐片包装冒充可编辑曲面。
+
+## 文件、试印和展示
+
+[3MF Core](https://github.com/3MFConsortium/spec_core)　核对单位、顶点、网格对象、实例和 build 项。交付前抽检压缩包内容并由独立读取器复读。
+[PrusaSlicer](https://github.com/prusa3d/PrusaSlicer) 与 [OrcaSlicer](https://github.com/OrcaSlicer/OrcaSlicer)　备选切片工具。先确认目标工艺和机型配置。用分层预览看狭缝、桥接、支撑接触和开孔，实际机台文件由匹配的配置生成。
+[GaussianSplats3D](https://github.com/mkkellogg/GaussianSplats3D)　备选网页外观预览。优先对照原图和源模型确认坐标、透明度及方向。制造复核另看实体网格。

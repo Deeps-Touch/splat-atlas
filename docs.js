@@ -1,4 +1,4 @@
-import {projects} from './records/index.js';
+import {projects} from './records/index.js?v=54';
 
 const groups=[
   ['prompt','版本提示词','file-text'],
@@ -6,23 +6,31 @@ const groups=[
   ['chat','工程对话','messages-square'],
   ['report','实测与记录','notebook-text']
 ];
+const shell=project=>project.id==='hoyo-backshell';
+const kinds=project=>shell(project)?[
+  ['manual','AI 制作手册','book-open'],groups[0],['reference','参考库','library'],
+  ['chat','项目对话','messages-square'],groups[3],groups[1]
+]:groups;
+const category=(project,key)=>kinds(project).find(([type])=>type===key)?.[1]||'其他资料';
+const master=project=>shell(project)&&project.docs.find(d=>d.id==='hoyo-master');
 const all=projects.flatMap(project=>project.docs.map(doc=>({project,doc})));
 const firstWork=project=>project.works[0]||{id:'project-'+project.id,prompt:project.docs[0].id,standalone:true};
 function lookup(id){
   const group=projects.find(g=>'project-'+g.id===id);
   if(group){
     const work=firstWork(group);
-    return {project:group,work,doc:group.docs.find(d=>d.id===work.prompt)};
+    return {project:group,work,doc:master(group)||group.docs.find(d=>d.id===work.prompt)};
   }
   const project=projects.find(g=>g.works.some(w=>w.id===id));
   if(!project)return null;
   const work=project.works.find(w=>w.id===id);
   return {project,work,doc:project.docs.find(d=>d.id===work.prompt)};
 }
-const page=(work,doc)=>'#docs/'+work.id+(doc&&doc.id!==work.prompt?'?doc='+doc.id:'');
+const page=(work,doc)=>'#docs/'+encodeURIComponent(work.id)+(doc&&doc.id!==work.prompt?'?doc='+encodeURIComponent(doc.id):'');
+const projectPage=p=>master(p)?page(p.works.find(w=>w.id==='hoyo-backshell-v21')||firstWork(p),master(p)):page(firstWork(p));
 export function filesFor(item,{icon,esc}){
   const info=lookup(item.id);
-  if(!info)return null;
+  if(!info?.doc)return null;
   const {project,work,doc}=info;
   const label=project.docs.some(d=>d.kind==='chat')?'工程对话与历史资料':'版本提示词与制作记录';
   const more='<a class="record-more" href="'+page(work)+'">'+icon('book-open')+'<span>'+label+'</span></a>';
@@ -31,16 +39,41 @@ export function filesFor(item,{icon,esc}){
 }
 
 // Only insert text nodes for archive contents. Table markup is limited to pipe-delimited records.
-function renderText(container,body){
+function archiveBody(raw){
+  // Legacy TXT packages have a short two-line cover and a divider. Newer files
+  // are plain text. Never discard sections separated by rules inside a document.
+  const txt=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');
+  return txt.replace(/^[^\n]*　\/　[^\n]*\n[^\n]*\n[ \t\n]*─{12,}[ \t]*\n/,'').trim();
+}
+function inlineText(el,text){
+  const tokens=/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)|(https?:\/\/[^\s<>，。！？、）】」”]+)|\*\*([^*\n]+)\*\*|`([^`\n]+)`/ig;
+  let last=0;
+  for(const match of text.matchAll(tokens)){
+    const [tok,label,href,url,bold,code]=match;
+    el.append(text.slice(last,match.index));
+    const node=document.createElement(code?'code':bold?'strong':'a');
+    node.textContent=code||bold||label||url;
+    if(href||url){node.href=href||url;node.target='_blank';node.rel='noopener noreferrer'}
+    el.append(node);last=match.index+tok.length;
+  }
+  el.append(text.slice(last));
+}
+function renderText(container,body,enhanced=false){
   const parts=body.split('\n'), out=document.createDocumentFragment();
   const append=(node,tag,text)=>{const e=document.createElement(tag);e.textContent=text;node.append(e);return e};
   const columns=line=>line.trim().slice(1,-1).split('|').map(c=>c.trim());
   let chat=null;
+  const headings=[];
   for(let i=0;i<parts.length;i++){
     const l=parts[i].trim();
     if(!l||l==='---')continue;
+    if(enhanced&&l.startsWith('```')){
+      const lines=[];while(++i<parts.length&&!parts[i].trim().startsWith('```'))lines.push(parts[i]);
+      append(out,'pre',lines.join('\n'));continue;
+    }
     if(/^#{1,3} /.test(l)){
-      chat=null;append(out,'h4',l.replace(/^#+ /,''));continue;
+      chat=null;const title=append(out,'h4',l.replace(/^#+ /,''));
+      if(enhanced)headings.push({node:title,level:l.indexOf(' '),start:i});continue;
     }
     if(l==='【委托人】'||l==='【助手】'){
       chat=append(out,'div','');chat.className='doc-speech'+(l==='【委托人】'?' user':'');
@@ -56,55 +89,118 @@ function renderText(container,body){
       }
       continue;
     }
-    const p=append(chat||out,'p',l.replace(/^- /,'•  '));
+    const line=l.replace(/^- /,'•  '),p=append(chat||out,'p',enhanced?'':line);
+    if(enhanced)inlineText(p,line);
     if(l.startsWith('- '))p.className='doc-bullet';
   }
   container.replaceChildren(out);
+  return headings.filter(h=>h.level>=2).length>=2?headings.filter(h=>h.level>=2):headings;
 }
 async function copy(text,notify,msg){
   try{await navigator.clipboard.writeText(text);notify(msg)}
   catch{notify('浏览器未允许复制，可手动选择正文或下载 TXT')}
 }
+// A local section picker does not collide with the application's hash router.
+function wireOutline(box,headings,body,notify,signal){
+  if(headings.length<2)return;
+  const select=box.querySelector('select'),lines=body.split('\n');
+  const numbered=headings.filter(h=>h.level===2&&/^\d{2}\s/.test(h.node.textContent)).length>=2;
+  const major=h=>numbered?h.level===2&&/^\d{2}\s/.test(h.node.textContent):h.level<=2;
+  const copySection=box.querySelector('[data-section-copy]');
+  headings.forEach((h,i)=>{
+    const nested=!major(h)&&headings.some(major),title=h.node.textContent;
+    const option=new Option((nested?'　　':'')+title,i);
+    if(!nested)option.className='doc-chapter';
+    select.add(option);h.node.classList.add('doc-anchor',nested?'doc-subhead':'doc-chapter');
+    h.end=(major(h)?headings.slice(i+1).find(major):headings[i+1])?.start??lines.length;
+  });
+  box.hidden=false;
+  const prev=box.querySelector('[data-step="-1"]'),next=box.querySelector('[data-step="1"]');
+  const update=i=>{
+    select.selectedIndex=i;prev.disabled=i===0;next.disabled=i===headings.length-1;
+    box.querySelector('small').textContent=(i+1)+' / '+headings.length;
+    const label=headings[i].end>(headings[i+1]?.start??lines.length)?'复制本章':'复制本节';
+    copySection.querySelector('span').textContent=label;
+    copySection.title=label;copySection.setAttribute('aria-label',label);
+  };
+  const jump=i=>{
+    if(!headings[i])return;
+    headings[i].node.scrollIntoView({block:'start'});lastScroll=scrollY;update(i);
+  };
+  select.onchange=()=>jump(select.selectedIndex);
+  prev.onclick=()=>jump(select.selectedIndex-1);next.onclick=()=>jump(select.selectedIndex+1);
+  copySection.onclick=()=>{
+    const i=select.selectedIndex;
+    copy(lines.slice(headings[i].start,headings[i].end).join('\n').trim(),notify,'已'+copySection.title);
+  };
+  let frame=0,lastScroll=scrollY;
+  function track(){
+    frame=0;
+    if(Math.abs(lastScroll-scrollY)<3)return;
+    lastScroll=scrollY;
+    const limit=Math.max(82,box.getBoundingClientRect().height+30);
+    let i=0;
+    while(i+1<headings.length&&headings[i+1].node.getBoundingClientRect().top<=limit)i++;
+    if(scrollY+innerHeight>=document.documentElement.scrollHeight-2)i=headings.length-1;
+    update(i);
+  }
+  addEventListener('scroll',()=>{if(!frame)frame=requestAnimationFrame(track)},{passive:true,signal});
+  signal.addEventListener('abort',()=>cancelAnimationFrame(frame),{once:true});update(0);
+}
 export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc}){
   const [path,args]=location.hash.split('?');
-  const id=path.split('/')[1]||firstWork(projects[0]).id;
+  const id=path.split('/')[1]||(master(projects[0])?'project-'+projects[0].id:firstWork(projects[0]).id);
   let info=lookup(id);
   if(!info){notify('未找到这个版本，已打开首个项目');info=lookup(firstWork(projects[0]).id)}
   const {project:g}=info;
   const param=new URLSearchParams(args).get('doc');
-  const doc=g.docs.find(d=>d.id===param)||info.doc;
-  const work=g.works.find(w=>w.prompt===doc.id)||info.work;
-  const href=d=>page(g.works.find(w=>w.prompt===d.id)||work,d);
-  const index=groups.map(([type,label,glyph])=>({type,label,glyph,rows:g.docs.filter(d=>d.kind===type)})).filter(x=>x.rows.length);
+  const enhanced=shell(g),doc=g.docs.find(d=>d.id===param)||info.doc||g.docs[0];
+  const work=g.works.find(w=>w.prompt===doc.id)||(doc===master(g)&&id==='project-'+g.id&&g.works.find(w=>w.id==='hoyo-backshell-v21'))||info.work;
+  const href=d=>d===master(g)?projectPage(g):page(g.works.find(w=>w.prompt===d.id)||work,d);
+  const kindsHere=kinds(g);
+  const more=[...new Set(g.docs.map(d=>d.kind))].filter(k=>!kindsHere.some(([t])=>k===t));
+  const index=[...kindsHere,...more.map(k=>[k,'其他资料','files'])].map(([type,label,glyph])=>({type,label,glyph,rows:g.docs.filter(d=>d.kind===type)})).filter(x=>x.rows.length);
   const version=d=>g.works.find(w=>w.prompt===d.id)?.label||d.title;
   const current=d=>d===doc?' aria-current="page"':'';
   const thumb=group=>items.find(i=>i.id===group.works[0]?.id)?.cover;
-  const zip='<a class="doc-zip" href="'+g.zip+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
-  const type=groups.find(([k])=>k===doc.kind)[1];
+  const zip='<a class="doc-zip" href="'+esc(g.zip)+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
+  const type=category(g,doc.kind);
   const note=g.docs.some(d=>d.kind==='chat')?'对话仅收录与本工程相关的公开摘录。':'未找到可核实的工程对话。';
+  const list=rows=>rows.map(s=>`<optgroup label="${s.label}">${s.rows.map(d=>`<option value="${href(d)}" ${d===doc?'selected':''}>${esc(version(d))}</option>`).join('')}</optgroup>`).join('');
+  const prepare=enhanced?'<a class="doc-new" href="./records/hoyo-backshell/prepare.html">'+icon('square-pen')+'填写新项目</a>':'';
+  const filters=enhanced?`<div class="doc-categories" role="group" aria-label="按资料分类筛选">${index.map(s=>`<button data-category="${esc(s.type)}" aria-pressed="${s.type===doc.kind}">${s.label}<small>${s.rows.length}</small></button>`).join('')}</div>`:'';
+  const outline=enhanced?`<div class="doc-outline" hidden>
+    <span>${icon('list-tree')}章节</span><select aria-label="跳转到章节"></select><small></small>
+    <button data-step="-1" aria-label="上一节" title="上一节">${icon('chevron-up')}</button>
+    <button data-step="1" aria-label="下一节" title="下一节">${icon('chevron-down')}</button>
+    <button data-section-copy title="复制本节" aria-label="复制本节">${icon('copy')}<span>复制本节</span></button>
+  </div>`:'';
   document.title=doc.title+' · '+g.short+' · 浮光图册';
-  root.innerHTML=header(false,true)+`<main class="wrap docs">
+  root.innerHTML=header(false,true)+`<main class="wrap docs${enhanced?' docs-shell':''}">
     <div class="doc-heading"><div><h1>工程资料</h1><span>${projects.length} 个项目　/　${all.length} 份文档</span></div>
+      ${prepare}
       <a class="doc-publish" href="publish/records.html?${work.standalone?'project='+encodeURIComponent(g.id):'work='+encodeURIComponent(work.id)}">${icon('file-plus-2')}添加资料</a>
       <div class="doc-search">${icon('search')}<input type="search" aria-label="搜索项目或文档" placeholder="搜索项目、版本或文档" autocomplete="off"><div class="doc-results" hidden></div></div>
     </div>
-    <div class="doc-projects" aria-label="切换项目">${projects.map(p=>`<a href="${page(firstWork(p))}"${p===g?' aria-current="true"':''}>${thumb(p)?`<img alt="" src="${esc(thumb(p))}">`:`<span class="doc-symbol">${icon('files')}</span>`}<div><strong>${esc(p.short)}</strong><small>${p.works.length?p.works.length+' 个作品':'独立资料'} · ${p.docs.length} 份文档</small></div></a>`).join('')}</div>
+    <div class="doc-projects" aria-label="切换项目">${projects.map(p=>`<a href="${projectPage(p)}"${p===g?' aria-current="true"':''}>${thumb(p)?`<img alt="" src="${esc(thumb(p))}">`:`<span class="doc-symbol">${icon('files')}</span>`}<div><strong>${esc(p.short)}</strong><small>${p.works.length?p.works.length+' 个作品':'独立资料'} · ${p.docs.length} 份文档</small></div></a>`).join('')}</div>
     <div class="doc-layout">
       <section class="doc-index" aria-label="工程目录">
         <div class="doc-project-title"><h2>${esc(g.title)}</h2>${zip}</div><p>${esc(g.desc)}</p>
-        <div class="doc-groups">${index.map(s=>`<div><h3>${icon(s.glyph)}${s.label}</h3>${s.rows.map(d=>`<a href="${href(d)}"${current(d)}>${esc(version(d))}${d===doc?icon('chevron-right'):''}</a>`).join('')}</div>`).join('')}</div>
+        ${filters}
+        <div class="doc-groups">${index.map(s=>`<div data-kind="${esc(s.type)}" ${enhanced&&s.type!==doc.kind?'hidden':''}><h3>${icon(s.glyph)}${s.label}</h3>${s.rows.map(d=>`<a href="${href(d)}"${current(d)}>${esc(version(d))}${d===doc?icon('chevron-right'):''}</a>`).join('')}</div>`).join('')}</div>
         <div class="doc-options">${index.map(s=>`<a href="${href(s.rows[0])}"${s.type===doc.kind?' aria-current="true"':''}>${s.label}</a>`).join('')}</div>
-        <label class="doc-picker"><select aria-label="选择版本或文档">${index.map(s=>`<optgroup label="${s.label}">${s.rows.map(d=>`<option value="${href(d)}" ${d===doc?'selected':''}>${esc(version(d))}</option>`).join('')}</optgroup>`).join('')}</select>${icon('chevron-down')}</label>
+        <label class="doc-picker"><select aria-label="选择版本或文档">${list(enhanced?index.filter(s=>s.type===doc.kind):index)}</select>${icon('chevron-down')}</label>
         <div class="doc-meta">${zip}<small>${note}下载包仅含本项目的文字资料。</small></div>
       </section>
       <article class="doc-sheet">
         <div class="doc-tools">
-          <div class="doc-tag"><b data-type="${doc.kind}">${esc(doc.source)}</b><span>${type} · ${doc.chars.toLocaleString('zh-CN')} 字符</span></div>
-          <div><button id="docLink" title="复制此页链接" aria-label="复制此页链接">${icon('link-2')}</button><button id="docCopy" disabled>${icon('copy')}复制正文</button><a class="doc-get" download="${esc(doc.name)}" href="${doc.file}">${icon('download')}下载 TXT</a></div>
+          <div class="doc-tag"><b data-type="${esc(doc.kind)}">${esc(doc.source)}</b><span>${type} · ${Number(doc.chars||0).toLocaleString('zh-CN')} 字符</span></div>
+          <div><button id="docLink" title="复制此页链接" aria-label="复制此页链接">${icon('link-2')}</button><button id="docCopy" disabled>${icon('copy')}复制正文</button><a class="doc-get" download="${esc(doc.name)}" href="${esc(doc.file)}">${icon('download')}下载 TXT</a></div>
         </div>
         <h2>${esc(doc.title)}</h2>
         <p class="doc-note">${esc(doc.note)}</p>
         ${work.standalone?'':`<a class="doc-back" href="#work/${work.id}">${icon('box')}查看作品 · ${esc(work.label)} ${icon('arrow-up-right')}</a>`}
+        ${outline}
         <div class="doc-content" aria-busy="true">正在读取文档…</div>
         <div class="doc-end"><span>${esc(g.short)}　/　${type}</span><button id="docTop">${icon('arrow-up')}回到顶部</button></div>
       </article>
@@ -115,14 +211,35 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   const find=q=>root.querySelector(q);
   const scroller=find('.doc-projects'),selected=scroller.querySelector('[aria-current]');
   scroller.scrollLeft=selected.offsetLeft-(scroller.clientWidth-selected.clientWidth)/2;
+  if(enhanced){
+    for(const img of scroller.querySelectorAll('img')){
+      const fallback=()=>{
+        if(!img.isConnected)return;
+        const placeholder=document.createElement('span');
+        placeholder.className='doc-symbol';placeholder.setAttribute('aria-hidden','true');
+        placeholder.textContent=img.nextElementSibling.querySelector('strong').textContent.slice(0,1);
+        img.replaceWith(placeholder);
+      };
+      img.onerror=fallback;
+      if(img.complete&&!img.naturalWidth)fallback();
+    }
+    for(const btn of root.querySelectorAll('[data-category]')){
+      btn.onclick=()=>{
+        const group=index.find(s=>s.type===btn.dataset.category);
+        if(group&&group.type!==doc.kind)location.hash=href(group.rows[0]);
+      };
+    }
+    const rows=find('.doc-groups'),selectedRow=rows.querySelector('[aria-current]');
+    if(selectedRow)rows.scrollTop=selectedRow.offsetTop-rows.clientHeight/2;
+  }
   find('.doc-picker select').onchange=e=>location.hash=e.target.value;
   find('#docTop').onclick=()=>window.scrollTo(0,0);
   find('#docLink').onclick=()=>copy(new URL(href(doc),location.href).href,notify,'已复制此页链接');
   const input=find('.doc-search input'),results=find('.doc-results');
   input.oninput=input.onfocus=()=>{
     const q=input.value.trim().toLowerCase();results.hidden=!q;if(!q)return;
-    const matches=all.filter(({project:p,doc:d})=>[p.title,p.short,d.title,d.note,d.source,groups.find(([k])=>k===d.kind)[1],p.works.find(w=>w.prompt===d.id)?.label].join(' ').toLowerCase().includes(q));
-    results.innerHTML=matches.map(({project:p,doc:d})=>`<a href="${page(p.works.find(w=>w.prompt===d.id)||firstWork(p),d)}"><small>${esc(p.short)} · ${esc(d.source)}</small>${esc(d.title)}</a>`).join('')||'<p>没有匹配的文档</p>';
+    const matches=all.filter(({project:p,doc:d})=>[p.title,p.short,d.title,d.note,d.source,category(p,d.kind),p.works.find(w=>w.prompt===d.id)?.label].join(' ').toLowerCase().includes(q));
+    results.innerHTML=matches.map(({project:p,doc:d})=>`<a href="${d===master(p)?projectPage(p):page(p.works.find(w=>w.prompt===d.id)||firstWork(p),d)}"><small>${esc(p.short)} · ${esc(d.source)}</small>${esc(d.title)}</a>`).join('')||'<p>没有匹配的文档</p>';
   };
   results.onclick=()=>{results.hidden=true};
   find('.doc-search').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))results.hidden=true};
@@ -133,11 +250,25 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
     if(e.key==='ArrowUp'){e.preventDefault();(e.target.previousElementSibling?.matches('a')?e.target.previousElementSibling:input).focus()}
   };
   const controller=new AbortController(),content=find('.doc-content'),copyBtn=find('#docCopy');
-  fetch(doc.file,{signal:controller.signal}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(raw=>{
-    const body=raw.replace(/\r\n/g,'\n').split('─'.repeat(26)+'\n').slice(1).join('').trim();
+  async function read(){
+   content.setAttribute('aria-busy','true');content.textContent='正在读取文档…';
+   try{
+    const r=await fetch(doc.file,{signal:controller.signal,cache:'no-cache'});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const raw=await r.text();
+    if(controller.signal.aborted)return;
+    const body=archiveBody(raw);
     if(!body)throw Error();
-    renderText(content,body);
+    const headings=renderText(content,body,enhanced);
+    if(enhanced)wireOutline(find('.doc-outline'),headings,body,notify,controller.signal);
     copyBtn.disabled=false;copyBtn.onclick=()=>copy(body,notify,'已复制正文');
-  }).catch(err=>{if(err.name!=='AbortError')content.textContent='文档暂时无法读取，请刷新重试或下载项目 ZIP。'}).finally(()=>content.removeAttribute('aria-busy'));
+   }catch(err){
+    if(controller.signal.aborted)return;
+    content.textContent='文档暂时无法读取。可重试或下载项目 ZIP。';
+    const retry=document.createElement('button');retry.type='button';retry.className='doc-retry';
+    retry.textContent='重新读取';retry.onclick=read;content.append(retry);
+   }finally{content.removeAttribute('aria-busy')}
+  }
+  read();
   return ()=>controller.abort();
 }

@@ -3,7 +3,7 @@ export const projects = [
     "id": "hoyo-backshell",
     "title": "河妖 · Kigurumi 后壳",
     "short": "河妖后壳",
-    "desc": "十二组实拍与双锁试印。v2.1 重绘三字并细化壳顶凸台。可切换布光、预览清晰度，比较七版打印壳体，并在工作台单独设置孔径、孔距与离边。",
+    "desc": "从转台实拍和 3DGS 到闭合打印壳。含新项目填写卡、完整提示词、分章操作、参考库、脱敏对话和十二版记录。",
     "works": [
       {
         "id": "hoyo-backshell-v10",
@@ -67,6 +67,106 @@ export const projects = [
       }
     ],
     "docs": [
+      {
+        "id": "hoyo-master",
+        "kind": "manual",
+        "title": "完整提示词 · 从实拍到可打印后壳",
+        "source": "整合版",
+        "note": "填写新项目后即可生成专用委托。其他店款要重新实测。",
+        "file": "records/hoyo-backshell/hoyo-master.txt",
+        "name": "河妖后壳_完整提示词 · 从实拍到可打印后壳.txt",
+        "chars": 30454
+      },
+      {
+        "id": "hoyo-00-start",
+        "kind": "manual",
+        "title": "00 接单判断与人工填写卡",
+        "source": "分段提示词",
+        "note": "可分发给本阶段负责人，和项目卡一起使用。",
+        "file": "records/hoyo-backshell/hoyo-00-start.txt",
+        "name": "河妖后壳_00 接单判断与人工填写卡.txt",
+        "chars": 2756
+      },
+      {
+        "id": "hoyo-01-capture",
+        "kind": "manual",
+        "title": "01 拍摄与 AI 素材体检",
+        "source": "分段提示词",
+        "note": "可分发给本阶段负责人，和项目卡一起使用。",
+        "file": "records/hoyo-backshell/hoyo-01-capture.txt",
+        "name": "河妖后壳_01 拍摄与 AI 素材体检.txt",
+        "chars": 3980
+      },
+      {
+        "id": "hoyo-02-pose",
+        "kind": "manual",
+        "title": "02 转台定标与翻面配准",
+        "source": "分段提示词",
+        "note": "可分发给本阶段负责人，和项目卡一起使用。",
+        "file": "records/hoyo-backshell/hoyo-02-pose.txt",
+        "name": "河妖后壳_02 转台定标与翻面配准.txt",
+        "chars": 4393
+      },
+      {
+        "id": "hoyo-03-gs",
+        "kind": "manual",
+        "title": "03 高斯训练与几何证据",
+        "source": "分段提示词",
+        "note": "可分发给本阶段负责人，和项目卡一起使用。",
+        "file": "records/hoyo-backshell/hoyo-03-gs.txt",
+        "name": "河妖后壳_03 高斯训练与几何证据.txt",
+        "chars": 4296
+      },
+      {
+        "id": "hoyo-04-cad",
+        "kind": "manual",
+        "title": "04 轮廓、曲面与闭合实体",
+        "source": "分段提示词",
+        "note": "可分发给本阶段负责人，和项目卡一起使用。",
+        "file": "records/hoyo-backshell/hoyo-04-cad.txt",
+        "name": "河妖后壳_04 轮廓、曲面与闭合实体.txt",
+        "chars": 4714
+      },
+      {
+        "id": "hoyo-05-print",
+        "kind": "manual",
+        "title": "05 接口、字牌与试装",
+        "source": "分段提示词",
+        "note": "可分发给本阶段负责人，和项目卡一起使用。",
+        "file": "records/hoyo-backshell/hoyo-05-print.txt",
+        "name": "河妖后壳_05 接口、字牌与试装.txt",
+        "chars": 4922
+      },
+      {
+        "id": "hoyo-06-delivery",
+        "kind": "manual",
+        "title": "06 对比、验收和交付",
+        "source": "分段提示词",
+        "note": "可分发给本阶段负责人，和项目卡一起使用。",
+        "file": "records/hoyo-backshell/hoyo-06-delivery.txt",
+        "name": "河妖后壳_06 对比、验收和交付.txt",
+        "chars": 2278
+      },
+      {
+        "id": "hoyo-07-resources",
+        "kind": "reference",
+        "title": "算法、工具和开源资料",
+        "source": "项目方法与原始资料",
+        "note": "按问题选库，留意许可证和设备支持。",
+        "file": "records/hoyo-backshell/hoyo-07-resources.txt",
+        "name": "河妖后壳_算法、工具和开源资料.txt",
+        "chars": 3108
+      },
+      {
+        "id": "hoyo-transcript",
+        "kind": "chat",
+        "title": "河妖后壳 · 制作对话实录",
+        "source": "公开脱敏版",
+        "note": "按消息顺序整理，前期结论与最新版有差异。",
+        "file": "records/hoyo-backshell/hoyo-transcript.txt",
+        "name": "河妖后壳_河妖后壳 · 制作对话实录.txt",
+        "chars": 11998
+      },
       {
         "id": "run-hoyo-backshell-v10",
         "kind": "prompt",
