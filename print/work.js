@@ -17,7 +17,21 @@ function toast(s){clearTimeout(timer);put('toast',s);$('toast').hidden=false;tim
 function read(id,round=false){
  let e=$(id),v=Number(e.value);if(!isFinite(v)||!e.value)v=+e.min;v=clamp(v,+e.min,+e.max);if(round)v=Math.round(v);e.value=num(v,5);return v
 }
-function label(){return series==='v2'?part==='light'?'v1.7':'v1.6':part==='light'?'v1.4':['mark','strip'].includes(part)?'v1.3':'v1.2'}
+function label(){
+ if(series==='v2')return part==='balance'?'v1.8':part==='light'?'v1.7':'v1.6';
+ return part==='light'?'v1.4':['mark','strip'].includes(part)?'v1.3':'v1.2'
+}
+function compareLink(){
+ // Comparison maps cover full slotted shells. Trial strips use their parent series.
+ const [a,b]=series==='v2'?['v16',part==='light'?'v17':'v18']:['v12',part==='light'?'v14':'v16'];
+ const offline=location.protocol==='file:'||!!globalThis.hoyoParts;
+ const base=offline?'https://deeps-touch.github.io/splat-atlas/':'../';
+ const version=v=>'v1.'+v.slice(2);
+ const link=$('compare');
+ link.href=base+'compare/?a='+a+'&b='+b;
+ link.title='在线对比整壳 '+version(a)+' 与 '+version(b)+(offline?'（需联网）':'');
+ link.setAttribute('aria-label',link.title+'，新标签页打开')
+}
 function name(){return 'Hoyo_'+label()+'_'+part+'_'+num(head,4)+'cm'}
 function finish(){viewer?.setFinish?.({enabled:$('texture').checked,color:val('pigment'),layerHeight,mode:val('mode')})}
 function info(){
@@ -68,7 +82,7 @@ function updateShape(){
  put('size',line(ext,1));put('volume',(spec.cm3*scale**3).toFixed(1)+' cm³');put('headHud',num(head,4)+' cm');put('version',label()+' · 尺寸 mm');
  const solid=['solid','mark'].includes(part);
  let pairs=[['双锁基准跨度',(218.87*scale).toFixed(2)+' mm'],['参考壁厚 / 主筋',(3.5*scale).toFixed(2)+' / '+(5.5*scale).toFixed(2)+' mm']];
- if(part==='light')pairs.push(['轻量区估算',(3.15*scale).toFixed(2)+' mm']);
+ if(part==='light'||part==='balance')pairs.push(['面板名义薄区',((part==='balance'?3.30:3.15)*scale).toFixed(2)+' mm']);
  if(!solid)pairs.push(['底板孔距 A / B',(20.14*scale).toFixed(2)+' / '+(20.46*scale).toFixed(2)+' mm'],['试装槽宽 × 总长',line([2.6*scale,5.4*scale])+' mm']);
  $('fitData').innerHTML=txt(pairs);
  put('hardware',(Math.abs(scale-1)>1e-6?'等比缩放会改变孔距、厚度和接口，原扣与原前壳不会同步变大或变小。':'原孔被五金遮挡，照片只能估计装配位置。')+(solid?'请用原件转印孔位。':'优先选留实试条，实测后再开槽。')+' 请使用同一版本的试条与整壳。');
@@ -120,7 +134,13 @@ function machine(){const a=opts[val('mode')].printers[+val('printer')][1];axes.f
 function material(){const a=opts[val('mode')].mats[+val('material')];set('density',a[1]);set('lh',a[2]);if(a.length>3){set('walls',a[3]);set('infill',a[4])}layers(true)}
 async function changePart(){
  if(worker){stopJob();toast('已停止上一个任务')}
- const id=++selection;ready=false;series=val('series');part=val('part');spec=items[series+'-'+part];
+ const id=++selection;ready=false;series=val('series');
+ const option=$('part').querySelector('option[value="balance"]');
+ option.hidden=option.disabled=series!=='v2'||!items['v2-balance'];
+ if(option.disabled&&val('part')==='balance'){
+  set('part','back');toast('当前版本没有均衡减薄壳，已切换至原厚四槽壳')
+ }
+ part=val('part');spec=items[series+'-'+part];compareLink();
  $('busy').hidden=false;put('busy','载入 '+(spec.bytes/1048576).toFixed(1)+' MB 打印网格…');
  try{
   const data=await loadMesh(spec);if(id!==selection)return;

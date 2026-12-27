@@ -14,7 +14,17 @@
 #details a.workshopLink{margin-top:34px}.workshopLink svg{width:18px}
 @media(max-width:940px){.viewer #printWorkshop span{display:none}.viewer #printWorkshop{padding:0 9px}}
 @media(max-width:490px){.viewer .viewMenu:has(#printWorkshop) {gap:4px}.viewer .viewMenu:has(#printWorkshop) button{width:32px;height:33px}.viewer .viewMenu:has(#printWorkshop) select{max-width:55px}}
-</style><script type="module" src="app.js?v=48"></script>
+
+.viewer #compareVersions{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 14px;border-radius:22px;min-width:fit-content;width:auto;background:#15362ee6;border-color:#98c4b9aa;color:#f4fff9;font:600 13px system-ui}
+.viewer #compareVersions:hover{background:#23594c}
+.trialStar{color:#bb6500;font-size:1.08em;font-weight:650;margin-right:4px}
+.versions button:not(.active) .trialStar{color:#ffd168}
+.viewer .versions.shellVersions{top:calc(78px + env(safe-area-inset-top));width:max-content;max-width:95vw;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#fff6 transparent}
+.viewer .shellVersions button,.viewer .shellVersions #pair{flex-shrink:0;padding:8px 11px}
+@media(max-width:1040px){.viewer #compareVersions span,.viewer #printWorkshop span{display:none}.viewer #compareVersions,.viewer #printWorkshop{padding:0 9px}}
+@media(max-width:700px){.viewer .versions.shellVersions{top:calc(60px + env(safe-area-inset-top));scrollbar-width:none}.viewer #compareVersions,.viewer #printWorkshop{min-width:32px;padding:0 6px}.viewer .topView:has(#compareVersions) .viewName{display:none}}
+@media(max-width:370px){.viewer .viewMenu:has(#compareVersions) button{width:29px;min-width:29px!important}.viewer .viewMenu:has(#compareVersions){gap:2px}.viewer .viewMenu:has(#compareVersions) select{max-width:49px}}
+</style><script type="module" src="app.js?v=49"></script>
 <link rel="alternate" type="text/plain" title="AI 发布提示词" href="PUBLISH.txt">
 <link rel="alternate" type="text/plain" title="工程资料发布提示词" href="PUBLISH-DOCS.txt">
 </head>

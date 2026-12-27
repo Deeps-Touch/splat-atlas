@@ -69,7 +69,7 @@ function filters(){
 }
 function bindFilters(render){el('search').oninput=event=>{query=event.target.value;render()};el('kind').onchange=event=>{kind=event.target.value;render()};el('year').onchange=event=>{year=event.target.value;render()}}
 function card(item){
-  return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video ${item.id==='guitar-699'?'data-portrait':''} muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${esc(fullTitle(item))}</h3><small>${esc(stamp(item)||item.series)}</small></div>${icon('arrow-up-right')}</div></a>`
+  return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video ${item.id==='guitar-699'?'data-portrait':''} muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${item.recommended?'<span class="trialStar" title="首选试制">★</span> ':''}${esc(fullTitle(item))}</h3><small>${esc(stamp(item)||item.series)}</small></div>${icon('arrow-up-right')}</div></a>`
 }
 function gallery(){
   const picks=items.filter(item=>item.type==='splat'||item.type==='model').slice(0,6);
@@ -113,14 +113,21 @@ function viewer(item){
   <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">打开原件链接 ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
   const archive=!localFiles&&filesFor(item,{icon,esc});
-  const printVersion=/^hoyo-backshell-v1([0-7])$/.exec(item.id)?.[1];
+  const printVersion=/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
   const printable=printVersion!==undefined;
-  const printPart=printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
+  const printPart=printVersion==='8'?'balance':printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
   const workshop=printable?'print/?series='+(+printVersion>=5?'v2':'v1')+'&part='+printPart:'';
   const printButton=printable?'<a class="workshopLink" href="'+workshop+'">'+icon('printer')+'<span>打印工作台</span></a>':'';
   if(printable){
     root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="printWorkshop" aria-label="打印工作台" title="打印工作台 · 测距、头围与切片">'+icon('printer')+'<span>打印工作台</span></button>');
     el('printWorkshop').onclick=()=>location.assign(workshop);
+    if(!localFiles){
+      const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19'];
+      const [va,vb]=pairMap[+printVersion].split(',');
+      const compare='compare/?a=v'+va+'&b=v'+vb;
+      root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="compareVersions" aria-label="版本对比" title="版本对比 · 并排、滑动和毫米热图">'+icon('columns-2')+'<span>版本对比</span></button>');
+      el('compareVersions').onclick=()=>location.assign(compare);
+    }
     el('details').insertAdjacentHTML('afterbegin',printButton);
   }
   const downloads=printButton+downloadLinks(item)+(archive?archive.direct+archive.more:''),pair=item.pair&&items.find(entry=>entry.id===item.pair);
@@ -137,7 +144,12 @@ function viewer(item){
     const order=['3DGS','近地建模','18.9m 全景','39.3m 全景','V1','V1r','V1.0','V1.1','V1.1.1','V1.3 建模','V4.1','V4.2','V1 建模','V2 建模'];
     const variants=items.filter(entry=>entry.pair&&entry.title===item.title)
       .sort((a,b)=>order.indexOf(a.variant)-order.indexOf(b.variant));
-    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${esc(entry.variant)}</button>`).join('')}</div>`);
+    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${entry.recommended?'<span class="trialStar" title="首选试制" aria-label="首选试制">★</span> ':''}${esc(entry.variant)}</button>`).join('')}</div>`);
+    if(printable){
+      const bar=root.querySelector('.versions'),active=bar.querySelector('.active');
+      bar.classList.add('shellVersions');
+      if(active)bar.scrollLeft=active.offsetLeft-(bar.clientWidth-active.offsetWidth)/2;
+    }
     for(const btn of root.querySelectorAll('[data-version]'))btn.onclick=()=>{
       const target=variants.find(v=>v.id===btn.dataset.version);if(!target||target===item)return;
       // Express both the eye and orbit pivot in head-relative coordinates.

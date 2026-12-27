@@ -3,7 +3,7 @@ export const projects = [
     "id": "hoyo-backshell",
     "title": "河妖 · Kigurumi 后壳",
     "short": "河妖后壳",
-    "desc": "从盘面标签实测每张转角，经正反面配准、高斯重建和参数化曲面，生成可对照的裸壳和试条。包括首批快照与后续数据复核。",
+    "desc": "转台实测与高斯重建、原厚裸壳和减薄试验、双锁样条与装配。支持并排、滑动、毫米距离热图及头围打印工作台。",
     "works": [
       {
         "id": "hoyo-backshell-v10",
@@ -44,6 +44,16 @@ export const projects = [
         "id": "hoyo-backshell-v17",
         "label": "v1.7 复核轻量壳",
         "prompt": "run-hoyo-backshell-v17"
+      },
+      {
+        "id": "hoyo-backshell-v18",
+        "label": "v1.8 均衡减薄壳",
+        "prompt": "run-hoyo-backshell-v18"
+      },
+      {
+        "id": "hoyo-backshell-v19",
+        "label": "v1.9 复核装配",
+        "prompt": "run-hoyo-backshell-v19"
       }
     ],
     "docs": [
@@ -186,6 +196,36 @@ export const projects = [
         "file": "records/hoyo-backshell/hoyo-later.txt",
         "name": "河妖后壳_06 后续到图复核.txt",
         "chars": 2685
+      },
+      {
+        "id": "run-hoyo-backshell-v18",
+        "kind": "prompt",
+        "title": "v1.8 均衡减薄壳",
+        "source": "复现稿",
+        "note": "与工程代码和参数一同使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v18.txt",
+        "name": "河妖后壳_v1.8 均衡减薄壳.txt",
+        "chars": 130
+      },
+      {
+        "id": "run-hoyo-backshell-v19",
+        "kind": "prompt",
+        "title": "v1.9 复核装配",
+        "source": "复现稿",
+        "note": "与工程代码和参数一同使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v19.txt",
+        "name": "河妖后壳_v1.9 复核装配.txt",
+        "chars": 83
+      },
+      {
+        "id": "hoyo-compare",
+        "kind": "report",
+        "title": "07 选择和比较版本",
+        "source": "方法说明",
+        "note": "★ 推荐依据与距离口径。",
+        "file": "records/hoyo-backshell/hoyo-compare.txt",
+        "name": "河妖后壳_07 选择和比较版本.txt",
+        "chars": 281
       }
     ],
     "zip": "records/hoyo-backshell.zip"

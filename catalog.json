@@ -724,7 +724,7 @@
       "series": "实物逆向 · 多视角裸壳",
       "type": "model",
       "pair": "hoyo-backshell-v15",
-      "description": "加入较低角度的翻面照片，重查外形和 69 个孔口，保留原有双锁坐标。提供留实与开槽两款原厚壳、同版跨锁试条。原螺孔受五金遮挡，建议先印留实试条。",
+      "description": "★ 首选试制。按十二组视角复核壳顶和 69 个通风孔。原厚 3.5 mm，筋带 5.5 mm。先试同版 mark 留实条，再决定整壳。短槽仍需原扣转印核对。",
       "date": "2026-12-28",
       "target": [
         0,
@@ -876,7 +876,8 @@
           "file": "hoyo-mark-v16.zip",
           "bytes": 1670717
         }
-      ]
+      ],
+      "recommended": "首选试制"
     },
     {
       "id": "hoyo-backshell-v17",
@@ -997,6 +998,232 @@
           "bytes": 28489584
         }
       ]
+    },
+    {
+      "id": "hoyo-backshell-v18",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v1.8 均衡减薄壳",
+      "short": "均衡",
+      "series": "实物逆向 · 均衡减薄壳",
+      "type": "model",
+      "pair": "hoyo-backshell-v16",
+      "description": "沿用复核版双锁与加强筋，仅在面板减薄 0.20 mm。比 v1.6 少用约 2.01% 的材料，双锁支承模拟中按压点挠度最大增加约 5.58%。试验版本，未做实物承载验证。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            0.3216,
+            0.2211,
+            0.62444
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0,
+            0.007,
+            0.051
+          ],
+          "target": [
+            0,
+            -0.134,
+            0.024
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v18/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v18/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v18/main.glb",
+      "srcBytes": 15277548,
+      "sun": 1.28,
+      "light": 2.68,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-compare/hoyo-v18-balance.3mf",
+          "label": "均衡减薄壳 · 3MF",
+          "file": "hoyo-v18-balance.3mf",
+          "bytes": 10402963
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-compare/hoyo-v18-balance.stl",
+          "label": "均衡减薄壳 · STL",
+          "file": "hoyo-v18-balance.stl",
+          "bytes": 28493484
+        }
+      ]
+    },
+    {
+      "id": "hoyo-backshell-v19",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v1.9 复核装配",
+      "short": "复装",
+      "series": "实物逆向 · 复核装配",
+      "type": "model",
+      "pair": "hoyo-backshell-v11",
+      "description": "将 v1.6 复核原厚壳和双侧锁扣、螺杆、垫片与五处搭扣贴合并预览。保留独立部件。不可见锁体机构仍为近似，打印请用 v1.6 的单一实体。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            0.3216,
+            0.2211,
+            0.62444
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0,
+            0.007,
+            0.051
+          ],
+          "target": [
+            0,
+            -0.134,
+            0.024
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "锁扣",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v19/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v19/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v19/main.glb",
+      "srcBytes": 15957664,
+      "sun": 1.28,
+      "light": 2.68
     },
     {
       "id": "manshanyao-v10",

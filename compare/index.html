@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>版本对比 · 浮光图册</title>
+<meta name="theme-color" content="#f7f7f3"><link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="compare.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/postprocessing/Pass.js":"../vendor/Pass.js"}}</script>
+<script defer src="../vendor/lucide.min.js"></script><script type="module" src="compare.js"></script></head>
+<body><header><a id="return" href="../#gallery"><i data-lucide="arrow-left"></i><img src="../mark.svg" alt=""><strong>浮光图册</strong></a><span class="sep">/</span><h1>版本对比</h1><span id="project"></span>
+<div class="spacer"></div><button id="share" title="复制当前对比链接"><i data-lucide="link"></i><span>分享</span></button><a id="print" class="primary" href="../print/"><i data-lucide="printer"></i><span>打印工作台</span></a></header>
+<main>
+<div class="choices">
+<label><span class="tag a">A</span><select aria-label="选择 A 版本" id="a"></select></label>
+<button id="swap" title="互换两个版本" aria-label="互换两个版本"><i data-lucide="arrow-left-right"></i></button>
+<label><span class="tag b">B</span><select aria-label="选择 B 版本" id="b"></select></label>
+<div class="group" role="group" aria-label="显示方式">
+<button data-mode="split" aria-pressed="true"><i data-lucide="columns-2"></i>并排</button>
+<button data-mode="wipe"><i data-lucide="split-square-horizontal"></i>滑动</button>
+<button data-mode="heat"><i data-lucide="thermometer"></i>差异热图</button>
+</div>
+<button id="sync" aria-pressed="true" title="两侧使用相同的视角、缩放与平移"><i data-lucide="link-2"></i><span>同步视角</span></button>
+</div>
+<section id="stage" data-mode="split">
+ <div class="panel" id="panel0"><div class="host" id="host0"></div><output></output></div>
+ <div class="panel" id="panel1"><div class="host" id="host1"></div><output></output></div>
+ <div class="panel" id="panel2"><div class="host" id="host2"></div><output></output></div>
+ <div class="flag left"><span class="tag a">A</span><span id="nameA"></span></div>
+ <div class="flag right"><span class="tag b">B</span><span id="nameB"></span></div>
+ <div id="curtain" role="slider" aria-label="左右拖动查看重合处" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><span><i data-lucide="chevrons-left-right"></i></span></div>
+ <div id="thermo"><div><b>表面距离</b><strong id="sample">B → A</strong></div>
+  <div id="spectrum"></div><div class="nums" id="marks"></div>
+  <div class="toolsRow"><label>量程 <select id="maximum" aria-label="热图量程"><option value=".25">0.25 mm</option><option value=".5">0.5 mm</option><option value="1">1 mm</option><option value="2">2 mm</option><option value="3.5">3.5 mm</option><option value="5">5 mm</option></select></label><button id="peak">定位最大值</button></div></div>
+ <div id="tips">拖动旋转 · 滚轮缩放 · 右键平移</div>
+ <div class="viewTools"><button title="缩小" aria-label="缩小" id="minus"><i data-lucide="minus"></i></button><button title="放大" aria-label="放大" id="plus"><i data-lucide="plus"></i></button><button id="spin" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><i data-lucide="rotate-3d"></i></button><button id="home" title="回到初始视角" aria-label="回到初始视角"><i data-lucide="scan"></i></button></div>
+ <div id="presets"></div>
+</section>
+<div class="quick" id="quick"><span>常用对比</span>
+ <button data-pair="12,16">首版与复核</button><button data-pair="16,18">原厚与均衡</button><button data-pair="18,17">两版减薄</button><button data-pair="11,19">装扣效果</button><button data-pair="10,15">两版实拍重建</button><button data-pair="15,19">实拍与装配</button>
+</div>
+<div id="heatInfo" hidden></div>
+<section class="analysis">
+ <article id="metaA"></article><article id="metaB"></article><article id="change"></article>
+</section>
+<div class="note" id="compareNote"></div>
+</main><div id="toast" role="status" hidden></div>
+</body></html>
