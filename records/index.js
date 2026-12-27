@@ -3,7 +3,7 @@ export const projects = [
     "id": "hoyo-backshell",
     "title": "河妖 · Kigurumi 后壳",
     "short": "河妖后壳",
-    "desc": "从转台照片到双锁试条。相机标定、外观重建与打印复核各自保留独立记录。",
+    "desc": "从盘面标签实测每张转角，经正反面配准、高斯重建和参数化曲面，生成可对照的裸壳和试条。包括首批快照与后续数据复核。",
     "works": [
       {
         "id": "hoyo-backshell-v10",
@@ -29,6 +29,21 @@ export const projects = [
         "id": "hoyo-backshell-v14",
         "label": "v1.4 轻量实验",
         "prompt": "run-hoyo-backshell-v14"
+      },
+      {
+        "id": "hoyo-backshell-v15",
+        "label": "v1.5 十二组照片重建",
+        "prompt": "run-hoyo-backshell-v15"
+      },
+      {
+        "id": "hoyo-backshell-v16",
+        "label": "v1.6 多视角裸壳",
+        "prompt": "run-hoyo-backshell-v16"
+      },
+      {
+        "id": "hoyo-backshell-v17",
+        "label": "v1.7 复核轻量壳",
+        "prompt": "run-hoyo-backshell-v17"
       }
     ],
     "docs": [
@@ -131,6 +146,46 @@ export const projects = [
         "file": "records/hoyo-backshell/hoyo-print.txt",
         "name": "河妖后壳_05 首件试装与复测.txt",
         "chars": 462
+      },
+      {
+        "id": "run-hoyo-backshell-v15",
+        "kind": "prompt",
+        "title": "v1.5 十二组照片重建",
+        "source": "复现稿",
+        "note": "补齐正放高度后使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v15.txt",
+        "name": "河妖后壳_v1.5 十二组照片重建.txt",
+        "chars": 189
+      },
+      {
+        "id": "run-hoyo-backshell-v16",
+        "kind": "prompt",
+        "title": "v1.6 多视角裸壳",
+        "source": "复现稿",
+        "note": "补齐正放高度后使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v16.txt",
+        "name": "河妖后壳_v1.6 多视角裸壳.txt",
+        "chars": 158
+      },
+      {
+        "id": "run-hoyo-backshell-v17",
+        "kind": "prompt",
+        "title": "v1.7 复核轻量壳",
+        "source": "复现稿",
+        "note": "补齐正放高度后使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v17.txt",
+        "name": "河妖后壳_v1.7 复核轻量壳.txt",
+        "chars": 109
+      },
+      {
+        "id": "hoyo-later",
+        "kind": "report",
+        "title": "06 后续到图复核",
+        "source": "工程实测",
+        "note": "各组实拍转角与更新结果。",
+        "file": "records/hoyo-backshell/hoyo-later.txt",
+        "name": "河妖后壳_06 后续到图复核.txt",
+        "chars": 2685
       }
     ],
     "zip": "records/hoyo-backshell.zip"

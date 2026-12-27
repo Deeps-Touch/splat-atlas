@@ -113,7 +113,17 @@ function viewer(item){
   <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">打开原件链接 ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
   const archive=!localFiles&&filesFor(item,{icon,esc});
-  const downloads=downloadLinks(item)+(archive?archive.direct+archive.more:''),pair=item.pair&&items.find(entry=>entry.id===item.pair);
+  const printVersion=/^hoyo-backshell-v1([0-7])$/.exec(item.id)?.[1];
+  const printable=printVersion!==undefined;
+  const printPart=printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
+  const workshop=printable?'print/?series='+(+printVersion>=5?'v2':'v1')+'&part='+printPart:'';
+  const printButton=printable?'<a class="workshopLink" href="'+workshop+'">'+icon('printer')+'<span>打印工作台</span></a>':'';
+  if(printable){
+    root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="printWorkshop" aria-label="打印工作台" title="打印工作台 · 测距、头围与切片">'+icon('printer')+'<span>打印工作台</span></button>');
+    el('printWorkshop').onclick=()=>location.assign(workshop);
+    el('details').insertAdjacentHTML('afterbegin',printButton);
+  }
+  const downloads=printButton+downloadLinks(item)+(archive?archive.direct+archive.more:''),pair=item.pair&&items.find(entry=>entry.id===item.pair);
   if(archive)el('details').insertAdjacentHTML('beforeend',archive.more);
   if(item.walk)el('details').insertAdjacentHTML('beforeend','<p>步行模式 · WASD 移动，拖动环视，空格跳跃，Shift 加速。准星瞄准附近地面，E 搭建，Q 拆除，R 回起点，Esc 退出。方块仅保存在此浏览器中。墙体与台阶碰撞为近似范围。</p>');
   el('details').insertAdjacentHTML('beforeend',`<dl class="metadata"><dt>拍摄时间</dt><dd>${esc(stamp(item)||'未记录')}</dd>${item.filename?`<dt>文件名</dt><dd>${esc(item.filename)}</dd>`:''}${item.width?`<dt>原图尺寸</dt><dd>${item.width} × ${item.height}</dd>`:''}${isLocated(item)?`<dt>GPS · WGS84</dt><dd>${item.location.join(', ')}</dd>`:''}</dl>${isLocated(item)?'<button id="locate">'+icon('map-pin')+' 在地图中查看</button>':''}`);

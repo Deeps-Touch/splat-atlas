@@ -605,6 +605,400 @@
       ]
     },
     {
+      "id": "hoyo-backshell-v15",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v1.5 十二组照片重建",
+      "short": "复扫",
+      "series": "实物逆向 · 十二组照片重建",
+      "type": "splat",
+      "pair": "hoyo-backshell-v16",
+      "description": "纳入后到的正放实拍，600 张转台图中 564 张训练，36 张留出。主体平均 PSNR 22.97 dB，SSIM 0.903。照片模型保留标记与可见五金，打印请选裸壳。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "内腔",
+          "eye": [
+            0.2144,
+            0.201,
+            0.67
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "侧后方",
+          "eye": [
+            -0.5896,
+            0.2546,
+            -0.3618
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            0.0,
+            0.0536,
+            -0.7169
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "通风孔",
+          "eye": [
+            0.295,
+            -0.11,
+            -0.315
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "锁扣",
+          "eye": [
+            -0.355,
+            0.07,
+            0.13
+          ],
+          "target": [
+            -0.09,
+            0,
+            0.038
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v15/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v15/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v15/web.sog",
+      "lite": "media/hoyo-backshell-v15/lite.sog",
+      "srcBytes": 5384484,
+      "liteBytes": 1902659,
+      "count": 312136,
+      "liteCount": 115000,
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-allrings.ply",
+      "bytes": 51191310,
+      "filename": "hoyo-allrings.ply",
+      "transform": {
+        "scale": 0.14,
+        "quat": [
+          -0.0154147245,
+          0.00442690711,
+          0.96102555743,
+          -0.2759939614
+        ],
+        "position": [
+          -0.0010283937,
+          0.0022861325,
+          0.0011793584
+        ]
+      }
+    },
+    {
+      "id": "hoyo-backshell-v16",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v1.6 多视角裸壳",
+      "short": "复核",
+      "series": "实物逆向 · 多视角裸壳",
+      "type": "model",
+      "pair": "hoyo-backshell-v15",
+      "description": "加入较低角度的翻面照片，重查外形和 69 个孔口，保留原有双锁坐标。提供留实与开槽两款原厚壳、同版跨锁试条。原螺孔受五金遮挡，建议先印留实试条。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            0.3216,
+            0.2211,
+            0.62444
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0,
+            0.007,
+            0.051
+          ],
+          "target": [
+            0,
+            -0.134,
+            0.024
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v16/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v16/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v16/main.glb",
+      "srcBytes": 15263436,
+      "sun": 1.28,
+      "light": 2.68,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v16-mark.3mf",
+          "label": "先印 · 转印试条 · 3MF",
+          "file": "hoyo-v16-mark.3mf",
+          "bytes": 679756
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v16-mark.stl",
+          "label": "先印 · 转印试条 · STL",
+          "file": "hoyo-v16-mark.stl",
+          "bytes": 1790184
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v16-strip.3mf",
+          "label": "开槽试条 · 3MF",
+          "file": "hoyo-v16-strip.3mf",
+          "bytes": 696656
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v16-strip.stl",
+          "label": "开槽试条 · STL",
+          "file": "hoyo-v16-strip.stl",
+          "bytes": 1833384
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v16-solid.3mf",
+          "label": "锁座留实壳 · 3MF",
+          "file": "hoyo-v16-solid.3mf",
+          "bytes": 10380683
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v16-solid.stl",
+          "label": "锁座留实壳 · STL",
+          "file": "hoyo-v16-solid.stl",
+          "bytes": 28428584
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v16-back.3mf",
+          "label": "四槽裸壳 · 3MF",
+          "file": "hoyo-v16-back.3mf",
+          "bytes": 10397869
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v16-back.stl",
+          "label": "四槽裸壳 · STL",
+          "file": "hoyo-v16-back.stl",
+          "bytes": 28473884
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-mark-v16.zip",
+          "label": "同版留实试条与工单 · ZIP",
+          "file": "hoyo-mark-v16.zip",
+          "bytes": 1670717
+        }
+      ]
+    },
+    {
+      "id": "hoyo-backshell-v17",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v1.7 复核轻量壳",
+      "short": "减重",
+      "series": "实物逆向 · 复核轻量壳",
+      "type": "model",
+      "pair": "hoyo-backshell-v16",
+      "description": "采用复核版曲面和孔口，保持锁座与主筋，局部减薄 0.35 mm。净体积减少 3.52%，柔度增加。尚未验证耐久，先用同版留实试条和原厚壳。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            0.3216,
+            0.2211,
+            0.62444
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0,
+            0.007,
+            0.051
+          ],
+          "target": [
+            0,
+            -0.134,
+            0.024
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v17/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v17/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v17/main.glb",
+      "srcBytes": 15280112,
+      "sun": 1.28,
+      "light": 2.68,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v17-light.3mf",
+          "label": "复核轻量壳 · 3MF",
+          "file": "hoyo-v17-light.3mf",
+          "bytes": 10402170
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-full/hoyo-v17-light.stl",
+          "label": "复核轻量壳 · STL",
+          "file": "hoyo-v17-light.stl",
+          "bytes": 28489584
+        }
+      ]
+    },
+    {
       "id": "manshanyao-v10",
       "title": "缦山谣 · 环绕与露台漫游",
       "variant": "v1.0",
