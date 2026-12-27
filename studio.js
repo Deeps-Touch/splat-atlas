@@ -10,6 +10,7 @@ const papers = {
 // The area-source approximation uses camera-space directions, diffuse
 // contributions and widths. Rotation is azimuthal, preserving softbox height.
 const recipes = {
+  inspect:[[-.82,.56,.40],[.53,.16,.61],[.2,.68,-.45],[.78,.15,.22,1.0],[.19,.37,.27,.85]],
   studio: [[-.65,.78,.68],[.78,.12,.76],[.44,.80,-.39], [.69,.19,.34,1.00], [.34,.46,.31,1.0]],
   window: [[-.97,.43,.54],[.72,.39,.86],[-.31,.64,-.72],[.82,.16,.23,.96], [.49,.60,.38,.89]],
   rim:    [[-.57,.42,.74],[.85,.12,-.64],[-.82,.56,-.61],[.40,.87,1.05,.71],[.29,.21,.22,1.42]],
@@ -18,7 +19,7 @@ const recipes = {
 const declarations = [
 'uniform vec3 stKey, stFill, stRim;',
 'uniform vec4 stStrength, stSpread;',
-'uniform float stIntensity, stBake;',
+'uniform float stIntensity, stBake, stInspect;',
 'uniform vec3 stCenter;',
 'vec3 stRollOff(vec3 c) {',
 '  return min(c,vec3(.76))+.235*(1.-exp(-max(c-.76,vec3(0.))/.235));',
@@ -35,7 +36,11 @@ const finish = [
 'vec3 stBounce = vec3(dot(stR,stKey),dot(stR,stFill),dot(stR,stRim));',
 'vec3 stSpec = exp((stBounce-1.)*vec3(7.5,9.,14.));',
 'vec3 stSrc = diffuseColor.rgb;',
-'if (stBake>0.) {',
+'if (stBake>0. && stInspect>.5) {',
+'  float k=dot(normal, stKey);',
+'  float light=.19+.58*(k+sqrt(k*k+.0484))*.5+.085*max(0.,dot(normal,stFill));',
+'  outgoingLight=stRollOff(vec3(.965,.985,1.)*light*stIntensity);',
+'} else if (stBake>0.) {',
 '  float baked=clamp(max(stSrc.r,max(stSrc.g,stSrc.b))/stBake,.04,1.);',
 '  float ao=pow(baked,.8772);',
 '  vec3 x=vec3(dot(normal,stKey),dot(normal,stFill),dot(normal,stRim));',
@@ -199,7 +204,7 @@ export function studio({THREE:T,renderer,scene,camera,mesh,refresh,ambient,key,i
   const sweep=makeSweep(T,scene),data=support(T,mesh),view=new Float32Array(data.points.length);
   const uniforms={
     stKey:{value:new T.Vector3()},stFill:{value:new T.Vector3()},stRim:{value:new T.Vector3()},
-    stStrength:{value:new T.Vector4()},stSpread:{value:new T.Vector4()},stIntensity:{value:1},
+    stStrength:{value:new T.Vector4()},stSpread:{value:new T.Vector4()},stIntensity:{value:1},stInspect:{value:0},
     stCenter:{value:new T.Vector3()}
   };
   const changes=[],clones=new Set(),up=new T.Vector3(0,1,0);
@@ -214,7 +219,7 @@ export function studio({THREE:T,renderer,scene,camera,mesh,refresh,ambient,key,i
       for(let i=0;i<attr.count;i+=step)bake=Math.max(bake,attr.getX(i),attr.getY(i),attr.getZ(i))
     }
     const next=src.clone();
-    next.customProgramCacheKey=()=> 'hoyo-area-lights-1';
+    next.customProgramCacheKey=()=> 'hoyo-area-lights-2';
     next.onBeforeCompile=shader=>{
       Object.assign(shader.uniforms,uniforms,{stBake:{value:bake}});
       shader.fragmentShader=declarations+'\n'+shader.fragmentShader.replace('#include <opaque_fragment>',finish+'\n#include <opaque_fragment>');
@@ -245,6 +250,7 @@ export function studio({THREE:T,renderer,scene,camera,mesh,refresh,ambient,key,i
     [uniforms.stKey,uniforms.stFill,uniforms.stRim].forEach((entry,i)=>entry.value.fromArray(r[i]).normalize().applyAxisAngle(up,angle));
     uniforms.stStrength.value.fromArray(r[3]);uniforms.stSpread.value.fromArray(r[4]);
     uniforms.stIntensity.value=state.intensity;
+    uniforms.stInspect.value=state.light==='inspect'?1:0;
     for(const {node,original,lit} of changes)node.material=state.light==='original'?original:lit;
     ambient.intensity=oldSky*state.intensity;key.intensity=oldSun*state.intensity;
     key.position.copy(oldPos).applyAxisAngle(up,angle);

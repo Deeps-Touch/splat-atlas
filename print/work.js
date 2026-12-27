@@ -24,14 +24,16 @@ const engraved={
  v4:{label:'v2.1',pair:['v20','v21']},
  v5:{label:'v2.2',pair:['v21','v22']}
 };
+function fromBare(){return series==='v5'&&params.get('origin')==='v23'}
 function label(){
+ if(fromBare())return 'v2.3';
  if(engraved[series])return engraved[series].label;
  if(series==='v2')return part==='balance'?'v1.8':part==='light'?'v1.7':'v1.6';
  return part==='light'?'v1.4':['mark','strip'].includes(part)?'v1.3':'v1.2'
 }
 function compareLink(){
  // Comparison maps cover full slotted shells. Trial strips use their parent series.
- const [a,b]=engraved[series]?engraved[series].pair:series==='v2'?['v16',part==='light'?'v17':'v18']:['v12',part==='light'?'v14':'v16'];
+ const [a,b]=fromBare()?['v22','v23']:engraved[series]?engraved[series].pair:series==='v2'?['v16',part==='light'?'v17':'v18']:['v12',part==='light'?'v14':'v16'];
  const offline=location.protocol==='file:'||!!globalThis.hoyoParts;
  const base=offline?'https://deeps-touch.github.io/splat-atlas/':'../';
  const version=v=>v.slice(0,2)+'.'+v.slice(2);

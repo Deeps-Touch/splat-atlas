@@ -1736,6 +1736,179 @@
       "recommended": "首选还原"
     },
     {
+      "id": "hoyo-backshell-v23",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v2.3 裸壳",
+      "short": "裸壳",
+      "series": "实物逆向 · 无五金",
+      "type": "model",
+      "pair": "hoyo-backshell-v22",
+      "description": "v2.2 的独立无五金版。保留 69 个通风孔、四个装配槽和凹刻字牌。重新计算内壁遮蔽，减少暗斑。打印几何和尺寸与 v2.2 四槽整壳一致，无需重新打印。切到内腔查看筋条，或对比装扣前后。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            -0.368,
+            0.171,
+            0.572
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0.000276,
+            -0.0265,
+            0.0435
+          ],
+          "target": [
+            0.000276,
+            -0.134848,
+            0.021662
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        },
+        {
+          "name": "凸台",
+          "eye": [
+            0.009,
+            -0.028,
+            0.061
+          ],
+          "target": [
+            0,
+            0.132,
+            0.016
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v23/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v23/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v23/main.glb",
+      "srcBytes": 17508352,
+      "sun": 1.28,
+      "light": 2.68,
+      "preview": "media/hoyo-backshell-v23/small.mp4",
+      "previewBytes": 8268594,
+      "previewHD": "media/hoyo-backshell-v23/preview.mp4",
+      "previewHDBytes": 26267554,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-bare-refined/hoyo-v23-shell.3mf",
+          "file": "hoyo-v23-shell.3mf",
+          "label": "四槽裸壳 · 3MF",
+          "bytes": 10892032
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-bare-refined/hoyo-v23-shell.stl",
+          "file": "hoyo-v23-shell.stl",
+          "label": "四槽裸壳 · STL",
+          "bytes": 29860384
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-bare-refined/hoyo-v23-four.png",
+          "file": "hoyo-v23-four.png",
+          "label": "裸壳四视图",
+          "bytes": 2755180
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-bare-refined/hoyo-v23-nine.png",
+          "file": "hoyo-v23-nine.png",
+          "label": "裸壳九视图",
+          "bytes": 6531014
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-bare-refined/hoyo-v23-logo.png",
+          "file": "hoyo-v23-logo.png",
+          "label": "凹刻字牌特写",
+          "bytes": 2529772
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-bare-refined/hoyo-v23-seat.png",
+          "file": "hoyo-v23-seat.png",
+          "label": "裸壳装配槽特写",
+          "bytes": 1786096
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-bare-refined/hoyo-v23-crown.png",
+          "file": "hoyo-v23-crown.png",
+          "label": "壳顶与舌片特写",
+          "bytes": 2241118
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-bare-refined/hoyo-v23-orbit-1440p60.mp4",
+          "file": "hoyo-v23-orbit-1440p60.mp4",
+          "label": "裸壳环绕 · 1440p60",
+          "bytes": 344644450
+        }
+      ]
+    },
+    {
       "id": "manshanyao-v10",
       "title": "缦山谣 · 环绕与露台漫游",
       "variant": "v1.0",

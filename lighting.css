@@ -20,7 +20,7 @@ header #lighting{color:#115a50;border:1px solid #bbd3c9;background:#f4f9f7;borde
 #lightingPanel .recipes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:17px}
 #lightingPanel .recipes button{border:1px solid #dee5e1;min-height:34px;font-size:12px}
 #lightingPanel .recipes button[aria-pressed=true]{background:#dff1e8;color:#115448;border-color:#a5cebe}
-#lightingPanel .recipes button:last-child{grid-column:1/-1}
+#lightingPanel .recipes button:last-child{grid-column:auto}
 #lightingPanel label{display:flex;align-items:center;gap:13px;margin:10px 0;white-space:nowrap;cursor:pointer;color:#40544f;font-size:12px}
 #lightingPanel label span{font-variant-numeric:tabular-nums;width:42px;text-align:right;color:#146155}
 #lightingPanel input{padding:0;margin:0;cursor:pointer;accent-color:#176a5c}

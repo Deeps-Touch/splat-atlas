@@ -4,6 +4,8 @@
 
 [查看字牌近景](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v22?view=3)　[对比两版](https://deeps-touch.github.io/splat-atlas/compare/?a=v21&b=v22)　[打开打印工作台](https://deeps-touch.github.io/splat-atlas/print/?series=v5&part=back)　[下载模型和渲染原片](https://github.com/Deeps-Touch/splat-atlas/releases/tag/hoyo-backshell-1227-lettering-refined)
 
+[v2.3 裸壳内壁检查](https://deeps-touch.github.io/splat-atlas/#docs/hoyo-backshell-v23?doc=hoyo-wall)　[查看无五金内腔](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v23?view=1)
+
 ## 02　从实拍到毫米坐标
 
 清点得到 648 对 JPG 和 NEF，另有 13 个相机索引。214–225 组每组一个高度、50 张，合计 600 张参与转台解算。第 226 组的 48 张用于看锁扣、卷尺和细节。补拍的手机照片与斜向视频帮助判断字牌凹凸。
@@ -25,6 +27,7 @@
 | v2.0 | 手机近照描摹凹字 | 部分笔画连在一起 |
 | v2.1 | 分开刻槽，平顺壳顶凸台 | 房的顶点偏高，妖左右偏松 |
 | v2.2 | 参考原牌重调三字比例、弧角和字重 | 先做同材质试片 |
+| v2.3 | 独立无五金预览，改善内壁着色 | 与 v2.2 打印尺寸一致 |
 
 ## 04　为什么再改一次「房、河、妖」
 

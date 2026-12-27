@@ -3,7 +3,7 @@ export const projects = [
     "id": "hoyo-backshell",
     "title": "河妖 · Kigurumi 后壳",
     "short": "河妖后壳",
-    "desc": "从 648 对原片到可试印后壳。打开工作报告对照三版凹字，或用河妖案例填写下一个项目。",
+    "desc": "对照实拍字牌、查看内壁检查，或用河妖案例填写下一个项目。",
     "works": [
       {
         "id": "hoyo-backshell-v10",
@@ -69,6 +69,11 @@ export const projects = [
         "id": "hoyo-backshell-v22",
         "label": "v2.2 字形精修",
         "prompt": "run-hoyo-backshell-v22"
+      },
+      {
+        "id": "hoyo-backshell-v23",
+        "label": "v2.3 裸壳",
+        "prompt": "run-hoyo-backshell-v23"
       }
     ],
     "docs": [
@@ -180,7 +185,17 @@ export const projects = [
         "note": "左侧是手机实拍，右侧是模型。拖动分界线，切换版本或点单字放大。",
         "file": "records/hoyo-backshell/hoyo-report.txt",
         "name": "河妖后壳_河妖后壳工作报告 · 从实拍到试印.txt",
-        "chars": 3644
+        "chars": 3868
+      },
+      {
+        "id": "hoyo-wall",
+        "kind": "report",
+        "title": "内壁检查与独立裸壳",
+        "source": "v2.3 复核",
+        "note": "同一壳体、机位与灯光，查看遮蔽采样对内壁和字牌的影响。",
+        "file": "records/hoyo-backshell/hoyo-wall.txt",
+        "name": "河妖后壳_内壁检查与独立裸壳.txt",
+        "chars": 1583
       },
       {
         "id": "run-hoyo-backshell-v10",
@@ -401,6 +416,16 @@ export const projects = [
         "file": "records/hoyo-backshell/run-hoyo-backshell-v22.txt",
         "name": "河妖后壳_v2.2 字形精修.txt",
         "chars": 393
+      },
+      {
+        "id": "run-hoyo-backshell-v23",
+        "kind": "prompt",
+        "title": "v2.3 独立裸壳",
+        "source": "复现稿",
+        "note": "不改打印件。另做无五金预览并检查内壁。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v23.txt",
+        "name": "河妖后壳_v2.3 独立裸壳.txt",
+        "chars": 266
       }
     ],
     "zip": "records/hoyo-backshell.zip"

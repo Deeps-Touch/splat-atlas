@@ -1,7 +1,7 @@
 // Shared, local-only controls for the shell renderer and the A/B view.
 const initial=Object.freeze({background:'mist',light:'studio',intensity:1,angle:0});
 const swatches=[['mist','雾灰','#dce2e5'],['paper','纸白','#fafbf8'],['warm','奶杏','#e9d5bd'],['slate','蓝灰','#526579'],['dark','墨黑','#151b22'],['original','原始','#253136']];
-const lights=[['studio','柔光棚拍','sun'],['window','窗边漫射','panels-top-left'],['rim','轮廓光','eclipse'],['rake','刻字侧光','flashlight'],['original','原始灯光','lightbulb']];
+const lights=[['studio','柔光棚拍','sun'],['window','窗边漫射','panels-top-left'],['rim','轮廓光','eclipse'],['rake','刻字侧光','flashlight'],['inspect','素面检查','scan'],['original','原始灯光','lightbulb']];
 const store='splat-atlas-shell-studio-v1';
 function load(){
  const result={...initial};
@@ -14,7 +14,7 @@ function load(){
  return result
 }
 const icon=name=>'<i data-lucide="'+name+'"></i>';
-const styleURL=new URL('./lighting.css',import.meta.url).href;
+const styleURL=new URL('./lighting.css?v=58',import.meta.url).href;
 export function lighting({parent,menu,getScenes,compare=false,hardware=false,signal}){
  if(!document.querySelector('link[data-booth]')){
   const tag=document.createElement('link');tag.rel='stylesheet';tag.href=styleURL;tag.dataset.booth='';document.head.append(tag)
@@ -36,12 +36,14 @@ export function lighting({parent,menu,getScenes,compare=false,hardware=false,sig
  parent.append(pane);
  const one=s=>pane.querySelector(s),many=s=>[...pane.querySelectorAll(s)];
  const intensity=one('[data-intensity]'),angle=one('[data-angle]');
+ const helper=one('.luxFoot'),tip=helper.textContent;
  function toggle(on){
   pane.hidden=!on;
   open.setAttribute('aria-expanded',String(on));
   if(on)for(const id of ['details','saveList']){const el=document.getElementById(id);if(el)el.hidden=true}
  }
  function update(persist=false){
+  helper.textContent=state.light==='inspect'?'素面检查关闭壳体的预烘焙阴影，用中性灰显示曲面。拖动方向查看起伏。':tip;
   for(const btn of many('[data-paper]'))btn.setAttribute('aria-pressed',String(btn.dataset.paper===state.background));
   for(const btn of many('[data-light]'))btn.setAttribute('aria-pressed',String(btn.dataset.light===state.light));
   intensity.value=Math.round(state.intensity*100);intensity.nextElementSibling.textContent=intensity.value+'%';

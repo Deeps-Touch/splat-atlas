@@ -88,7 +88,7 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
     if(item.type==='model'&&item.id?.startsWith('hoyo-backshell-')){
       showFittings(!item.comparing);
       try{
-        const setup=await import('./studio.js?v=50');
+        const setup=await import('./studio.js?v=58');
         if(!alive)return;
         studio=setup.studio({THREE,renderer,scene,camera,mesh,refresh,ambient,key,item});
       }catch(e){console.warn('棚拍布光未载入',e.message)}
@@ -96,7 +96,7 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
     function view(index=0,immediate=false){
       const preset=item.views?.[index];
       const eye=new THREE.Vector3().fromArray(preset?.eye||[0,0,.01]),target=preset?.target?new THREE.Vector3().fromArray(preset.target):focus.clone();
-      if(item.detachable&&preset?.name==='字牌'&&camera.aspect<.75){
+      if((item.detachable||item.id==='hoyo-backshell-v23')&&preset?.name==='字牌'&&camera.aspect<.75){
         eye.sub(target).multiplyScalar(Math.min(1.95,Math.max(1,.67/camera.aspect))).add(target)
       }
       if(immediate){camera.position.copy(eye);controls.target.copy(target);controls.update();move=null}
