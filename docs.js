@@ -163,11 +163,11 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   const version=d=>g.works.find(w=>w.prompt===d.id)?.label||d.title;
   const current=d=>d===doc?' aria-current="page"':'';
   const thumb=group=>items.find(i=>i.id===group.works[0]?.id)?.cover;
-  const zip='<a class="doc-zip" href="'+esc(g.zip)+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
+  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=55':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
   const type=category(g,doc.kind);
   const note=g.docs.some(d=>d.kind==='chat')?'对话仅收录与本工程相关的公开摘录。':'未找到可核实的工程对话。';
   const list=rows=>rows.map(s=>`<optgroup label="${s.label}">${s.rows.map(d=>`<option value="${href(d)}" ${d===doc?'selected':''}>${esc(version(d))}</option>`).join('')}</optgroup>`).join('');
-  const prepare=enhanced?'<a class="doc-new" href="./records/hoyo-backshell/prepare.html">'+icon('square-pen')+'填写新项目</a>':'';
+  const prepare=enhanced?'<a class="doc-new" href="./records/hoyo-backshell/prepare.html?v=55">'+icon('square-pen')+'填写新项目</a>':'';
   const filters=enhanced?`<div class="doc-categories" role="group" aria-label="按资料分类筛选">${index.map(s=>`<button data-category="${esc(s.type)}" aria-pressed="${s.type===doc.kind}">${s.label}<small>${s.rows.length}</small></button>`).join('')}</div>`:'';
   const outline=enhanced?`<div class="doc-outline" hidden>
     <span>${icon('list-tree')}章节</span><select aria-label="跳转到章节"></select><small></small>
