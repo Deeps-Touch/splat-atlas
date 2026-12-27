@@ -1568,7 +1568,7 @@
       "series": "实物逆向 · 原牌字形",
       "type": "model",
       "pair": "hoyo-backshell-v21",
-      "description": "★ 首选还原。按手机近照重画「房」的顶点、转角和弯钩，收紧「妖」的女旁，略加粗「河妖」。字槽设计深度 1.12 mm。点「字牌」看近景，或在工作报告里切换三版轮廓。打印前建议先测凹刻试片与双锁试条。",
+      "description": "★ 首选还原。保留可拆双锁，内壁已换用 v2.3 的柔和光影。按手机近照收低「房」的顶点，收紧「妖」的女旁，略加粗「河妖」。字槽设计深度 1.12 mm。打印前建议先测凹刻试片与双锁试条。",
       "date": "2026-12-28",
       "target": [
         0,
@@ -1675,7 +1675,7 @@
       "noPose": true,
       "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
       "src": "media/hoyo-backshell-v22/main.glb",
-      "srcBytes": 16608488,
+      "srcBytes": 17901060,
       "sun": 1.28,
       "light": 2.68,
       "fabrication": [
@@ -1704,35 +1704,35 @@
           "bytes": 1928384
         },
         {
-          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-four.png",
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-inner22-refined/hoyo-v22-four.png",
           "label": "四视图 · PNG",
           "file": "hoyo-v22-four.png",
-          "bytes": 2837768
+          "bytes": 2541159
         },
         {
-          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-nine.png",
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-inner22-refined/hoyo-v22-nine.png",
           "label": "九视图 · PNG",
           "file": "hoyo-v22-nine.png",
-          "bytes": 6744367
+          "bytes": 6020778
         },
         {
-          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-logo.png",
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-inner22-refined/hoyo-v22-logo.png",
           "label": "字牌特写 · PNG",
           "file": "hoyo-v22-logo.png",
-          "bytes": 2530944
+          "bytes": 2163741
         },
         {
-          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-orbit-1440p60.mp4",
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-inner22-refined/hoyo-v22-orbit-1440p60.mp4",
           "label": "环绕原片 · 2K 60 fps",
           "file": "hoyo-v22-orbit-1440p60.mp4",
-          "bytes": 391515980
+          "bytes": 379697821
         }
       ],
       "detachable": true,
       "preview": "media/hoyo-backshell-v22/small.mp4",
-      "previewBytes": 8222224,
+      "previewBytes": 8218433,
       "previewHD": "media/hoyo-backshell-v22/preview.mp4",
-      "previewHDBytes": 26207590,
+      "previewHDBytes": 26172909,
       "recommended": "首选还原"
     },
     {

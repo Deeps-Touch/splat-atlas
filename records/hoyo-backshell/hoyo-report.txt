@@ -1,5 +1,13 @@
 ## 01　这次拿到了什么
 
+[滑动查看 v2.2 修复前后](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/inside22.html)　[转动装扣版内腔](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v22?view=1)　[下载更新后的模型、视图和环绕原片](https://github.com/Deeps-Touch/splat-atlas/releases/tag/hoyo-backshell-1227-inner22-refined)
+
+v2.2 装扣版已与 v2.3 裸壳共用内壁光影。早期斑块来自预烘焙的环境遮挡。修复保留 40 个五金网格和每个壳体顶点，只更换了壳体的颜色数据。隐藏锁扣后，原始灯光下的同机位内腔截图逐像素相同，默认柔光下单通道最大差异为 2/255。四槽实体与字牌试片不用重印。
+
+[小平台自动分件](https://deeps-touch.github.io/splat-atlas/print/?series=v8&part=back&origin=v26&split=1&bed=180x180x180)　[下载四组试印包](https://github.com/Deeps-Touch/splat-atlas/releases/tag/hoyo-backshell-1227-split26-refined)
+
+v2.6 锋翼R 的 59 cm 原位四槽示例中，180 mm 方仓用 5 片和 12 枚榫，200 mm 方仓用 3 片和 5 枚榫，220 × 220 × 250 和 256 mm 方仓均用 2 片和 3 枚榫。已检查数字插入路径，尚待实物试印。每侧预留 3 mm，支撑另计。先试印与对应榫号同角度的校准小样，再按装配单干拼。
+
 复核原样和字形时推荐 **v2.2 字形精修版**。适合先验证字牌和接口，再决定要不要打印整壳。v1.5 保留相机拍到的外观，v2.2 提供有厚度、可切片的实体。试戴、锁扣启闭和固化收缩仍待实物验证。
 
 [查看字牌近景](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v22?view=3)　[对比两版](https://deeps-touch.github.io/splat-atlas/compare/?a=v21&b=v22)　[打开打印工作台](https://deeps-touch.github.io/splat-atlas/print/?series=v5&part=back)　[下载模型和渲染原片](https://github.com/Deeps-Touch/splat-atlas/releases/tag/hoyo-backshell-1227-lettering-refined)

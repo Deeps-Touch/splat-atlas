@@ -1,5 +1,5 @@
 import {installPlateCompare} from './plate.js?v=57';
-import {projects} from './records/index.js?v=60';
+import {projects} from './records/index.js?v=64';
 
 const groups=[
   ['prompt','版本提示词','file-text'],
@@ -169,7 +169,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   const version=d=>g.works.find(w=>w.prompt===d.id)?.label||d.title;
   const current=d=>d===doc?' aria-current="page"':'';
   const thumb=group=>items.find(i=>i.id===group.works[0]?.id)?.cover;
-  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=60':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
+  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=64':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
   const type=category(g,doc.kind);
   const note=g.docs.some(d=>d.kind==='chat')?'对话仅收录与本工程相关的公开摘录。':'未找到可核实的工程对话。';
   const list=rows=>rows.map(s=>`<optgroup label="${s.label}">${s.rows.map(d=>`<option value="${href(d)}" ${d===doc?'selected':''}>${esc(version(d))}</option>`).join('')}</optgroup>`).join('');

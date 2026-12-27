@@ -103,7 +103,7 @@ async function load(i,id){
   }else{
    const item={...library[id],comparing:true,bg:'#223034',fov:40,arc:false,walk:null,sky:null};
    const lite=!!item.lite;
-   const obj=await mount(host,item,'../'+(item.lite||item.src),(n,t)=>{
+   const obj=await mount(host,item,'../'+(item.lite||item.src)+(item.id==='hoyo-backshell-v22'?'?v=64':''),(n,t)=>{
     if(!signal.aborted)out.textContent=t&&n===t?'准备显示…':t?'载入 '+Math.round(n/t*100)+'%':num(n/1e6,1)+' MB'
    },signal,()=>manual(i),lite);
    attach(slot,i,obj)

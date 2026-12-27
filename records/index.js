@@ -200,7 +200,7 @@ export const projects = [
         "note": "左侧是手机实拍，右侧是模型。拖动分界线，切换版本或点单字放大。",
         "file": "records/hoyo-backshell/hoyo-report.txt",
         "name": "河妖后壳_河妖后壳工作报告 · 从实拍到试印.txt",
-        "chars": 4250
+        "chars": 5065
       },
       {
         "id": "hoyo-structure",
@@ -220,7 +220,7 @@ export const projects = [
         "note": "同一壳体、机位与灯光，查看遮蔽采样对内壁和字牌的影响。",
         "file": "records/hoyo-backshell/hoyo-wall.txt",
         "name": "河妖后壳_内壁检查与独立裸壳.txt",
-        "chars": 1583
+        "chars": 2012
       },
       {
         "id": "run-hoyo-backshell-v10",

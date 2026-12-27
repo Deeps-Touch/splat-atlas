@@ -1,5 +1,9 @@
 ## 01　这是哪一版
 
+[滑动查看 v2.2 修复前后](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/inside22.html)　[转动装扣版内腔](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v22?view=1)　[下载更新后的模型、视图和环绕原片](https://github.com/Deeps-Touch/splat-atlas/releases/tag/hoyo-backshell-1227-inner22-refined)
+
+v2.2 装扣版已与 v2.3 裸壳共用内壁光影。早期斑块来自预烘焙的环境遮挡。修复保留 40 个五金网格和每个壳体顶点，只更换了壳体的颜色数据。隐藏锁扣后，原始灯光下的同机位内腔截图逐像素相同，默认柔光下单通道最大差异为 2/255。四槽实体与字牌试片不用重印。
+
 v2.3 单独展示 v2.2 的四槽原厚裸壳，装配五金全部移除。整壳保留加强筋、顶部凸台、69 个通风孔、4 个安装槽和两行凹刻字牌。网页、四视图、九视图和 58 秒环绕均使用裸壳。若已打印 v2.2 四槽裸壳，无需为这次更新重印。
 
 [看内腔](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v23?view=1)　[看装配槽](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v23?view=5)　[装扣前后对比](https://deeps-touch.github.io/splat-atlas/compare/?a=v22&b=v23)　[下载裸壳和视图](https://github.com/Deeps-Touch/splat-atlas/releases/tag/hoyo-backshell-1227-bare-refined)

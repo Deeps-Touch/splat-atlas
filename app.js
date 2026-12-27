@@ -1,6 +1,6 @@
 import {createProjects,sortOptions,showEditions} from './projects.js?v=60';
 import {lighting} from './lighting.js?v=58';
-import {filesFor,renderArchive} from './docs.js?v=61';
+import {filesFor,renderArchive} from './docs.js?v=64';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
@@ -33,6 +33,7 @@ function downloadLinks(item){
 }
 function media(value){
   if(!value)return '';
+  if(!localFiles&&value.startsWith('media/hoyo-backshell-v22/')&&!value.includes('?'))return safeURL(value+'?v=64');
   if(!localFiles||/^https?:\/\//i.test(value))return safeURL(value);
   const key=value.replace(/^\.\//,'');if(!localFiles.has(key))return '';
   if(!urls.has(key))urls.set(key,URL.createObjectURL(localFiles.get(key)));return urls.get(key);
