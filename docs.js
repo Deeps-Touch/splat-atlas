@@ -87,7 +87,10 @@ function renderText(container,body,enhanced=false){
       for(const cell of columns(l))append(row,'th',cell);
       const tbody=append(table,'tbody','');i++;
       while(parts[i+1]?.trim().startsWith('|')){
-        const tr=append(tbody,'tr','');for(const c of columns(parts[++i]))append(tr,'td',c);
+        const tr=append(tbody,'tr','');for(const c of columns(parts[++i])){
+          const cell=append(tr,'td',enhanced?'':c);
+          if(enhanced)inlineText(cell,c);
+        }
       }
       continue;
     }
