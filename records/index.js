@@ -1,0 +1,487 @@
+export const projects = [
+  {
+    "id": "manshanyao",
+    "title": "缦山谣 · 环绕与露台漫游",
+    "short": "缦山谣",
+    "desc": "同一座酒馆的三次独立重建。可以先读联合版，再看单设备如何取舍视角。",
+    "works": [
+      {
+        "id": "manshanyao-v10",
+        "label": "v1.0 空地联合",
+        "prompt": "run-manshanyao-v10"
+      },
+      {
+        "id": "manshanyao-v11",
+        "label": "v1.1 地面全景",
+        "prompt": "run-manshanyao-v11"
+      },
+      {
+        "id": "manshanyao-v12",
+        "label": "v1.2 无人机",
+        "prompt": "run-manshanyao-v12"
+      }
+    ],
+    "docs": [
+      {
+        "id": "run-manshanyao-v10",
+        "kind": "prompt",
+        "title": "v1.0 空地联合重建",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/manshanyao/run-manshanyao-v10.txt",
+        "name": "缦山谣_v1.0 空地联合重建.txt",
+        "chars": 1099
+      },
+      {
+        "id": "run-manshanyao-v11",
+        "kind": "prompt",
+        "title": "v1.1 地面全景独立重建",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/manshanyao/run-manshanyao-v11.txt",
+        "name": "缦山谣_v1.1 地面全景独立重建.txt",
+        "chars": 961
+      },
+      {
+        "id": "run-manshanyao-v12",
+        "kind": "prompt",
+        "title": "v1.2 无人机独立重建",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/manshanyao/run-manshanyao-v12.txt",
+        "name": "缦山谣_v1.2 无人机独立重建.txt",
+        "chars": 951
+      },
+      {
+        "id": "brief",
+        "kind": "history",
+        "title": "01 双设备拍摄与标定需求",
+        "source": "原稿摘录",
+        "note": "来自最初委托的现场说明。前期准备说明和另附的火炬广场范本已分开。",
+        "file": "records/manshanyao/brief.txt",
+        "name": "缦山谣_01 双设备拍摄与标定需求.txt",
+        "chars": 1082
+      },
+      {
+        "id": "versions",
+        "kind": "history",
+        "title": "02 开始重建与版本追加",
+        "source": "原稿摘录",
+        "note": "按委托顺序摘录两次追加指令，成品位置已替换为占位符。",
+        "file": "records/manshanyao/versions.txt",
+        "name": "缦山谣_02 开始重建与版本追加.txt",
+        "chars": 174
+      },
+      {
+        "id": "dialogue",
+        "kind": "chat",
+        "title": "从墙贴定位到三版交付",
+        "source": "对话摘录",
+        "note": "按时间顺序选录委托和公开回复。保留各阶段的中间判断，最终数据见三版实测。",
+        "file": "records/manshanyao/dialogue.txt",
+        "name": "缦山谣_从墙贴定位到三版交付.txt",
+        "chars": 3854
+      },
+      {
+        "id": "joint",
+        "kind": "report",
+        "title": "两轮配准与墙贴定尺",
+        "source": "工程记录",
+        "note": "节选自《校准与训练》，包括轨迹跳点和两轮解算的对照。",
+        "file": "records/manshanyao/joint.txt",
+        "name": "缦山谣_两轮配准与墙贴定尺.txt",
+        "chars": 3123
+      },
+      {
+        "id": "metrics",
+        "kind": "report",
+        "title": "三版实测与同机位对比",
+        "source": "工程记录",
+        "note": "节选自《单设备重建记录》。文中所述本地成品和脚本不在文字包内。",
+        "file": "records/manshanyao/metrics.txt",
+        "name": "缦山谣_三版实测与同机位对比.txt",
+        "chars": 1589
+      }
+    ],
+    "zip": "records/manshanyao.zip"
+  },
+  {
+    "id": "torch",
+    "title": "火炬广场主建筑",
+    "short": "火炬广场",
+    "desc": "从原始双鱼眼重建到天空修复，再到可步行网格。提示词的 V2.0 是文稿编号。",
+    "works": [
+      {
+        "id": "torch-v10",
+        "label": "V1.0 原始重建",
+        "prompt": "run-torch-v10"
+      },
+      {
+        "id": "torch-v11",
+        "label": "V1.1.1 云层修复",
+        "prompt": "run-torch-v11"
+      },
+      {
+        "id": "torch-v13",
+        "label": "V1.3 参数化建模",
+        "prompt": "run-torch-v13"
+      }
+    ],
+    "docs": [
+      {
+        "id": "run-torch-v10",
+        "kind": "prompt",
+        "title": "V1.0 双鱼眼建筑重建",
+        "source": "复现稿",
+        "note": "结合原始 V2.0 提示词与 V1.0 技术报告校订，按实测时长编写。",
+        "file": "records/torch/run-torch-v10.txt",
+        "name": "火炬广场_V1.0 双鱼眼建筑重建.txt",
+        "chars": 544
+      },
+      {
+        "id": "run-torch-v11",
+        "kind": "prompt",
+        "title": "V1.1.1 云层纠错",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/torch/run-torch-v11.txt",
+        "name": "火炬广场_V1.1.1 云层纠错.txt",
+        "chars": 312
+      },
+      {
+        "id": "run-torch-v13",
+        "kind": "prompt",
+        "title": "V1.3 参数化建模与步行",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/torch/run-torch-v13.txt",
+        "name": "火炬广场_V1.3 参数化建模与步行.txt",
+        "chars": 307
+      },
+      {
+        "id": "v20",
+        "kind": "history",
+        "title": "V2.0 建筑重建执行提示词",
+        "source": "原稿摘录",
+        "note": "旧工程参考原稿，已替换目录。文中计划为 27 分钟，实测 OSV 约 769.8 秒。",
+        "file": "records/torch/v20.txt",
+        "name": "火炬广场_V2.0 建筑重建执行提示词.txt",
+        "chars": 5722
+      },
+      {
+        "id": "build",
+        "kind": "report",
+        "title": "V1.0 解算与覆盖盲区",
+        "source": "工程记录",
+        "note": "摘录自 V1.0 工程技术报告，指标对应原始工程环境。",
+        "file": "records/torch/build.txt",
+        "name": "火炬广场_V1.0 解算与覆盖盲区.txt",
+        "chars": 654
+      },
+      {
+        "id": "remodel",
+        "kind": "report",
+        "title": "V1.1 修复与 V1.3 建模",
+        "source": "工程记录",
+        "note": "历史执行记录。早期 V1.1 的天空处理后来已修订。",
+        "file": "records/torch/remodel.txt",
+        "name": "火炬广场_V1.1 修复与 V1.3 建模.txt",
+        "chars": 2314
+      },
+      {
+        "id": "fix",
+        "kind": "report",
+        "title": "V1.1.1 修正与天空更新",
+        "source": "工程记录",
+        "note": "原始修正说明，包含 V1.3.1 的天空贴图变更。",
+        "file": "records/torch/fix.txt",
+        "name": "火炬广场_V1.1.1 修正与天空更新.txt",
+        "chars": 1010
+      }
+    ],
+    "zip": "records/torch.zip"
+  },
+  {
+    "id": "guitar",
+    "title": "699 电吉他",
+    "short": "699电吉他",
+    "desc": "夜航实拍的四种输出。高斯和网格各有用途，两组全景按相对高度区分。",
+    "works": [
+      {
+        "id": "guitar-699",
+        "label": "3DGS",
+        "prompt": "run-guitar-699"
+      },
+      {
+        "id": "guitar-mesh",
+        "label": "近地建模",
+        "prompt": "run-guitar-mesh"
+      },
+      {
+        "id": "guitar-pano58",
+        "label": "18.9 m 全景",
+        "prompt": "run-guitar-pano58"
+      },
+      {
+        "id": "guitar-pano20",
+        "label": "39.3 m 全景",
+        "prompt": "run-guitar-pano20"
+      }
+    ],
+    "docs": [
+      {
+        "id": "run-guitar-699",
+        "kind": "prompt",
+        "title": "夜航电吉他 3DGS",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/guitar/run-guitar-699.txt",
+        "name": "699电吉他_夜航电吉他 3DGS.txt",
+        "chars": 445
+      },
+      {
+        "id": "run-guitar-mesh",
+        "kind": "prompt",
+        "title": "近地网格与步行场景",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/guitar/run-guitar-mesh.txt",
+        "name": "699电吉他_近地网格与步行场景.txt",
+        "chars": 216
+      },
+      {
+        "id": "run-guitar-pano58",
+        "kind": "prompt",
+        "title": "18.9 米夜景全景拼接",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/guitar/run-guitar-pano58.txt",
+        "name": "699电吉他_18.9 米夜景全景拼接.txt",
+        "chars": 329
+      },
+      {
+        "id": "run-guitar-pano20",
+        "kind": "prompt",
+        "title": "39.3 米夜景全景拼接",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/guitar/run-guitar-pano20.txt",
+        "name": "699电吉他_39.3 米夜景全景拼接.txt",
+        "chars": 341
+      },
+      {
+        "id": "v3",
+        "kind": "history",
+        "title": "V3 夜航建筑重建执行提示词",
+        "source": "原稿摘录",
+        "note": "源自《新版执行提示词 V3》，覆盖四项输出。目录已替换。",
+        "file": "records/guitar/v3.txt",
+        "name": "699电吉他_V3 夜航建筑重建执行提示词.txt",
+        "chars": 1549
+      },
+      {
+        "id": "review",
+        "kind": "report",
+        "title": "双站拼接与训练复盘",
+        "source": "工程记录",
+        "note": "节选自夜航技术复盘，保留训练快照的选择依据和已知局限。",
+        "file": "records/guitar/review.txt",
+        "name": "699电吉他_双站拼接与训练复盘.txt",
+        "chars": 2799
+      }
+    ],
+    "zip": "records/guitar.zip"
+  },
+  {
+    "id": "sakiko",
+    "title": "丰川祥子",
+    "short": "丰川祥子",
+    "desc": "按高斯与网格两条制作路线整理。早期 V1 与 V1r 仅有成品信息，下载稿用于验收与整理。",
+    "works": [
+      {
+        "id": "saki-head",
+        "label": "V1 单头",
+        "prompt": "run-saki-head"
+      },
+      {
+        "id": "saki-room",
+        "label": "V1r 房间",
+        "prompt": "run-saki-room"
+      },
+      {
+        "id": "saki-v1sr",
+        "label": "V1.1 修复",
+        "prompt": "run-saki-v1sr"
+      },
+      {
+        "id": "saki-v41",
+        "label": "V4.1 单头",
+        "prompt": "run-saki-v41"
+      },
+      {
+        "id": "saki-v42",
+        "label": "V4.2 右脸",
+        "prompt": "run-saki-v42"
+      },
+      {
+        "id": "saki-mesh",
+        "label": "建模 V1",
+        "prompt": "run-saki-mesh"
+      },
+      {
+        "id": "saki-mesh-v2",
+        "label": "建模 V2",
+        "prompt": "run-saki-mesh-v2"
+      }
+    ],
+    "docs": [
+      {
+        "id": "run-saki-head",
+        "kind": "prompt",
+        "title": "V1 单头验收与整理",
+        "source": "复现稿",
+        "note": "依据早期成品说明整理的验收稿。未找到这一版的原始训练指令。",
+        "file": "records/sakiko/run-saki-head.txt",
+        "name": "丰川祥子_V1 单头验收与整理.txt",
+        "chars": 225
+      },
+      {
+        "id": "run-saki-room",
+        "kind": "prompt",
+        "title": "V1r 保留房间验收与整理",
+        "source": "复现稿",
+        "note": "依据早期成品说明整理的验收稿。未找到这一版的原始训练指令。",
+        "file": "records/sakiko/run-saki-room.txt",
+        "name": "丰川祥子_V1r 保留房间验收与整理.txt",
+        "chars": 210
+      },
+      {
+        "id": "run-saki-v1sr",
+        "kind": "prompt",
+        "title": "V1.1 单头遮挡层修复",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/sakiko/run-saki-v1sr.txt",
+        "name": "丰川祥子_V1.1 单头遮挡层修复.txt",
+        "chars": 212
+      },
+      {
+        "id": "run-saki-v41",
+        "kind": "prompt",
+        "title": "V4.1 单头训练与选片",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/sakiko/run-saki-v41.txt",
+        "name": "丰川祥子_V4.1 单头训练与选片.txt",
+        "chars": 420
+      },
+      {
+        "id": "run-saki-v42",
+        "kind": "prompt",
+        "title": "V4.2 右脸局部补强",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/sakiko/run-saki-v42.txt",
+        "name": "丰川祥子_V4.2 右脸局部补强.txt",
+        "chars": 237
+      },
+      {
+        "id": "run-saki-mesh",
+        "kind": "prompt",
+        "title": "建模 V1 等值面与投影贴图",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/sakiko/run-saki-mesh.txt",
+        "name": "丰川祥子_建模 V1 等值面与投影贴图.txt",
+        "chars": 176
+      },
+      {
+        "id": "run-saki-mesh-v2",
+        "kind": "prompt",
+        "title": "建模 V2 双壳重建",
+        "source": "复现稿",
+        "note": "根据工程实测和制作记录编写，可替换输入目录后使用。",
+        "file": "records/sakiko/run-saki-mesh-v2.txt",
+        "name": "丰川祥子_建模 V2 双壳重建.txt",
+        "chars": 271
+      },
+      {
+        "id": "measure",
+        "kind": "report",
+        "title": "单头训练与透明度实测",
+        "source": "工程记录",
+        "note": "节选自《说明与实测》，对应 V4.1 的训练及筛选方法。",
+        "file": "records/sakiko/measure.txt",
+        "name": "丰川祥子_单头训练与透明度实测.txt",
+        "chars": 1044
+      },
+      {
+        "id": "mesh1",
+        "kind": "report",
+        "title": "建模 V1 制作记录",
+        "source": "工程记录",
+        "note": "从既有高斯模型提取网格的原始记录。",
+        "file": "records/sakiko/mesh1.txt",
+        "name": "丰川祥子_建模 V1 制作记录.txt",
+        "chars": 404
+      },
+      {
+        "id": "mesh2",
+        "kind": "report",
+        "title": "建模 V2 双壳说明",
+        "source": "工程记录",
+        "note": "面部与发型的分组重建、纹理来源及复核方法。",
+        "file": "records/sakiko/mesh2.txt",
+        "name": "丰川祥子_建模 V2 双壳说明.txt",
+        "chars": 1110
+      }
+    ],
+    "zip": "records/sakiko.zip"
+  },
+  {
+    "id": "babaozhou",
+    "title": "八宝粥",
+    "short": "八宝粥",
+    "desc": "浮光图册的起点。这里记录了怎样把已有模型做成可分享的作品集和空间地图。",
+    "works": [
+      {
+        "id": "1223-babaozhou",
+        "label": "12.23 高斯测试",
+        "prompt": "run-1223-babaozhou"
+      }
+    ],
+    "docs": [
+      {
+        "id": "run-1223-babaozhou",
+        "kind": "prompt",
+        "title": "高斯模型展示与图册发布",
+        "source": "复现稿",
+        "note": "根据存档需求和回复整理。起点是已有模型，未找到模型训练提示词。",
+        "file": "records/babaozhou/run-1223-babaozhou.txt",
+        "name": "八宝粥_高斯模型展示与图册发布.txt",
+        "chars": 311
+      },
+      {
+        "id": "original",
+        "kind": "history",
+        "title": "12.23 图册与地图原始需求",
+        "source": "原稿摘录",
+        "note": "原始委托的功能部分。已移除个人目录和授权信息。",
+        "file": "records/babaozhou/original.txt",
+        "name": "八宝粥_12.23 图册与地图原始需求.txt",
+        "chars": 1492
+      },
+      {
+        "id": "dialogue",
+        "kind": "chat",
+        "title": "从八宝粥到浮光图册",
+        "source": "对话摘录",
+        "note": "对照保存的需求与交付答复选录，非完整聊天记录。定位状态仅指当时。",
+        "file": "records/babaozhou/dialogue.txt",
+        "name": "八宝粥_从八宝粥到浮光图册.txt",
+        "chars": 1686
+      }
+    ],
+    "zip": "records/babaozhou.zip"
+  }
+];

@@ -1,3 +1,4 @@
+import {filesFor,renderArchive} from './docs.js';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
@@ -36,8 +37,8 @@ function validate(data){
     if(!item.id||ids.has(item.id)||!item.title||!Object.hasOwn(labels,item.type)||!item.src)throw Error('请检查作品的编号、标题、类型和路径');ids.add(item.id);
   }return data.items;
 }
-function header(map=false){return `<header><div class="wrap bar"><a href="#gallery" class="brand"><img src="mark.svg" alt=""><strong>浮光图册</strong><small>SPLAT ATLAS</small></a>
-  <nav><a href="#gallery" class="${map?'':'active'}">${icon('layout-grid')}作品集</a><a href="#map" class="${map?'active':''}">${icon('map')}空间地图</a></nav>
+function header(map=false,docs=false){return `<header><div class="wrap bar"><a href="#gallery" class="brand"><img src="mark.svg" alt=""><strong>浮光图册</strong><small>SPLAT ATLAS</small></a>
+  <nav><a href="#gallery" class="${map||docs?'':'active'}">${icon('layout-grid')}作品集</a><a href="#map" class="${map?'active':''}">${icon('map')}空间地图</a>${localFiles?'':`<a href="#docs" class="${docs?'active':''}">${icon('book-open')}工程资料</a>`}</nav>
   <div class="actions"><button id="library" title="${localFiles?'切回公开图册':'选择带有 catalog.json 的本地文件夹，仅在此设备读取'}">${icon(localFiles?'globe':'folder-open')}<span>${localFiles?'公开图册':'本地图册'}</span></button><input type="file" webkitdirectory multiple hidden id="folder"><a class="git" title="GitHub 源码" aria-label="GitHub 源码" href="https://github.com/Deeps-Touch/splat-atlas" target="_blank" rel="noopener">${icon('github')}</a></div></div></header>`}
 function switchLibrary(next,files){cleanup();for(const url of urls.values())URL.revokeObjectURL(url);urls.clear();items=next;localFiles=files;query=kind=year='';featured=libraryScroll=0;mapState=null;route()}
 function bindHeader(){
@@ -105,10 +106,12 @@ function viewer(item){
   let lite=!!item.lite&&(!item.src.endsWith('.sog')||item.walk)&&((item.id!=='torch-v11'||(navigator.deviceMemory||4)<4)&&matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true),controller,live,cycle=0;
   document.body.className='viewing';document.title=item.title+' · '+(item.id==='1223-babaozhou'?'12.23 高斯测试':'浮光图册');
   const external=safeURL(item.original||'');
-  root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${previous}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(fullTitle(item))}</strong><small>${esc([labels[item.type],stamp(item)].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${item.type!=='link'?button('download','download','下载'):''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
+  root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${esc(previous)}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(fullTitle(item))}</strong><small>${esc([labels[item.type],stamp(item)].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${item.type!=='link'?button('download','download','下载'):''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
   <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">打开原件链接 ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
-  const downloads=downloadLinks(item),pair=item.pair&&items.find(entry=>entry.id===item.pair);
+  const archive=!localFiles&&filesFor(item,{icon,esc});
+  const downloads=downloadLinks(item)+(archive?archive.direct+archive.more:''),pair=item.pair&&items.find(entry=>entry.id===item.pair);
+  if(archive)el('details').insertAdjacentHTML('beforeend',archive.more);
   if(item.walk)el('details').insertAdjacentHTML('beforeend','<p>步行模式 · WASD 移动，拖动环视，空格跳跃，Shift 加速。准星瞄准附近地面，E 搭建，Q 拆除，R 回起点，Esc 退出。方块仅保存在此浏览器中。墙体与台阶碰撞为近似范围。</p>');
   el('details').insertAdjacentHTML('beforeend',`<dl class="metadata"><dt>拍摄时间</dt><dd>${esc(stamp(item)||'未记录')}</dd>${item.filename?`<dt>文件名</dt><dd>${esc(item.filename)}</dd>`:''}${item.width?`<dt>原图尺寸</dt><dd>${item.width} × ${item.height}</dd>`:''}${isLocated(item)?`<dt>GPS · WGS84</dt><dd>${item.location.join(', ')}</dd>`:''}</dl>${isLocated(item)?'<button id="locate">'+icon('map-pin')+' 在地图中查看</button>':''}`);
   if(el('locate'))el('locate').onclick=()=>{mapState={focus:item.id};kind=query=year='';location.hash='#map'};
@@ -294,6 +297,9 @@ function route(){
   if(root.querySelector('.home'))libraryScroll=savedScroll;
   cleanup();cleanup=()=>{};window.scrollTo(0,0);document.body.className='';document.title='浮光图册 · SPLAT ATLAS';
   const hash=location.hash;if(hash==='#map')return mapPage();
+  if(!localFiles&&(hash==='#docs'||hash.startsWith('#docs/'))){
+    previous=hash;cleanup=renderArchive({items,root,header,bindHeader,icon,draw,notify,esc});return;
+  }
   if(hash.startsWith('#work/')){const found=items.find(item=>link(item)===hash.split('?')[0]);if(found)return viewer(found);notify('这个图册中未找到该作品')}
   gallery();
 }

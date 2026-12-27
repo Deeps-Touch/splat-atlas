@@ -1,5 +1,13 @@
 # 浮光图册 · Splat Atlas
 
+## 工程资料
+
+[在线阅读与下载](https://deeps-touch.github.io/splat-atlas/#docs) · [缦山谣工程对话](https://deeps-touch.github.io/splat-atlas/#docs/manshanyao-v10?doc=dialogue) · [火炬广场历史原稿](https://deeps-touch.github.io/splat-atlas/#docs/torch-v10?doc=v20)
+
+在作品查看器点下载可取当前版本的提示词。工程资料页按项目提供原稿摘录、对话摘录、复现稿和实测记录，支持复制正文、分享文档链接、单份 TXT 和项目 ZIP。仅收录能确认来源的文字，未收录原片、完整本地会话或访问凭证。复现稿经过整理，标题里的版本号对应作品，历史原稿沿用文稿编号。
+
+目录索引见 `records/index.js`。每个 `works[].id` 对应 `catalog.json` 里的作品，`prompt` 指向同项目 `docs[].id`。先在公开目录外完成内容筛选，再添加 UTF-8 文本并同步更新索引和 ZIP。沿用现有 TXT 的标题、来源和分隔线格式，正文支持小标题、表格和对话角色标记。发布前核对 ZIP 与单文件一致。
+
 ## 南昌 · 缦山谣城市营地酒馆
 
 [缦山谣 · 环绕与露台漫游 v1.0 空地联合](https://deeps-touch.github.io/splat-atlas/#work/manshanyao-v10) · [v1.1 地面全景](https://deeps-touch.github.io/splat-atlas/#work/manshanyao-v11) · [v1.2 无人机](https://deeps-touch.github.io/splat-atlas/#work/manshanyao-v12) · [原始 PLY 与完整视频](https://github.com/Deeps-Touch/splat-atlas/releases/tag/manshanyao-1227)
