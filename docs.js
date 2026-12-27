@@ -1,4 +1,4 @@
-import {projects} from './records/index.js?v=54';
+import {projects} from './records/index.js?v=56';
 
 const groups=[
   ['prompt','版本提示词','file-text'],
@@ -9,7 +9,7 @@ const groups=[
 const shell=project=>project.id==='hoyo-backshell';
 const kinds=project=>shell(project)?[
   ['manual','AI 制作手册','book-open'],groups[0],['reference','参考库','library'],
-  ['chat','项目对话','messages-square'],groups[3],groups[1]
+  ['chat','项目对话','messages-square'],['report','工作报告','notebook-text'],groups[1]
 ]:groups;
 const category=(project,key)=>kinds(project).find(([type])=>type===key)?.[1]||'其他资料';
 const master=project=>shell(project)&&project.docs.find(d=>d.id==='hoyo-master');
@@ -27,13 +27,14 @@ function lookup(id){
   return {project,work,doc:project.docs.find(d=>d.id===work.prompt)};
 }
 const page=(work,doc)=>'#docs/'+encodeURIComponent(work.id)+(doc&&doc.id!==work.prompt?'?doc='+encodeURIComponent(doc.id):'');
-const projectPage=p=>master(p)?page(p.works.find(w=>w.id==='hoyo-backshell-v21')||firstWork(p),master(p)):page(firstWork(p));
+const projectPage=p=>master(p)?page(p.works.find(w=>w.id==='hoyo-backshell-v22')||firstWork(p),master(p)):page(firstWork(p));
 export function filesFor(item,{icon,esc}){
   const info=lookup(item.id);
   if(!info?.doc)return null;
   const {project,work,doc}=info;
-  const label=project.docs.some(d=>d.kind==='chat')?'工程对话与历史资料':'版本提示词与制作记录';
-  const more='<a class="record-more" href="'+page(work)+'">'+icon('book-open')+'<span>'+label+'</span></a>';
+  const current=item.id==='hoyo-backshell-v22';
+  const label=current?'工作报告与工程资料':project.docs.some(d=>d.kind==='chat')?'工程对话与历史资料':'版本提示词与制作记录';
+  const more='<a class="record-more" href="'+page(work,current?project.docs.find(d=>d.id==='hoyo-report'):undefined)+'">'+icon('book-open')+'<span>'+label+'</span></a>';
   const direct='<a class="record-download" href="'+esc(doc.file)+'" download="'+esc(doc.name)+'">'+icon('file-down')+'<span>本版提示词 · TXT</span></a>';
   return {more,direct};
 }
@@ -155,19 +156,20 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   const {project:g}=info;
   const param=new URLSearchParams(args).get('doc');
   const enhanced=shell(g),doc=g.docs.find(d=>d.id===param)||info.doc||g.docs[0];
-  const work=g.works.find(w=>w.prompt===doc.id)||(doc===master(g)&&id==='project-'+g.id&&g.works.find(w=>w.id==='hoyo-backshell-v21'))||info.work;
-  const href=d=>d===master(g)?projectPage(g):page(g.works.find(w=>w.prompt===d.id)||work,d);
+  const latest=g.works.find(w=>w.id==='hoyo-backshell-v22');
+  const work=(doc.id==='hoyo-report'&&latest)||g.works.find(w=>w.prompt===doc.id)||(doc===master(g)&&id==='project-'+g.id&&g.works.find(w=>w.id==='hoyo-backshell-v22'))||info.work;
+  const href=d=>d.id==='hoyo-report'&&latest?page(latest,d):d===master(g)?projectPage(g):page(g.works.find(w=>w.prompt===d.id)||work,d);
   const kindsHere=kinds(g);
   const more=[...new Set(g.docs.map(d=>d.kind))].filter(k=>!kindsHere.some(([t])=>k===t));
   const index=[...kindsHere,...more.map(k=>[k,'其他资料','files'])].map(([type,label,glyph])=>({type,label,glyph,rows:g.docs.filter(d=>d.kind===type)})).filter(x=>x.rows.length);
   const version=d=>g.works.find(w=>w.prompt===d.id)?.label||d.title;
   const current=d=>d===doc?' aria-current="page"':'';
   const thumb=group=>items.find(i=>i.id===group.works[0]?.id)?.cover;
-  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=55':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
+  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=56':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
   const type=category(g,doc.kind);
   const note=g.docs.some(d=>d.kind==='chat')?'对话仅收录与本工程相关的公开摘录。':'未找到可核实的工程对话。';
   const list=rows=>rows.map(s=>`<optgroup label="${s.label}">${s.rows.map(d=>`<option value="${href(d)}" ${d===doc?'selected':''}>${esc(version(d))}</option>`).join('')}</optgroup>`).join('');
-  const prepare=enhanced?'<a class="doc-new" href="./records/hoyo-backshell/prepare.html?v=55">'+icon('square-pen')+'填写新项目</a>':'';
+  const prepare=enhanced?'<a class="doc-new" href="./records/hoyo-backshell/prepare.html?v=56">'+icon('square-pen')+'填写新项目</a>':'';
   const filters=enhanced?`<div class="doc-categories" role="group" aria-label="按资料分类筛选">${index.map(s=>`<button data-category="${esc(s.type)}" aria-pressed="${s.type===doc.kind}">${s.label}<small>${s.rows.length}</small></button>`).join('')}</div>`:'';
   const outline=enhanced?`<div class="doc-outline" hidden>
     <span>${icon('list-tree')}章节</span><select aria-label="跳转到章节"></select><small></small>
@@ -190,7 +192,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
         <div class="doc-groups">${index.map(s=>`<div data-kind="${esc(s.type)}" ${enhanced&&s.type!==doc.kind?'hidden':''}><h3>${icon(s.glyph)}${s.label}</h3>${s.rows.map(d=>`<a href="${href(d)}"${current(d)}>${esc(version(d))}${d===doc?icon('chevron-right'):''}</a>`).join('')}</div>`).join('')}</div>
         <div class="doc-options">${index.map(s=>`<a href="${href(s.rows[0])}"${s.type===doc.kind?' aria-current="true"':''}>${s.label}</a>`).join('')}</div>
         <label class="doc-picker"><select aria-label="选择版本或文档">${list(enhanced?index.filter(s=>s.type===doc.kind):index)}</select>${icon('chevron-down')}</label>
-        <div class="doc-meta">${zip}<small>${note}下载包仅含本项目的文字资料。</small></div>
+        <div class="doc-meta">${zip}<small>${note}${enhanced?'包含文字资料、填写页和测量单。':'下载包仅含本项目的文字资料。'}</small></div>
       </section>
       <article class="doc-sheet">
         <div class="doc-tools">
@@ -200,6 +202,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
         <h2>${esc(doc.title)}</h2>
         <p class="doc-note">${esc(doc.note)}</p>
         ${work.standalone?'':`<a class="doc-back" href="#work/${work.id}">${icon('box')}查看作品 · ${esc(work.label)} ${icon('arrow-up-right')}</a>`}
+        ${doc.id==='hoyo-report'?'<figure class="hoyo-proof"><div role="group" aria-label="在同一位置对照字牌"><button data-cut="20" aria-pressed="false">v2.0 原描摹</button><button data-cut="21" aria-pressed="false">v2.1 分笔</button><button data-cut="22" aria-pressed="true">v2.2 精修</button></div><img src="./records/hoyo-backshell/cut22.png" alt="v2.2 房河妖刻字网格近景" width="1400" height="700"><figcaption aria-live="polite">同机位网格剖面渲染。顶点收低，女旁靠近夭，字槽仍然分开。</figcaption></figure>':''}
         ${outline}
         <div class="doc-content" aria-busy="true">正在读取文档…</div>
         <div class="doc-end"><span>${esc(g.short)}　/　${type}</span><button id="docTop">${icon('arrow-up')}回到顶部</button></div>
@@ -209,6 +212,17 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   </main>`;
   bindHeader();draw();
   const find=q=>root.querySelector(q);
+  const proof=find('.hoyo-proof');
+  if(proof){
+    const captions={'20':'最初沿原件描摹。部分笔画在交接处粘连。','21':'先拆开笔画。房的顶点偏高，妖的两侧留白偏大。','22':'顶点收低，女旁靠近夭，字槽仍然分开。'};
+    const controls=[...proof.querySelectorAll('button')],img=proof.querySelector('img');
+    for(const btn of controls)btn.onclick=()=>{
+      const k=btn.dataset.cut;
+      controls.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+      img.src='./records/hoyo-backshell/cut'+k+'.png';img.alt=btn.textContent+' 房河妖刻字网格近景';
+      proof.querySelector('figcaption').textContent='同机位网格剖面渲染。'+captions[k]
+    }
+  }
   const scroller=find('.doc-projects'),selected=scroller.querySelector('[aria-current]');
   scroller.scrollLeft=selected.offsetLeft-(scroller.clientWidth-selected.clientWidth)/2;
   if(enhanced){
@@ -226,7 +240,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
     for(const btn of root.querySelectorAll('[data-category]')){
       btn.onclick=()=>{
         const group=index.find(s=>s.type===btn.dataset.category);
-        if(group&&group.type!==doc.kind)location.hash=href(group.rows[0]);
+        if(group&&(group.type!==doc.kind||group.type==='report'))location.hash=href(group.rows[0]);
       };
     }
     const rows=find('.doc-groups'),selectedRow=rows.querySelector('[aria-current]');

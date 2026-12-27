@@ -259,3 +259,12 @@
 .doc-outline .doc-chapter{font-weight:650}
 .docs-shell .doc-content .doc-subhead{font-size:1.07em;color:#235744}
 @media(max-width:420px){.docs-shell .doc-sheet h2{font-size:clamp(19px,5vw,21px)}}
+
+.hoyo-proof{margin:18px 0 12px;padding:0;border-radius:13px;background:#f1f2ed;overflow:hidden}
+.hoyo-proof>div{display:flex;align-items:center;gap:4px;padding:6px}
+.hoyo-proof button{font:inherit;font-weight:600;font-size:clamp(12px,1.04vw,14px);color:#25433c;background:transparent;border:0;border-radius:8px;flex:1;padding:9px 1px;cursor:pointer}
+.hoyo-proof button:hover{background:#e4e8de}
+.docs-shell .doc-sheet .hoyo-proof button[aria-pressed=true]{color:white;background:#214c41}
+.hoyo-proof img{display:block;width:100%;height:auto;aspect-ratio:2}
+.hoyo-proof figcaption{margin:0;color:#495e56;font-size:13px;padding:10px 14px;line-height:1.6}
+@media(max-width:600px){.hoyo-proof button{min-height:42px}.hoyo-proof figcaption{font-size:12px}}

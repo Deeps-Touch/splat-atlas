@@ -135,6 +135,6 @@ export function mountControls(data,{changed,view,choose}){
  });
  for(const b of controls.querySelectorAll('[data-seat]'))b.onclick=()=>{side=b.dataset.seat;redraw();view(side)};
  $('startSlots').onclick=()=>{if($('cutShape').value==='blank')$('cutShape').value='slot';choose(series,part==='mark'?'strip':'back')};
- $('trialWithSlots').onclick=()=>choose(['v3','v4'].includes(series)?'v2':series,'strip');
+ $('trialWithSlots').onclick=()=>choose(data.reference[series],'strip');
  return {evaluate,notify,current:()=>plan,side:()=>side}
 }

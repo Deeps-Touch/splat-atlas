@@ -1394,7 +1394,7 @@
       "series": "实物逆向 · 凹刻精修",
       "type": "model",
       "pair": "hoyo-backshell-v20",
-      "description": "★ 首选还原。按原牌风格重绘「房、河、妖」，分开粘连的笔画。细化壳顶内侧凸台，修顺舌片根部。点击「字牌」或「凸台」近看。字槽深度设计值 1.12 mm，依据影像估算。装配孔可在工作台调整，建议先用复核版试条验证五金。",
+      "description": "分笔与凸台精修版。按原牌风格重绘「房、河、妖」，分开粘连的笔画。细化壳顶内侧凸台，修顺舌片根部。点击「字牌」或「凸台」近看。字槽深度设计值 1.12 mm，依据影像估算。装配孔可在工作台调整，建议先用复核版试条验证五金。",
       "date": "2026-12-28",
       "target": [
         0,
@@ -1558,7 +1558,181 @@
       "preview": "media/hoyo-backshell-v21/small.mp4",
       "previewBytes": 8218895,
       "previewHD": "media/hoyo-backshell-v21/preview.mp4",
-      "previewHDBytes": 26186346,
+      "previewHDBytes": 26186346
+    },
+    {
+      "id": "hoyo-backshell-v22",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v2.2 字形精修",
+      "short": "字形精修版",
+      "series": "实物逆向 · 原牌字形",
+      "type": "model",
+      "pair": "hoyo-backshell-v21",
+      "description": "★ 首选还原。按手机近照重画「房」的顶点、转角和弯钩，收紧「妖」的女旁，略加粗「河妖」。字槽设计深度 1.12 mm。点「字牌」看近景，或在工作报告里切换三版轮廓。打印前建议先测凹刻试片与双锁试条。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            -0.368,
+            0.171,
+            0.572
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0.000276,
+            -0.0265,
+            0.0435
+          ],
+          "target": [
+            0.000276,
+            -0.134848,
+            0.021662
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        },
+        {
+          "name": "凸台",
+          "eye": [
+            0.009,
+            -0.028,
+            0.061
+          ],
+          "target": [
+            0,
+            0.132,
+            0.016
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v22/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v22/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v22/main.glb",
+      "srcBytes": 16608488,
+      "sun": 1.28,
+      "light": 2.68,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-shell.3mf",
+          "label": "原厚四槽裸壳 · 3MF",
+          "file": "hoyo-v22-shell.3mf",
+          "bytes": 10892032
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-shell.stl",
+          "label": "原厚四槽裸壳 · STL",
+          "file": "hoyo-v22-shell.stl",
+          "bytes": 29860384
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-badge.3mf",
+          "label": "凹刻字牌试片 · 3MF",
+          "file": "hoyo-v22-badge.3mf",
+          "bytes": 702472
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-badge.stl",
+          "label": "凹刻字牌试片 · STL",
+          "file": "hoyo-v22-badge.stl",
+          "bytes": 1928384
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-four.png",
+          "label": "四视图 · PNG",
+          "file": "hoyo-v22-four.png",
+          "bytes": 2837768
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-nine.png",
+          "label": "九视图 · PNG",
+          "file": "hoyo-v22-nine.png",
+          "bytes": 6744367
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-logo.png",
+          "label": "字牌特写 · PNG",
+          "file": "hoyo-v22-logo.png",
+          "bytes": 2530944
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-lettering-refined/hoyo-v22-orbit-1440p60.mp4",
+          "label": "环绕原片 · 2K 60 fps",
+          "file": "hoyo-v22-orbit-1440p60.mp4",
+          "bytes": 391515980
+        }
+      ],
+      "detachable": true,
+      "preview": "media/hoyo-backshell-v22/small.mp4",
+      "previewBytes": 8222224,
+      "previewHD": "media/hoyo-backshell-v22/preview.mp4",
+      "previewHDBytes": 26207590,
       "recommended": "首选还原"
     },
     {

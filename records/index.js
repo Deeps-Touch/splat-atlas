@@ -3,7 +3,7 @@ export const projects = [
     "id": "hoyo-backshell",
     "title": "河妖 · Kigurumi 后壳",
     "short": "河妖后壳",
-    "desc": "从转台实拍和 3DGS 到闭合打印壳。含新项目填写卡、完整提示词、分章操作、参考库、脱敏对话和十二版记录。",
+    "desc": "从 648 对原片到可试印后壳。打开工作报告对照三版凹字，或用河妖案例填写下一个项目。",
     "works": [
       {
         "id": "hoyo-backshell-v10",
@@ -64,6 +64,11 @@ export const projects = [
         "id": "hoyo-backshell-v21",
         "label": "v2.1 笔画精修",
         "prompt": "run-hoyo-backshell-v21"
+      },
+      {
+        "id": "hoyo-backshell-v22",
+        "label": "v2.2 字形精修",
+        "prompt": "run-hoyo-backshell-v22"
       }
     ],
     "docs": [
@@ -166,6 +171,16 @@ export const projects = [
         "file": "records/hoyo-backshell/hoyo-transcript.txt",
         "name": "河妖后壳_河妖后壳 · 制作对话实录.txt",
         "chars": 11998
+      },
+      {
+        "id": "hoyo-report",
+        "kind": "report",
+        "title": "河妖后壳工作报告 · 从实拍到试印",
+        "source": "v2.2 复核",
+        "note": "点击下方版本切换同机位近景。数字几何已验证，实物试装待完成。",
+        "file": "records/hoyo-backshell/hoyo-report.txt",
+        "name": "河妖后壳_河妖后壳工作报告 · 从实拍到试印.txt",
+        "chars": 3474
       },
       {
         "id": "run-hoyo-backshell-v10",
@@ -376,6 +391,16 @@ export const projects = [
         "file": "records/hoyo-backshell/hoyo-fit.txt",
         "name": "河妖后壳_09 笔画精修与装配孔.txt",
         "chars": 423
+      },
+      {
+        "id": "run-hoyo-backshell-v22",
+        "kind": "prompt",
+        "title": "v2.2 字形精修",
+        "source": "复现稿",
+        "note": "从 v2.1 凹刻版继续，恢复原字的圆角和比例。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v22.txt",
+        "name": "河妖后壳_v2.2 字形精修.txt",
+        "chars": 393
       }
     ],
     "zip": "records/hoyo-backshell.zip"

@@ -373,7 +373,8 @@
   "v1": "v1",
   "v2": "v2",
   "v3": "v2",
-  "v4": "v2"
+  "v4": "v2",
+  "v5": "v2"
  },
  "blanks": {
   "v1-light-blank": {
@@ -445,6 +446,20 @@
    ],
    "cm3": 574.3358343406616,
    "bytes": 5444555
+  },
+  "v5-back-blank": {
+   "url": "models/v5-back-blank.bin",
+   "hash": "7d0cb49572bc5bcc1868c7576d81a67561f59db2f69adf340fcc18b9613b0e2b",
+   "stl": "e5947ea03c5136571906401c48e49dbe8de83aaf5b73cb47f84b7d1e334bdbdc",
+   "faces": 596300,
+   "vertices": 298014,
+   "size": [
+    231.7978515625,
+    292.7664031982422,
+    225.10857391357422
+   ],
+   "cm3": 574.3258451059231,
+   "bytes": 5464519
   }
  },
  "sourceToBlank": {
@@ -456,6 +471,7 @@
   "v2-light": "v2-light-blank",
   "v2-balance": "v2-balance-blank",
   "v3-back": "v3-back-blank",
-  "v4-back": "v4-back-blank"
+  "v4-back": "v4-back-blank",
+  "v5-back": "v5-back-blank"
  }
 }
