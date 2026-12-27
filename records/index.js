@@ -3,7 +3,7 @@ export const projects = [
     "id": "hoyo-backshell",
     "title": "河妖 · Kigurumi 后壳",
     "short": "河妖后壳",
-    "desc": "十二组转台建模与双锁试印。新版按近拍修正弧面凹字，可调棚拍背景、光照、锁扣显示、版本对比和打印尺寸。",
+    "desc": "十二组实拍与双锁试印。v2.1 重绘三字并细化壳顶凸台。可切换布光、预览清晰度，比较七版打印壳体，并在工作台单独设置孔径、孔距与离边。",
     "works": [
       {
         "id": "hoyo-backshell-v10",
@@ -59,6 +59,11 @@ export const projects = [
         "id": "hoyo-backshell-v20",
         "label": "v2.0 凹刻字牌",
         "prompt": "run-hoyo-backshell-v20"
+      },
+      {
+        "id": "hoyo-backshell-v21",
+        "label": "v2.1 笔画精修",
+        "prompt": "run-hoyo-backshell-v21"
       }
     ],
     "docs": [
@@ -251,6 +256,26 @@ export const projects = [
         "file": "records/hoyo-backshell/hoyo-studio.txt",
         "name": "河妖后壳_08 凹刻字牌与棚拍.txt",
         "chars": 363
+      },
+      {
+        "id": "run-hoyo-backshell-v21",
+        "kind": "prompt",
+        "title": "v2.1 笔画精修",
+        "source": "复现稿",
+        "note": "以 v2.0 的凹字、双锁、69 孔为基准。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v21.txt",
+        "name": "河妖后壳_v2.1 笔画精修.txt",
+        "chars": 284
+      },
+      {
+        "id": "hoyo-fit",
+        "kind": "report",
+        "title": "09 笔画精修与装配孔",
+        "source": "验收摘要",
+        "note": "实物尺寸需转印后复核。",
+        "file": "records/hoyo-backshell/hoyo-fit.txt",
+        "name": "河妖后壳_09 笔画精修与装配孔.txt",
+        "chars": 423
       }
     ],
     "zip": "records/hoyo-backshell.zip"
