@@ -1226,6 +1226,166 @@
       "light": 2.68
     },
     {
+      "id": "hoyo-backshell-v20",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v2.0 凹刻字牌",
+      "short": "凹刻版",
+      "series": "实物逆向 · 凹刻字牌",
+      "type": "model",
+      "pair": "hoyo-backshell-v16",
+      "description": "★ 首选还原。按手机近拍重描两行字形，并用多角度照片修订弧度。字槽设计深 1.12 mm，外框 0.91 mm。刻深为估计值。五金可以隐藏，实际打印用裸壳，锁距先用 v1.6 留实条试配。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            -0.368,
+            0.171,
+            0.572
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0.000276,
+            -0.0265,
+            0.0435
+          ],
+          "target": [
+            0.000276,
+            -0.134848,
+            0.021662
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v20/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v20/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v20/main.glb",
+      "srcBytes": 16255924,
+      "sun": 1.28,
+      "light": 2.68,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-engraved/hoyo-v20-shell.3mf",
+          "label": "原厚四槽裸壳 · 3MF",
+          "file": "hoyo-v20-shell.3mf",
+          "bytes": 10662288
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-engraved/hoyo-v20-shell.stl",
+          "label": "原厚四槽裸壳 · STL",
+          "file": "hoyo-v20-shell.stl",
+          "bytes": 29217484
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-engraved/hoyo-v20-badge.3mf",
+          "label": "凹刻字牌试片 · 3MF",
+          "file": "hoyo-v20-badge.3mf",
+          "bytes": 672284
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-engraved/hoyo-v20-badge.stl",
+          "label": "凹刻字牌试片 · STL",
+          "file": "hoyo-v20-badge.stl",
+          "bytes": 1839784
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-engraved/hoyo-v20-four.png",
+          "label": "四视图 · PNG",
+          "file": "hoyo-v20-four.png",
+          "bytes": 2839715
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-engraved/hoyo-v20-nine.png",
+          "label": "九视图 · PNG",
+          "file": "hoyo-v20-nine.png",
+          "bytes": 6744516
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-engraved/hoyo-v20-logo.png",
+          "label": "字牌特写 · PNG",
+          "file": "hoyo-v20-logo.png",
+          "bytes": 2530355
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-engraved/hoyo-v20-orbit-1440p60.mp4",
+          "label": "环绕原片 · 2K 60 fps",
+          "file": "hoyo-v20-orbit-1440p60.mp4",
+          "bytes": 392168020
+        }
+      ],
+      "recommended": "首选还原",
+      "detachable": true,
+      "preview": "media/hoyo-backshell-v20/preview.mp4",
+      "previewBytes": 54192142
+    },
+    {
       "id": "manshanyao-v10",
       "title": "缦山谣 · 环绕与露台漫游",
       "variant": "v1.0",

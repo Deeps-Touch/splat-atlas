@@ -15,7 +15,11 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
   controls.rotateSpeed = .58; controls.panSpeed = .8;
   controls.addEventListener('start',onManual);
   const focus = new THREE.Vector3().fromArray(item.target || [0,0,0]);
-  let walk,skyMap,skyDome;
+  let walk,skyMap,skyDome,ambient,key,studio;
+  function showFittings(show){
+    if(!item.detachable||!mesh)return;
+    mesh.traverse(n=>{if(n.isMesh&&n.name!=='Shell'&&!/resin/i.test(n.material?.name))n.visible=show});refresh()
+  }
   let spark,mesh,material,tex,video,frame=0,mode='orbit',move,dirty=true,alive=true,last=0;
   const refresh = ()=>{dirty=true};
   const resize = ()=>{
@@ -27,7 +31,7 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
   };
   const observer=new ResizeObserver(resize);
   const dispose=()=>{
-    if(!alive)return;alive=false;cancelAnimationFrame(frame);observer.disconnect();controls.dispose();
+    if(!alive)return;alive=false;cancelAnimationFrame(frame);observer.disconnect();controls.dispose();studio?.dispose();
     if(video){video.pause();video.removeAttribute('src');video.load();video.remove()}
     if(item.type==='model')mesh?.traverse(n=>{n.geometry?.dispose();for(const m of [n.material].flat())if(m){for(const t of Object.values(m))if(t?.isTexture)t.dispose();m.dispose()}});skyDome?.geometry.dispose();skyDome?.material.dispose();skyMap?.dispose();mesh?.dispose?.();mesh?.geometry?.dispose?.();material?.dispose();tex?.dispose();spark?.dispose();renderer.dispose();canvas.remove();renderer.forceContextLoss();
   };
@@ -40,8 +44,8 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       const gltf=await new GLTFLoader().loadAsync(source,e=>{if(!signal.aborted)notify(e.loaded,e.total)});
       if(!alive)return;
       mesh=gltf.scene;
-      const ambient=new THREE.HemisphereLight(0xfff9f4,0xe9e5e0,item.light??2.2);
-      const key=new THREE.DirectionalLight(0xfff5e6,item.sun??1.8);
+      ambient=new THREE.HemisphereLight(0xfff9f4,0xe9e5e0,item.light??2.2);
+      key=new THREE.DirectionalLight(0xfff5e6,item.sun??1.8);
       key.position.set(-8,14,8);scene.add(ambient,key);
       const distance=focus.distanceTo(new THREE.Vector3().fromArray(item.views[0].eye));controls.minDistance=distance*.04;controls.maxDistance=distance*4;
     }else if(pano){
@@ -81,9 +85,20 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       controls.minPolarAngle=.87;controls.maxPolarAngle=1.68;controls.minDistance=13;controls.maxDistance=45;controls.enablePan=false;
     }
     scene.add(mesh);
+    if(item.type==='model'&&item.id?.startsWith('hoyo-backshell-')){
+      showFittings(!item.comparing);
+      try{
+        const setup=await import('./studio.js?v=50');
+        if(!alive)return;
+        studio=setup.studio({THREE,renderer,scene,camera,mesh,refresh,ambient,key,item});
+      }catch(e){console.warn('棚拍布光未载入',e.message)}
+    }
     function view(index=0,immediate=false){
       const preset=item.views?.[index];
       const eye=new THREE.Vector3().fromArray(preset?.eye||[0,0,.01]),target=preset?.target?new THREE.Vector3().fromArray(preset.target):focus.clone();
+      if(item.detachable&&preset?.name==='字牌'&&camera.aspect<.75){
+        eye.sub(target).multiplyScalar(Math.min(1.95,Math.max(1,.67/camera.aspect))).add(target)
+      }
       if(immediate){camera.position.copy(eye);controls.target.copy(target);controls.update();move=null}
       else move={eye,target,from:camera.position.clone(),at:controls.target.clone(),start:performance.now()};
       if(pano){camera.fov=item.fov||78;camera.updateProjectionMatrix()}refresh();
@@ -100,7 +115,7 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       }
       if((walk?.active?walk.advance(delta):controls.update(delta))||dirty||video&&!video.paused){
         if(item.clip&&!walk?.active){camera.near=Math.max(.003,controls.target.distanceTo(camera.position)*item.clip);camera.updateProjectionMatrix()}
-        if(skyDome)skyDome.position.copy(camera.position);dirty=false;renderer.render(scene,camera)
+        if(skyDome)skyDome.position.copy(camera.position);dirty=false;studio?.tick();renderer.render(scene,camera)
       }
     }
     controls.addEventListener('change',refresh);controls.addEventListener('start',()=>{move=null;setMode('orbit')});
@@ -114,6 +129,6 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       walk=attachWalk({scene,camera,controls,canvas,refresh,config,signal,leave:()=>view(0,true)});
     }
     view(0,true);frame=requestAnimationFrame(tick);
-    return {walk,view,setMode,adjust,dispose,canvas,camera,controls,refresh};
+    return {walk,view,setMode,adjust,dispose,canvas,camera,controls,refresh,studio,showFittings};
   }catch(error){dispose();throw error}
 }

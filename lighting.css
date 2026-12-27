@@ -1,0 +1,34 @@
+#lighting[hidden],#lightingPanel[hidden]{display:none!important}
+.viewer #lighting,header #lighting{display:inline-flex;gap:6px;align-items:center;justify-content:center;padding:0 14px;border-radius:24px;width:auto;min-width:fit-content;font:600 13px system-ui}
+.viewer #lighting{color:#fff;background:#213735db;border:1px solid #ffffff59}.viewer #lighting:hover,.viewer #lighting[aria-expanded=true],header #lighting[aria-expanded=true]{color:#153a35;background:#d9f0e7}
+header #lighting{color:#115a50;border:1px solid #bbd3c9;background:#f4f9f7;border-radius:9px;padding:6px 12px}
+#lightingPanel{position:fixed;top:73px;right:max(17px,3vw);z-index:120;box-sizing:border-box;max-height:calc(100dvh - 104px);overflow:auto;overscroll-behavior:contain;width:min(319px,95vw);padding:16px 18px 15px;color:#203832;background:#fffffff5;backdrop-filter:blur(24px);border-radius:17px;border:1px solid #d3ded9;box-shadow:0 15px 50px #12282526;font:500 13px/1.5 system-ui,'Microsoft YaHei',sans-serif;letter-spacing:0;text-align:left;scrollbar-width:thin;pointer-events:auto}
+.viewer #lightingPanel{top:calc(130px + env(safe-area-inset-top));right:22px;max-height:calc(100dvh - 147px - env(safe-area-inset-top))}
+#lightingPanel *{box-sizing:border-box}
+#lightingPanel button{margin:0;border:none;appearance:none;border-radius:8px;display:flex;align-items:center;justify-content:center;min-height:29px;gap:6px;background:transparent;color:inherit;padding:4px 7px;cursor:pointer;font:inherit;white-space:nowrap;line-height:1.4;min-width:0;transition:background .13s}
+#lightingPanel button:hover{background:#eaf2ee}
+#lightingPanel .luxTitle{display:flex;align-items:center;gap:5px;padding-bottom:10px;border-bottom:1px solid #e3e9e6}
+#lightingPanel strong{font-size:16px;font-weight:650;margin-right:auto}
+#lightingPanel .lucide{width:16px;height:16px;stroke-width:1.7}
+#lightingPanel [data-reset]{font-size:12px;color:#166359}
+#lightingPanel .luxHead{margin:13px 0 8px;color:#61726e;font-size:12px}
+#lightingPanel .papers{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}
+#lightingPanel .papers button{flex-direction:column;font-size:11px;padding:3px;gap:6px}
+#lightingPanel .papers b{height:27px;width:27px;border-radius:50%;box-shadow:inset 0 0 0 1px #2a413823}
+#lightingPanel .papers [aria-pressed=true] b{outline:2px solid #19796a;outline-offset:2px}
+#lightingPanel .papers [aria-pressed=true]{color:#106554}
+#lightingPanel .recipes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:17px}
+#lightingPanel .recipes button{border:1px solid #dee5e1;min-height:34px;font-size:12px}
+#lightingPanel .recipes button[aria-pressed=true]{background:#dff1e8;color:#115448;border-color:#a5cebe}
+#lightingPanel .recipes button:last-child{grid-column:1/-1}
+#lightingPanel label{display:flex;align-items:center;gap:13px;margin:10px 0;white-space:nowrap;cursor:pointer;color:#40544f;font-size:12px}
+#lightingPanel label span{font-variant-numeric:tabular-nums;width:42px;text-align:right;color:#146155}
+#lightingPanel input{padding:0;margin:0;cursor:pointer;accent-color:#176a5c}
+#lightingPanel input[type=range]{flex:1;min-width:0;height:20px}
+#lightingPanel .luxFoot{margin-top:12px;border-top:1px solid #e3e9e6;padding-top:11px;color:#687873;font-size:11px}
+#lightingPanel label.fittings{gap:7px;margin-top:14px}
+@media(max-width:1100px){.viewer #lighting span,header #lighting span{display:none}.viewer #lighting,header #lighting{padding:0 10px}}
+@media(max-width:760px),(max-height:520px) and (orientation:landscape){.viewer #lighting{min-width:30px;padding:0 6px}header #lighting{min-height:32px;padding:0 7px}#lightingPanel,.viewer #lightingPanel{top:auto;bottom:calc(9px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);max-height:57dvh;width:min(420px,96vw);padding:12px 15px;border-radius:16px}
+#lightingPanel .luxTitle{padding-bottom:6px}#lightingPanel .luxHead{margin:6px 0 4px}#lightingPanel .recipes{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:6px}#lightingPanel .recipes button{font-size:11px;padding:3px 4px;min-height:31px}
+#lightingPanel .recipes button:last-child{grid-column:auto}#lightingPanel label,#lightingPanel .luxFoot{margin:5px 0}#lightingPanel .luxFoot{padding-top:6px}#lightingPanel .papers b{height:23px;width:23px}}
+@media(max-height:520px) and (orientation:landscape){#lightingPanel,.viewer #lightingPanel{top:12px;right:12px;left:auto;bottom:auto;transform:none;width:min(320px,54vw);max-height:93dvh}}

@@ -13,7 +13,7 @@
 <div class="stage">
 <div id="render"></div>
 <div class="overlay"><label class="part"><i data-lucide="box"></i><select id="part" aria-label="选择零件">
-<option value="solid">原厚裸壳 · 锁座留实</option><option value="back">原厚裸壳 · 四槽</option><option value="mark">双锁试条 · 留实</option><option value="strip">双锁试条 · 四槽</option><option value="balance">均衡减薄壳 · 四槽</option><option value="light">轻量实验壳 · 四槽</option></select></label><select id="series" aria-label="几何版本"><option value="v2">复核版</option><option value="v1">首版</option></select></div>
+<option value="solid">原厚裸壳 · 锁座留实</option><option value="back">原厚裸壳 · 四槽</option><option value="mark">双锁试条 · 留实</option><option value="strip">双锁试条 · 四槽</option><option value="balance">均衡减薄壳 · 四槽</option><option value="light">轻量实验壳 · 四槽</option></select></label><select id="series" aria-label="几何版本"><option value="v2">复核版</option><option value="v3">字牌修正版</option><option value="v1">首版</option></select></div>
 <div class="tools">
 <button title="旋转观察" aria-label="旋转观察" id="orbit" aria-pressed="true"><i data-lucide="orbit"></i></button>
 <button title="选取两点测距" aria-label="选取两点测距" id="ruler" aria-pressed="false"><i data-lucide="ruler"></i></button>
@@ -77,9 +77,9 @@
 </aside></main>
 <div id="toast" role="status" hidden></div>
 <dialog id="help"><div class="row"><h2>从试条到整壳</h2><button class="icon" id="close" aria-label="关闭指南"><i data-lucide="x"></i></button></div>
-<h3>01　低成本核形</h3><p>先选同版本的「双锁试条 · 留实」，用 PLA 粗样试扣。保持原始前壳时先用 59 cm，在原件上转印孔位，核对两端是否能自然合上。</p>
+<h3>01　低成本核形</h3><p>先选配套的「双锁试条 · 留实」，用 PLA 粗样试扣。保持原始前壳时先用 59 cm，在原件上转印孔位，核对两端是否能自然合上。</p>
 <h3>02　同材料复测</h3><p>用拟生产的树脂、设备、摆放方向和后固化流程复印试条。量固化后的跨度与翘曲。只有确认底板和螺杆位置后才用带槽版。</p>
-<p>复核版的四槽整壳有三种厚度。59 cm 基准下，原厚壳面板为 3.50 mm，均衡减薄壳薄区为 3.30 mm，轻量实验壳薄区为 3.15 mm。三款共用复核版试条。「版本对比」会在新标签页打开在线整壳对比图。</p>
+<p>复核版的四槽整壳有三种厚度。59 cm 基准下，原厚壳面板为 3.50 mm，均衡减薄壳薄区为 3.30 mm，轻量实验壳薄区为 3.15 mm。三款共用复核版试条。字牌修正版 v2.0 仅提供原厚四槽壳，锁扣试配沿用复核版留实试条。「版本对比」会在新标签页打开在线整壳对比图。</p>
 <h3>03　整壳排版</h3><p>空间检查以摆放后的实际顶点为准。建议给支撑和底座另外留高。搜索只比较包围尺寸，需在切片器中检查接触面、支撑、薄壁与排液。不同头围会同时改变壁厚和孔距。切勿把旧试条与复核版混用。</p>
 <p>在 <a href="https://github.com/OrcaSlicer/OrcaSlicer" target="_blank" rel="noopener">OrcaSlicer</a> 或 <a href="https://www.prusa3d.com/page/prusaslicer_424/" target="_blank" rel="noopener">PrusaSlicer</a> 选好真实机型与耗材后生成机台文件。树脂请使用对应设备的切片软件，可用 <a href="https://github.com/sn4k3/UVtools" target="_blank" rel="noopener">UVtools</a> 检查已切好的层图。</p>
 <p>本工具不直接输出机台指令。头围和材料预设是试算起点。实物尺寸请以同批样件为准。</p><p class="sources">尺寸来源　<a href="https://cdn1.bambulab.com/documentation/quick-start-a75adcb1d5d5e/Quick%20Start%20Guide%20for%20A1.pdf#page=22">A1</a>　<a href="https://store.creality.com/blogs/buying-guides/creality-k2-plus-vs-k2-pro-vs-k2">K2 系列</a>　<a href="https://us.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer">Saturn 4 Ultra 16K</a>　<a href="https://formlabs.com/global/products/form-4l-complete-package/">Form 4L</a>　<a href='https://www.uniontech3d.com/products/pilot-450-industrial-resin-sla-3d-printer.html'>PILOT 450</a></p>

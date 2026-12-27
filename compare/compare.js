@@ -1,21 +1,22 @@
-import {mount} from '../scene.js';
+import {lighting} from '../lighting.js?v=50';
+import {mount} from '../scene.js?v=50';
 import {loadMesh} from '../print/geometry.js';
 import {heat,palette} from './heat.js';
 import {Vector3} from 'three';
 
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
 const params=new URLSearchParams(location.search), prefix='hoyo-backshell-';
-const pieces={v12:'v1-back',v14:'v1-light',v16:'v2-back',v17:'v2-light',v18:'v2-balance'};
-const wall={v12:'3.50',v14:'3.15',v16:'3.50',v17:'3.15',v18:'3.30'};
-const short={v10:'实拍',v11:'装配',v12:'原厚',v13:'试条',v14:'轻量',v15:'十二组',v16:'★ 原厚',v17:'轻量',v18:'均衡',v19:'装配'};
+const pieces={v12:'v1-back',v14:'v1-light',v16:'v2-back',v17:'v2-light',v18:'v2-balance',v20:'v3-back'};
+const wall={v12:'3.50',v14:'3.15',v16:'3.50',v17:'3.15',v18:'3.30',v20:'3.50'};
+const short={v10:'实拍',v11:'装配',v12:'原厚',v13:'试条',v14:'轻量',v15:'十二组',v16:'★ 原厚',v17:'轻量',v18:'均衡',v19:'装配',v20:'★ 凹刻'};
 const fmt=k=>k.slice(0,2)+'.'+k[2], num=(v,n=2)=>v.toFixed(n), signed=v=>(v>0?'+':'')+num(v);
 const pressed=(el,state)=>el.setAttribute('aria-pressed',String(state));
 const presets=[
  ['整体',[.3216,.2211,.62444]],['内腔',[0,0,.662]],['外壁',[-.2814,.1876,-.62176]],
- ['壳顶',[0,.03,-.37],[0,0,-.145]],['字牌',[0,.007,.051],[0,-.134,.024]],
+ ['壳顶',[0,.03,-.37],[0,0,-.145]],['字牌',[.000276,-.0265,.0435],[.000276,-.134848,.021662]],
  ['锁座',[-.241,-.043,.126],[-.108,0,.048]]];
 const state={a:'v12',b:'v16',mode:'split',sync:true,spin:false,last:0};
-let library={},parts={},maps={},peak,guard=false,timer;
+let booth,library={},parts={},maps={},peak,guard=false,timer;
 const slots=[], poses=[null,null], stage=$('stage'),curtain=$('curtain');
 const key=()=>state.a+'-'+state.b;
 const live=i=>slots[i]?.instance;
@@ -39,12 +40,16 @@ function go(values,index=-1){
  spin(false);mark(index);
  poses[0]=poses[1]=values;slots.forEach(s=>put(s?.instance,values))
 }
-function preset(i){const [,eye,at=[0,0,0]]=presets[i];go([...eye,...at],i)}
+function preset(i){
+ const [,eye,at=[0,0,0]]=presets[i];
+ const k=i===4&&state.mode!=='split'?Math.max(1,Math.min(1.95,.68*stage.clientHeight/stage.clientWidth)):1;
+ go([...eye.map((x,j)=>at[j]+k*(x-at[j])),...at],i)
+}
 function manual(i){spin(false);mark(-1);if(i!==2)state.last=i}
 function attach(slot,i,obj){
  if(!obj||slot.ctrl.signal.aborted){obj?.dispose();return}
  const c=obj.controls;c.enableDamping=false;c.minDistance=.012;c.maxDistance=4;
- slot.instance=obj;
+ slot.instance=obj;booth?.update();
  put(obj,state.sync&&i<2&&live(1-i)?pose(live(1-i)):poses[i===2?1:i]);
  c.addEventListener('change',()=>{
   if(guard||slot.ctrl.signal.aborted)return;
@@ -88,7 +93,7 @@ async function load(i,id){
     onManual:()=>manual(i),signal});
    attach(slot,i,obj);$('peak').disabled=false
   }else{
-   const item={...library[id],bg:'#223034',fov:40,arc:false,walk:null,sky:null};
+   const item={...library[id],comparing:true,bg:'#223034',fov:40,arc:false,walk:null,sky:null};
    const lite=!!item.lite;
    const obj=await mount(host,item,'../'+(item.lite||item.src),(n,t)=>{
     if(!signal.aborted)out.textContent=t&&n===t?'准备显示…':t?'载入 '+Math.round(n/t*100)+'%':num(n/1e6,1)+' MB'
@@ -111,9 +116,9 @@ function detail(side,k){
  const item=library[k],spec=parts[pieces[k]];
  const el=$('meta'+side);
  el.innerHTML='<div class="row"><span class="tag '+side.toLowerCase()+'">'+side+'</span><span></span>'+
- (k==='v16'?'<span class="pill">★ 首选试制</span>':'')+'<a href="../#work/'+item.id+'">单独看 ↗</a></div><p></p>';
+ (k==='v16'?'<span class="pill">★ 首选试制</span>':k==='v20'?'<span class="pill">★ 首选还原</span>':'')+'<a href="../#work/'+item.id+'">单独看 ↗</a></div><p></p>';
  el.querySelector('.tag+span').textContent=item.variant;
- el.querySelector('p').textContent=item.description.replace(/^★ 首选试制。/,'');
+ el.querySelector('p').textContent=item.description.replace(/^★ 首选(?:试制|还原)。/,'');
  if(spec)el.insertAdjacentHTML('beforeend','<div class="metrics">'+metric('净体积',num(spec.cm3)+' cm³')+metric('面板设计薄区',wall[k]+' mm')+'</div><p>外包尺寸 '+spec.size.map(v=>num(v,1)).join(' × ')+' mm</p>')
 }
 function explain(){
@@ -125,9 +130,13 @@ function explain(){
   const amount=sb.cm3-sa.cm3, pc=100*amount/sa.cm3;
   info='<div class="row">B 相对 A 的变化</div><div class="metrics">'+metric('净体积',signed(amount)+' cm³')+metric('体积比例',signed(pc)+'%')+metric('设计薄区',signed(+wall[b]-wall[a])+' mm')+'</div>';
   const change=pieces[a].slice(0,2)!==pieces[b].slice(0,2);
-  info+='<p>'+(change?'两版的壳顶轮廓经过不同的视角复核，用「壳顶」近看。':'两版沿用同一壳形。切到「内腔」检查减薄区与加强筋的交界。')+'建议先试 v1.6 同系列留实条，再试原厚壳。</p>'
+  if([a,b].includes('v20')){
+   const other=a==='v20'?b:a;
+   const also=other==='v16'?'':pieces[other].startsWith('v1-')?'两版的壳顶轮廓也有差别。':'两版的面板壁厚也有差别。';
+   info+='<p>v2.0 在 v1.6 原厚壳的基础上修正了内侧字牌。选择「字牌」近看文字与边界。'+also+'锁扣试配请用复核版留实试条。</p>'
+  }else info+='<p>'+(change?'两版的壳顶轮廓经过不同的视角复核，用「壳顶」近看。':'两版沿用同一壳形。切到「内腔」检查减薄区与加强筋的交界。')+'建议先试 v1.6 同系列留实条，再试原厚壳。</p>'
  }else{
-  info='<div class="row">对比提示</div><p>'+(scanned?'实拍重建使用轻量 3DGS，适合核对孔位分布与外轮廓，细节请进单版查看高清。': [a,b].includes('v13')?'试条只保留双锁之间的一段，建议切换到锁座观察配合位置。':'装配版保留五金和搭扣贴，用滑动对比检查位置。隐藏的锁体结构仍为近似。')+'</p><p>毫米热图仅用于裸壳 v1.2、1.4、1.6、1.7 和 1.8。</p>'
+  info='<div class="row">对比提示</div><p>'+(scanned?'实拍重建使用轻量 3DGS，适合核对孔位分布与外轮廓，细节请进单版查看高清。': [a,b].includes('v13')?'试条只保留双锁之间的一段，建议切换到锁座观察配合位置。':'装配版保留五金和搭扣贴，用滑动对比检查位置。隐藏的锁体结构仍为近似。')+'</p><p>毫米热图仅用于裸壳 v1.2、1.4、1.6、1.7、1.8 和 2.0。</p>'
  }
  $('change').innerHTML=info;
  $('heatInfo').hidden=mode!=='heat';
@@ -162,13 +171,13 @@ function render(){
  document.title=fmt(a)+' 与 '+fmt(b)+' · 河妖后壳对比';
  explain();
  if(mode==='heat'){
-  stop(0);stop(1);
+  stop(0);stop(1);booth.update();
   if(slots[2]?.id!==key()){
    peak=null;$('peak').disabled=true;$('sample').textContent='B → A';
    const opt=Array.from($('maximum').options).find(o=>+o.value>=stat.max-.0005);
    $('maximum').value=opt?.value||'5';scale();load(2,key())
   }
- }else{stop(2);stage.classList.remove('focused');load(0,a);load(1,b)}
+ }else{stop(2);stage.classList.remove('focused');load(0,a);load(1,b);booth.update()}
 }
 function slide(position){
  const v=Math.max(0,Math.min(100,position));
@@ -176,9 +185,10 @@ function slide(position){
 }
 function drag(e){const r=stage.getBoundingClientRect();slide(100*(e.clientX-r.left)/r.width)}
 function init(){
+ booth=lighting({parent:document.body,menu:document.querySelector('header'),getScenes:()=>[live(0),live(1)],compare:true});
  $('project').textContent=library.v16.title;$('print').setAttribute('aria-label','打印工作台');$('share').setAttribute('aria-label','分享当前对比');
  for(const side of ['a','b']){
-  for(const k of Object.keys(library).sort())$(side).add(new Option((k==='v16'?'★ ':'')+library[k].variant,k));
+  for(const k of Object.keys(library).sort())$(side).add(new Option((library[k].recommended?'★ ':'')+library[k].variant,k));
   $(side).onchange=()=>{const other=side==='a'?'b':'a',v=$(side).value;
    if(v===state[other])state[other]=state[side];state[side]=v;render()}
   if(Object.hasOwn(library,params.get(side)))state[side]=params.get(side)
@@ -190,7 +200,7 @@ function init(){
  all('button[data-mode]').forEach(btn=>btn.onclick=()=>{state.mode=btn.dataset.mode;render()});
  all('[data-pair]').forEach(btn=>btn.onclick=()=>{
   [state.a,state.b]=btn.dataset.pair.split(',').map(n=>'v'+n);
-  if(!maps[key()]&&state.mode==='heat')state.mode='wipe';render()
+  if(!maps[key()]&&state.mode==='heat')state.mode='wipe';if(btn.dataset.pair==='16,20')preset(4);else preset(0);render()
  });
  presets.forEach(([name],i)=>{const btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>preset(i);$('presets').append(btn)});
  $('home').onclick=()=>preset(0);$('spin').onclick=()=>{mark(-1);spin(!state.spin)};
@@ -214,7 +224,7 @@ function init(){
   try{await navigator.clipboard.writeText(url.href);message('对比链接已复制')}catch{prompt('复制对比链接',url.href)}
  };
  const p=(params.get('view')||'').split(',').map(Number);
- if(p.length===6&&p.every(v=>Number.isFinite(v)&&Math.abs(v)<6)&&Math.hypot(...p.slice(0,3).map((v,i)=>v-p[i+3]))>.01)go(p);else preset(0);
+ if(p.length===6&&Math.abs(p[1]+.0265)<.00001&&Math.abs(p[4]+.134848)<.00001)preset(4);else if(p.length===6&&p.every(v=>Number.isFinite(v)&&Math.abs(v)<6)&&Math.hypot(...p.slice(0,3).map((v,i)=>v-p[i+3]))>.01)go(p);else preset(0);
  slide(params.has('at')&&Number.isFinite(+params.get('at'))?+params.get('at'):50);
  render();
  if(state.mode==='heat'&&Array.from($('maximum').options).some(o=>o.value===params.get('max'))){$('maximum').value=params.get('max');scale()}
@@ -225,6 +235,8 @@ try{
  const [catalog,specs,summary]=await Promise.all([json('../catalog.json'),json('../print/models/parts.json'),json('maps/summary.json')]);
  parts=specs;maps=summary;
  for(const item of catalog.items)if(item.id.startsWith(prefix)&&Object.hasOwn(short,item.id.slice(prefix.length)))library[item.id.slice(prefix.length)]=item;
- if(Object.keys(library).length!==10||!parts['v2-balance'])throw Error('模型清单尚未同步');
+ if(!parts['v3-back'])delete library.v20;
+ if(!library.v20)document.querySelector('[data-pair="16,20"]')?.remove();
+ if(Object.keys(short).some(k=>k!=='v20'&&!library[k])||!parts['v2-balance'])throw Error('模型清单尚未同步');
  init()
 }catch(e){console.error(e);$('panel0').querySelector('output').innerHTML='未能加载版本，请稍后重试。<button>刷新</button>';$('panel0').querySelector('button').onclick=()=>location.reload()}

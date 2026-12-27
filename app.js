@@ -1,3 +1,4 @@
+import {lighting} from './lighting.js?v=50';
 import {filesFor,renderArchive} from './docs.js?v=46';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
@@ -69,7 +70,7 @@ function filters(){
 }
 function bindFilters(render){el('search').oninput=event=>{query=event.target.value;render()};el('kind').onchange=event=>{kind=event.target.value;render()};el('year').onchange=event=>{year=event.target.value;render()}}
 function card(item){
-  return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video ${item.id==='guitar-699'?'data-portrait':''} muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${item.recommended?'<span class="trialStar" title="首选试制">★</span> ':''}${esc(fullTitle(item))}</h3><small>${esc(stamp(item)||item.series)}</small></div>${icon('arrow-up-right')}</div></a>`
+  return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video ${item.id==='guitar-699'?'data-portrait':''} muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${item.recommended?'<span class="trialStar" title="'+esc(item.recommended)+'">★</span> ':''}${esc(fullTitle(item))}</h3><small>${esc(stamp(item)||item.series)}</small></div>${icon('arrow-up-right')}</div></a>`
 }
 function gallery(){
   const picks=items.filter(item=>item.type==='splat'||item.type==='model').slice(0,6);
@@ -113,18 +114,18 @@ function viewer(item){
   <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">打开原件链接 ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
   const archive=!localFiles&&filesFor(item,{icon,esc});
-  const printVersion=/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
+  const printVersion=item.id==='hoyo-backshell-v20'?'10':/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
   const printable=printVersion!==undefined;
   const printPart=printVersion==='8'?'balance':printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
-  const workshop=printable?'print/?series='+(+printVersion>=5?'v2':'v1')+'&part='+printPart:'';
+  const workshop=printable?'print/?series='+(printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart:'';
   const printButton=printable?'<a class="workshopLink" href="'+workshop+'">'+icon('printer')+'<span>打印工作台</span></a>':'';
   if(printable){
     root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="printWorkshop" aria-label="打印工作台" title="打印工作台 · 测距、头围与切片">'+icon('printer')+'<span>打印工作台</span></button>');
     el('printWorkshop').onclick=()=>location.assign(workshop);
     if(!localFiles){
-      const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19'];
+      const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19','16,20'];
       const [va,vb]=pairMap[+printVersion].split(',');
-      const compare='compare/?a=v'+va+'&b=v'+vb;
+      const compare='compare/?a=v'+va+'&b=v'+vb+(vb==='20'?'&view=0.000276,-0.0265,0.0435,0.000276,-0.134848,0.021662':'');
       root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="compareVersions" aria-label="版本对比" title="版本对比 · 并排、滑动和毫米热图">'+icon('columns-2')+'<span>版本对比</span></button>');
       el('compareVersions').onclick=()=>location.assign(compare);
     }
@@ -144,7 +145,7 @@ function viewer(item){
     const order=['3DGS','近地建模','18.9m 全景','39.3m 全景','V1','V1r','V1.0','V1.1','V1.1.1','V1.3 建模','V4.1','V4.2','V1 建模','V2 建模'];
     const variants=items.filter(entry=>entry.pair&&entry.title===item.title)
       .sort((a,b)=>order.indexOf(a.variant)-order.indexOf(b.variant));
-    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${entry.recommended?'<span class="trialStar" title="首选试制" aria-label="首选试制">★</span> ':''}${esc(entry.variant)}</button>`).join('')}</div>`);
+    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${entry.recommended?'<span class="trialStar" title="'+esc(entry.recommended)+'" aria-label="'+esc(entry.recommended)+'">★</span> ':''}${esc(entry.variant)}</button>`).join('')}</div>`);
     if(printable){
       const bar=root.querySelector('.versions'),active=bar.querySelector('.active');
       bar.classList.add('shellVersions');
@@ -176,7 +177,7 @@ function viewer(item){
   function fsChange(){el('fullscreen').innerHTML=icon(document.fullscreenElement?'minimize':'maximize');draw()}
   el('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.querySelector('.viewer').classList.toggle('minimal')}catch{notify('浏览器不支持全屏')}};
   document.addEventListener('fullscreenchange',fsChange);
-  function keys(event){if(live?.walk?.active)return;if(event.target.tagName==='SELECT')return;if(event.key==='Escape'){el('details').hidden=true;if(el('saveList'))el('saveList').hidden=true}if(event.key==='ArrowLeft')root.querySelector('.prev')?.click();if(event.key==='ArrowRight')root.querySelector('.next')?.click();if(event.key.toLowerCase()==='r')el('reset')?.click();if(event.key.toLowerCase()==='f')el('fullscreen').click()}
+  function keys(event){if(live?.walk?.active)return;if(['SELECT','INPUT'].includes(event.target.tagName))return;if(event.key==='Escape'){el('details').hidden=true;if(el('saveList'))el('saveList').hidden=true}if(event.key==='ArrowLeft')root.querySelector('.prev')?.click();if(event.key==='ArrowRight')root.querySelector('.next')?.click();if(event.key.toLowerCase()==='r')el('reset')?.click();if(event.key.toLowerCase()==='f')el('fullscreen').click()}
   document.addEventListener('keydown',keys);
   if(el('quality')){el('quality').value=lite?'lite':'full';el('quality').onchange=()=>{lite=el('quality').value==='lite';load()}}
   function movie(message=''){
@@ -205,10 +206,11 @@ function viewer(item){
     if(media(item.cover))stage.style.backgroundImage=`linear-gradient(#0c1013aa,#0c1013aa),url("${encodeURI(media(item.cover))}")`;
     const manual=()=>el('spin')?.classList.remove('on');
     try{
-      const {mount}=await import('./scene.js');if(run!==cycle)return;
+      const {mount}=await import('./scene.js?v=50');if(run!==cycle)return;
       const settings=localFiles&&typeof item.walk==='string'?{...item,sky:item.sky?media(item.sky):null,walk:JSON.parse(await localFiles.get(item.walk).text())}:item;
       const result=await mount(stage,settings,media(lite?item.lite:item.src),(bytes,total)=>{if(signal.aborted)return;el('status').textContent=bytes===total?'正在绘制高斯点':`场景加载中 · ${(bytes/1e6).toFixed(1)} MB`;if(total)el('bar').value=bytes/total},signal,manual,lite);
       if(run!==cycle)return;live=result;loading.hidden=true;
+      if(live.studio)lighting({parent:root.querySelector('.viewer'),menu:root.querySelector('.viewMenu'),getScenes:()=>[live],hardware:!!item.detachable,signal});
       live.canvas.addEventListener('webglcontextlost',()=>{if(!signal.aborted)movie('显存不足，已切换预览')},{once:true});
       const presets=item.views?.length>1?`<div class="presets">${item.views.map((view,index)=>`<button data-view="${index}" class="${index?'':'on'}">${esc(view.name)}</button>`).join('')}</div>`:'';
       bottom.innerHTML=`${presets}<div class="dock">${button('spin','rotate-3d','自动环绕','<span>环绕</span>')}${button('reset','scan','恢复初始视角','<span>复位</span>')}<em></em>${button('minus','minus','缩小')}${button('plus','plus','放大')}${hasMovie?'<em></em>'+button('movie','clapperboard','动态预览','<span>预览</span>'):''}</div>`;

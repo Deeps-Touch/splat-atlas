@@ -56,3 +56,19 @@ article{background:white;border-radius:12px;padding:18px 20px;border:1px solid v
 .quick button,.quick>span,#presets button{flex:0 0 auto;white-space:nowrap}
 #stage.focused::after{content:"";position:absolute;top:50%;left:50%;width:15px;height:15px;transform:translate(-50%,-50%);z-index:3;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #17231cb0,inset 0 0 0 1px #17231cb0;pointer-events:none}
 @media(max-width:760px){#thermo .toolsRow button{font-size:10px;min-height:25px;padding:2px 4px}.quick{scrollbar-width:thin;scrollbar-color:#bacac2 transparent}}
+
+#tips{background:#122224a6;color:#fff;border-radius:6px;padding:4px 8px;bottom:25px}
+@media(max-height:520px) and (orientation:landscape){
+ header{height:39px}main{padding:5px 0 15px}.choices{display:flex;gap:4px;margin-bottom:5px}
+ .choices label{min-width:55px;padding:0 4px}.choices select{height:31px;font-size:11px}
+ #stage{height:calc(100dvh - 95px);min-height:190px;max-height:none}
+ .group button{padding:2px 5px;font-size:11px}#sync span{display:none}
+ #stage[data-mode=split] #panel0{inset:0 50% 0 0}#stage[data-mode=split] #panel1{inset:0 0 0 50%;border-top:none;border-left:1px solid #ffffff35}
+ #stage[data-mode=split] .flag.right{top:8px;right:8px;left:auto}.flag.left,.flag.right,.flag{font-size:10px;top:8px;padding:3px 6px}
+ .viewTools{right:7px;bottom:7px;display:flex;padding:2px}
+ #presets{bottom:7px;left:7px;transform:none;max-width:64%;padding:2px}
+ #stage #presets button{font-size:11px;min-height:25px;padding:3px 6px}
+ #thermo{right:7px;top:7px;width:188px;padding:7px 9px}
+ #thermo>div,#thermo select,#stage #thermo button{font-size:10px}
+ #thermo .toolsRow{padding-top:3px;margin-top:4px}#thermo .nums{font-size:10px}
+}

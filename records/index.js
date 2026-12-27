@@ -3,7 +3,7 @@ export const projects = [
     "id": "hoyo-backshell",
     "title": "河妖 · Kigurumi 后壳",
     "short": "河妖后壳",
-    "desc": "转台实测与高斯重建、原厚裸壳和减薄试验、双锁样条与装配。支持并排、滑动、毫米距离热图及头围打印工作台。",
+    "desc": "十二组转台建模与双锁试印。新版按近拍修正弧面凹字，可调棚拍背景、光照、锁扣显示、版本对比和打印尺寸。",
     "works": [
       {
         "id": "hoyo-backshell-v10",
@@ -54,6 +54,11 @@ export const projects = [
         "id": "hoyo-backshell-v19",
         "label": "v1.9 复核装配",
         "prompt": "run-hoyo-backshell-v19"
+      },
+      {
+        "id": "hoyo-backshell-v20",
+        "label": "v2.0 凹刻字牌",
+        "prompt": "run-hoyo-backshell-v20"
       }
     ],
     "docs": [
@@ -226,6 +231,26 @@ export const projects = [
         "file": "records/hoyo-backshell/hoyo-compare.txt",
         "name": "河妖后壳_07 选择和比较版本.txt",
         "chars": 281
+      },
+      {
+        "id": "run-hoyo-backshell-v20",
+        "kind": "prompt",
+        "title": "v2.0 凹刻字牌",
+        "source": "复现稿",
+        "note": "保留原厚壳和两侧锁座，更新字牌及其轮廓。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v20.txt",
+        "name": "河妖后壳_v2.0 凹刻字牌.txt",
+        "chars": 160
+      },
+      {
+        "id": "hoyo-studio",
+        "kind": "report",
+        "title": "08 凹刻字牌与棚拍",
+        "source": "验收摘要",
+        "note": "数字量测不保证实物槽深。",
+        "file": "records/hoyo-backshell/hoyo-studio.txt",
+        "name": "河妖后壳_08 凹刻字牌与棚拍.txt",
+        "chars": 363
       }
     ],
     "zip": "records/hoyo-backshell.zip"
