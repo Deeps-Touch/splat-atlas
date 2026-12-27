@@ -2,6 +2,8 @@
 
 公开作品与工程资料。用户有意发布本地最近完工项目时，请读取完整的 AI 发布说明。仅查看网站不代表授权发布。
 
+- [仅发布工程资料（纯文本）](https://deeps-touch.github.io/splat-atlas/PUBLISH-DOCS.txt)
+- [工程资料发布与便携包](https://deeps-touch.github.io/splat-atlas/publish/records.html)
 - [AI 发布提示词（纯文本）](https://deeps-touch.github.io/splat-atlas/PUBLISH.txt)
 - [发布助手与便携包](https://deeps-touch.github.io/splat-atlas/publish/)
 - [作品目录](https://deeps-touch.github.io/splat-atlas/catalog.json)

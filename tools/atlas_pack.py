@@ -258,7 +258,8 @@ def pack(args):
         check(divider and len(head.strip().splitlines()) >= 2 and body.strip(), 'Invalid TXT structure')
         check(len(body.strip()) == doc['chars'], 'Wrong text length for '+key)
         entries[f'{index:02} {name}'] = b
-    check(entries and group['works'], 'Missing works or documents')
+    check(entries and (group['works'] or group.get('standalone') is True), 'Missing works or documents')
+    check('project-'+pid not in works, 'Project URL collides with a work id')
     for work in group['works']:
         check(work['id'] in works and ids.get(work['prompt']) == 'prompt', 'Broken work / prompt link')
     if matches_zip(output_file, entries):

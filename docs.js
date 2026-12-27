@@ -7,7 +7,13 @@ const groups=[
   ['report','实测与记录','notebook-text']
 ];
 const all=projects.flatMap(project=>project.docs.map(doc=>({project,doc})));
+const firstWork=project=>project.works[0]||{id:'project-'+project.id,prompt:project.docs[0].id,standalone:true};
 function lookup(id){
+  const group=projects.find(g=>'project-'+g.id===id);
+  if(group){
+    const work=firstWork(group);
+    return {project:group,work,doc:group.docs.find(d=>d.id===work.prompt)};
+  }
   const project=projects.find(g=>g.works.some(w=>w.id===id));
   if(!project)return null;
   const work=project.works.find(w=>w.id===id);
@@ -61,9 +67,9 @@ async function copy(text,notify,msg){
 }
 export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc}){
   const [path,args]=location.hash.split('?');
-  const id=path.split('/')[1]||projects[0].works[0].id;
+  const id=path.split('/')[1]||firstWork(projects[0]).id;
   let info=lookup(id);
-  if(!info){notify('未找到这个版本，已打开首个项目');info=lookup(projects[0].works[0].id)}
+  if(!info){notify('未找到这个版本，已打开首个项目');info=lookup(firstWork(projects[0]).id)}
   const {project:g}=info;
   const param=new URLSearchParams(args).get('doc');
   const doc=g.docs.find(d=>d.id===param)||info.doc;
@@ -72,16 +78,17 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   const index=groups.map(([type,label,glyph])=>({type,label,glyph,rows:g.docs.filter(d=>d.kind===type)})).filter(x=>x.rows.length);
   const version=d=>g.works.find(w=>w.prompt===d.id)?.label||d.title;
   const current=d=>d===doc?' aria-current="page"':'';
-  const thumb=group=>items.find(i=>i.id===group.works[0].id)?.cover;
+  const thumb=group=>items.find(i=>i.id===group.works[0]?.id)?.cover;
   const zip='<a class="doc-zip" href="'+g.zip+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
   const type=groups.find(([k])=>k===doc.kind)[1];
   const note=g.docs.some(d=>d.kind==='chat')?'对话仅收录与本工程相关的公开摘录。':'未找到可核实的工程对话。';
   document.title=doc.title+' · '+g.short+' · 浮光图册';
   root.innerHTML=header(false,true)+`<main class="wrap docs">
     <div class="doc-heading"><div><h1>工程资料</h1><span>${projects.length} 个项目　/　${all.length} 份文档</span></div>
+      <a class="doc-publish" href="publish/records.html?${work.standalone?'project='+encodeURIComponent(g.id):'work='+encodeURIComponent(work.id)}">${icon('file-plus-2')}添加资料</a>
       <div class="doc-search">${icon('search')}<input type="search" aria-label="搜索项目或文档" placeholder="搜索项目、版本或文档" autocomplete="off"><div class="doc-results" hidden></div></div>
     </div>
-    <div class="doc-projects" aria-label="切换项目">${projects.map(p=>`<a href="${page(p.works[0])}"${p===g?' aria-current="true"':''}><img alt="" src="${esc(thumb(p))}"><div><strong>${esc(p.short)}</strong><small>${p.works.length} 个作品 · ${p.docs.length} 份文档</small></div></a>`).join('')}</div>
+    <div class="doc-projects" aria-label="切换项目">${projects.map(p=>`<a href="${page(firstWork(p))}"${p===g?' aria-current="true"':''}>${thumb(p)?`<img alt="" src="${esc(thumb(p))}">`:`<span class="doc-symbol">${icon('files')}</span>`}<div><strong>${esc(p.short)}</strong><small>${p.works.length?p.works.length+' 个作品':'独立资料'} · ${p.docs.length} 份文档</small></div></a>`).join('')}</div>
     <div class="doc-layout">
       <section class="doc-index" aria-label="工程目录">
         <div class="doc-project-title"><h2>${esc(g.title)}</h2>${zip}</div><p>${esc(g.desc)}</p>
@@ -97,7 +104,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
         </div>
         <h2>${esc(doc.title)}</h2>
         <p class="doc-note">${esc(doc.note)}</p>
-        <a class="doc-back" href="#work/${work.id}">${icon('box')}查看作品 · ${esc(work.label)} ${icon('arrow-up-right')}</a>
+        ${work.standalone?'':`<a class="doc-back" href="#work/${work.id}">${icon('box')}查看作品 · ${esc(work.label)} ${icon('arrow-up-right')}</a>`}
         <div class="doc-content" aria-busy="true">正在读取文档…</div>
         <div class="doc-end"><span>${esc(g.short)}　/　${type}</span><button id="docTop">${icon('arrow-up')}回到顶部</button></div>
       </article>
@@ -115,7 +122,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   input.oninput=input.onfocus=()=>{
     const q=input.value.trim().toLowerCase();results.hidden=!q;if(!q)return;
     const matches=all.filter(({project:p,doc:d})=>[p.title,p.short,d.title,d.note,d.source,groups.find(([k])=>k===d.kind)[1],p.works.find(w=>w.prompt===d.id)?.label].join(' ').toLowerCase().includes(q));
-    results.innerHTML=matches.map(({project:p,doc:d})=>`<a href="${page(p.works.find(w=>w.prompt===d.id)||p.works[0],d)}"><small>${esc(p.short)} · ${esc(d.source)}</small>${esc(d.title)}</a>`).join('')||'<p>没有匹配的文档</p>';
+    results.innerHTML=matches.map(({project:p,doc:d})=>`<a href="${page(p.works.find(w=>w.prompt===d.id)||firstWork(p),d)}"><small>${esc(p.short)} · ${esc(d.source)}</small>${esc(d.title)}</a>`).join('')||'<p>没有匹配的文档</p>';
   };
   results.onclick=()=>{results.hidden=true};
   find('.doc-search').onfocusout=e=>{if(!e.currentTarget.contains(e.relatedTarget))results.hidden=true};

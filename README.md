@@ -8,6 +8,14 @@
 
 可选工具 `tools/atlas_pack.py` 只读本地目录与已保存的资产清单，`pack` 可更新选定项目的文字包。用法见 [使用说明](publish/start.txt)。维护发布规则时同步更新 `PUBLISH.txt` 和相关说明，再运行 `python tools/build_publish.py` 重建便携包。不要加入个人信息或真实凭证。
 
+## 仅发布工程资料
+
+[资料发布助手](https://deeps-touch.github.io/splat-atlas/publish/records.html) · [完整提示词](https://deeps-touch.github.io/splat-atlas/PUBLISH-DOCS.txt) · [离线便携包](https://deeps-touch.github.io/splat-atlas/publish/atlas-docs.zip)
+
+在 AI 发布页切换到「仅发布工程资料」，或从资料页点「添加资料」带入当前版本。可用短指令让本机 AI 自动检索，也可以选择 TXT、Markdown 或粘贴正文，下载待审文字后交给 AI。内容只在当前页面处理。网站不接收令牌，公开发布由获得授权的 AI 完成。
+
+未关联作品的资料项目使用 `standalone: true` 和空的 `works`，`docs` 至少一份。按 `#docs/project-<项目id>` 访问。已有作品继续使用 `#docs/<作品id>`。工具 `python tools/build_publish.py` 同步生成两个便携包。
+
 ## 工程资料
 
 [在线阅读与下载](https://deeps-touch.github.io/splat-atlas/#docs) · [缦山谣工程对话](https://deeps-touch.github.io/splat-atlas/#docs/manshanyao-v10?doc=dialogue) · [火炬广场历史原稿](https://deeps-touch.github.io/splat-atlas/#docs/torch-v10?doc=v20)

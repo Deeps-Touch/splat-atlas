@@ -23,13 +23,14 @@ async function copy(node,label){
 get('copyShort').onclick=()=>copy(get('shortText'),'短指令');
 get('copyUrl').onclick=()=>copy(document.querySelector('.pub-url a'),'提示词网址');
 get('copyFull').onclick=()=>copy(get('fullText'),'完整提示词');
+const guide=document.querySelector('link[rel="alternate"][type="text/plain"]');
 get('guide').ontoggle=async()=>{
   if(!get('guide').open||!get('copyFull').disabled)return;
   try{
-    const res=await fetch('../PUBLISH.txt',{cache:'no-cache'});
+    const res=await fetch(guide.href,{cache:'no-cache'});
     if(!res.ok)throw Error();
     const text=await res.text();
-    if(!text.startsWith('浮光图册 · AI 发布提示词'))throw Error();
+    if(!text.startsWith('浮光图册 · ')||!text.split('\n')[0].includes('发布提示词'))throw Error();
     get('fullText').textContent=text.trim();
     get('copyFull').disabled=false;
   }catch{

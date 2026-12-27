@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>工程资料发布助手 · 浮光图册</title>
+<meta name="description" content="仅发布工程提示词、历史原稿、工程对话和制作记录。整理文字、去重打包并验收。">
+<link rel="icon" href="../mark.svg">
+<link rel="alternate" type="text/plain" title="工程资料发布提示词" href="../PUBLISH-DOCS.txt">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mobile.css">
+<link rel="stylesheet" href="page.css?v=2">
+<script defer src="../vendor/lucide.min.js"></script>
+<script defer src="page.js?v=2"></script>
+<script type="module" src="records.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="../#gallery" class="brand"><img alt="" src="../mark.svg"><strong>浮光图册</strong><small>SPLAT ATLAS</small></a>
+<a class="return" href="../#docs"><i data-lucide="arrow-left"></i>工程资料</a></div></header>
+<main class="publish wrap">
+  <div class="pub-modes" role="group" aria-label="发布范围"><a href="./"><i data-lucide="package-open"></i>作品与资料</a><a href="records.html" aria-current="page"><i data-lucide="files"></i>仅发布工程资料</a></div>
+  <div class="pub-title">
+    <div class="pub-label"><i data-lucide="package-open"></i> RECORDS KIT　/　V1.0</div>
+    <h1>工程资料发布助手</h1>
+    <p>把短指令发给能访问工程的 AI。只更新文字资料，保留模型、视频和旧版本。</p>
+  </div>
+  <label class="pub-choose">目标工程<select id="docTarget"><option value="recent">自动查找最近的工程</option><option value="independent">独立资料项目 · 暂无作品</option></select></label>
+  <section class="pub-copy" aria-labelledby="quick">
+    <div class="pub-bar"><h2 id="quick">发给 AI 的一句话</h2><button id="copyShort"><i data-lucide="copy"></i>复制短指令</button></div>
+    <p id="shortText">请按 https://deeps-touch.github.io/splat-atlas/PUBLISH-DOCS.txt 仅发布最近一个工程的可公开文字资料，自动归类、脱敏、去重、打包并验证。保留历史版本，不动模型、视频或其他作品。</p>
+    <div class="pub-url"><a href="../PUBLISH-DOCS.txt" title="打开纯文本提示词"><i data-lucide="link-2"></i>https://deeps-touch.github.io/splat-atlas/PUBLISH-DOCS.txt</a><button id="copyUrl"><i data-lucide="copy"></i>只复制网址</button></div>
+  </section>
+  <div class="pub-safety"><i data-lucide="shield-check"></i><p>令牌只交给 AI 的安全授权入口，权限仅限 <b>Deeps-Touch/splat-atlas</b>。本页不接收令牌，手动添加的文字仅在本机处理。</p></div>
+<details id="draftBox">
+    <summary><i data-lucide="file-plus-2"></i>手动添加资料（可选）<small id="draftCount">0 份资料</small><i data-lucide="chevron-down"></i></summary>
+    <p>只想发布指定资料时，在这里选文件或粘贴正文。展开文件名即可预览。导出后请先复核隐私，再交给 AI。刷新或离开页面会清空暂存内容。</p>
+    <label class="draft-add"><i data-lucide="plus"></i>选择 TXT 或 Markdown<input type="file" id="draftInput" accept=".txt,.md,text/plain,text/markdown" multiple></label>
+    <ul id="draftFiles"></ul>
+    <label for="draftTitle">补充资料标题</label><input type="text" id="draftTitle" maxlength="120" autocomplete="off" placeholder="例如 v1.1 追加指令">
+    <label for="draftText">粘贴正文</label><textarea id="draftText" rows="4" autocomplete="off" spellcheck="false" placeholder="只放已获准公开的文字，请先移除凭证、联系方式和私人路径。"></textarea>
+    <div class="draft-row"><span id="draftStatus" role="status"></span><button id="draftDownload" disabled><i data-lucide="file-down"></i>导出待发布资料</button></div>
+  </details>
+  <section class="pub-run">
+    <h2>AI 会做什么</h2>
+    <ol>
+      <li><small>01</small><h3>匹配项目与版本</h3><p>优先使用你选定的版本，未指定时查找最近更新的工程资料。</p></li>
+      <li><small>02</small><h3>分类与脱敏</h3><p>区分版本提示词、历史原稿、对话摘录和实测记录，移除私人信息。</p></li>
+      <li><small>03</small><h3>去重与归档</h3><p>核对正文，保留旧稿和链接。按项目生成 TXT 与 ZIP，可独立于模型发布。</p></li>
+      <li><small>04</small><h3>检查线上资料</h3><p>验证版本归属、在线阅读、复制与下载。资料齐全就跳过上传。</p></li>
+    </ol>
+  </section>
+  <section class="pub-download">
+    <div><h2>工程资料便携包</h2><p>AI 读不到网址时，可直接给它完整提示词。便携包另含使用说明、短指令和本地检查工具。</p></div>
+    <div class="pub-files">
+      <a href="../PUBLISH-DOCS.txt" download="浮光图册_工程资料发布提示词.txt"><i data-lucide="file-text"></i>完整提示词 · TXT</a>
+      <a class="zip" href="atlas-docs.zip" download="浮光图册_工程资料发布便携包_v1.0.zip"><i data-lucide="archive"></i>下载便携包 · ZIP</a>
+    </div>
+  </section>
+  <details id="guide"><summary>查看工程资料发布步骤<i data-lucide="chevron-down"></i></summary>
+    <div class="pub-long"><button id="copyFull" disabled><i data-lucide="copy"></i>复制完整提示词</button><a href="../PUBLISH-DOCS.txt">打开纯文本 ↗</a></div>
+    <div id="fullText">正在读取完整提示词…</div>
+  </details>
+</main>
+<div role="status" id="toast"></div>
+</body>
+</html>

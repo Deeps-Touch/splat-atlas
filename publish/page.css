@@ -65,3 +65,42 @@ details[open] summary svg{transform:rotate(180deg)}
  .pub-files a{flex:1;font-size:12px;padding:12px 9px}
 }
 @media(max-width:370px){.pub-bar h2{font-size:15px}#copyShort{font-size:12px;padding:10px} .pub-long{gap:8px;font-size:12px}}
+.pub-modes{display:inline-flex;gap:4px;padding:4px;border-radius:30px;background:#eaeae5;margin:0 0 22px;max-width:100%}
+.pub-modes a{padding:11px 19px;gap:8px;white-space:nowrap;border-radius:25px;font-size:14px;font-weight:550;color:#5e6059;justify-content:center}
+.pub-modes a[aria-current]{background:var(--ink);color:#fff}
+.pub-modes a:not([aria-current]):hover{background:#ddded7}
+.publish:has(.pub-modes){padding-top:22px}
+.pub-choose{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 0;font-size:14px}
+.pub-choose select{min-width:0;max-width:100%;background:white;padding:10px 13px;border-radius:12px;border:1px solid #d9dbd2;font-weight:550}
+#draftBox{margin:0 0 32px;padding:0 22px;background:white;border:1px solid var(--line);border-radius:17px}
+#draftBox>summary{justify-content:flex-start;gap:8px}
+#draftBox>summary small{color:#686a60;font-weight:400;margin-left:auto}
+#draftBox p{font-size:14px;line-height:1.7;color:#65685d;margin-bottom:12px}
+#draftBox label:not(.draft-add){display:block;margin:14px 0 5px;font-size:14px;font-weight:550}
+.draft-add{display:inline-flex;position:relative;overflow:hidden;padding:11px 16px;gap:8px;background:#f0f1eb;border-radius:24px;font-size:14px;cursor:pointer;align-items:center}
+.draft-add:focus-within{outline:2px solid var(--accent)}
+#draftInput{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}
+#draftFiles{list-style:none;margin:6px 0;padding:0}
+#draftFiles li,.draft-row{display:flex;align-items:start;justify-content:space-between;gap:12px}
+#draftFiles details{border:none;margin:0;min-width:0;flex:1}
+#draftFiles summary{padding:12px 0;font-weight:500;overflow-wrap:anywhere;font-size:14px;display:list-item;list-style:disclosure-closed inside}
+#draftFiles details[open] summary{list-style:disclosure-open inside}
+#draftFiles button{color:#a3411b;padding:12px 6px}
+#draftFiles pre{font-size:14px;line-height:1.8;font-family:inherit;white-space:pre-wrap;max-height:230px;overflow:auto;overflow-wrap:anywhere;border-radius:9px;background:var(--paper);padding:14px}
+#draftTitle,#draftText{display:block;font-family:inherit;font-size:15px;color:inherit;line-height:1.65;border-radius:10px;background:#fcfcfa;border:1px solid var(--line);width:100%;padding:10px 13px}
+#draftText{min-height:130px;resize:vertical}
+.draft-row{align-items:center;flex-wrap:wrap;margin:13px 0 18px}
+#draftDownload{background:var(--ink);color:#fff;gap:8px}
+#draftDownload:disabled{cursor:default;opacity:.45}
+#draftStatus{font-size:13px;line-height:1.7;color:#98411b;max-width:630px}
+@media(max-width:720px){
+ .pub-modes{display:flex;margin-bottom:17px}
+ .pub-modes a{flex:1;padding:10px 6px;font-size:13px;gap:5px}
+ .pub-choose{gap:9px;margin-top:14px}
+ .pub-choose select{flex:1;padding:9px 7px;font-size:13px}
+ #draftBox{padding:0 14px}
+ #draftBox>summary{font-size:14px}
+ .pub-safety{margin-bottom:19px}
+ .draft-row{justify-content:flex-end}
+}
+@media(max-width:375px){.pub-modes a svg{display:none}#draftBox>summary>svg:first-child{display:none}}
