@@ -1,5 +1,141 @@
 export const projects = [
   {
+    "id": "hoyo-backshell",
+    "title": "河妖 · Kigurumi 后壳",
+    "short": "河妖后壳",
+    "desc": "从转台照片到双锁试条。相机标定、外观重建与打印复核各自保留独立记录。",
+    "works": [
+      {
+        "id": "hoyo-backshell-v10",
+        "label": "v1.0 照片重建",
+        "prompt": "run-hoyo-backshell-v10"
+      },
+      {
+        "id": "hoyo-backshell-v11",
+        "label": "v1.1 装配预览",
+        "prompt": "run-hoyo-backshell-v11"
+      },
+      {
+        "id": "hoyo-backshell-v12",
+        "label": "v1.2 原厚裸壳",
+        "prompt": "run-hoyo-backshell-v12"
+      },
+      {
+        "id": "hoyo-backshell-v13",
+        "label": "v1.3 双锁试条",
+        "prompt": "run-hoyo-backshell-v13"
+      },
+      {
+        "id": "hoyo-backshell-v14",
+        "label": "v1.4 轻量实验",
+        "prompt": "run-hoyo-backshell-v14"
+      }
+    ],
+    "docs": [
+      {
+        "id": "run-hoyo-backshell-v10",
+        "kind": "prompt",
+        "title": "v1.0 照片重建",
+        "source": "复现稿",
+        "note": "按版本整理，可与源代码库中的脚本和参数一起使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v10.txt",
+        "name": "河妖后壳_v1.0 照片重建.txt",
+        "chars": 401
+      },
+      {
+        "id": "run-hoyo-backshell-v11",
+        "kind": "prompt",
+        "title": "v1.1 装配预览",
+        "source": "复现稿",
+        "note": "按版本整理，可与源代码库中的脚本和参数一起使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v11.txt",
+        "name": "河妖后壳_v1.1 装配预览.txt",
+        "chars": 385
+      },
+      {
+        "id": "run-hoyo-backshell-v12",
+        "kind": "prompt",
+        "title": "v1.2 原厚裸壳",
+        "source": "复现稿",
+        "note": "按版本整理，可与源代码库中的脚本和参数一起使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v12.txt",
+        "name": "河妖后壳_v1.2 原厚裸壳.txt",
+        "chars": 403
+      },
+      {
+        "id": "run-hoyo-backshell-v13",
+        "kind": "prompt",
+        "title": "v1.3 双锁试条",
+        "source": "复现稿",
+        "note": "按版本整理，可与源代码库中的脚本和参数一起使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v13.txt",
+        "name": "河妖后壳_v1.3 双锁试条.txt",
+        "chars": 387
+      },
+      {
+        "id": "run-hoyo-backshell-v14",
+        "kind": "prompt",
+        "title": "v1.4 轻量实验",
+        "source": "复现稿",
+        "note": "按版本整理，可与源代码库中的脚本和参数一起使用。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v14.txt",
+        "name": "河妖后壳_v1.4 轻量实验.txt",
+        "chars": 368
+      },
+      {
+        "id": "hoyo-brief",
+        "kind": "history",
+        "title": "01 后壳实物复刻委托",
+        "source": "脱敏原稿",
+        "note": "本地路径、凭证及私人分享入口已移除。",
+        "file": "records/hoyo-backshell/hoyo-brief.txt",
+        "name": "河妖后壳_01 后壳实物复刻委托.txt",
+        "chars": 1685
+      },
+      {
+        "id": "hoyo-guide",
+        "kind": "history",
+        "title": "02 前期技术参考",
+        "source": "参考稿",
+        "note": "保留原稿中的建议与候选方案。实际实施以实测记录和源代码为准。",
+        "file": "records/hoyo-backshell/hoyo-guide.txt",
+        "name": "河妖后壳_02 前期技术参考.txt",
+        "chars": 4083
+      },
+      {
+        "id": "hoyo-rings",
+        "kind": "chat",
+        "title": "03 转台拍摄补充",
+        "source": "原稿",
+        "note": "拍摄者对分组和下载节奏的补充。",
+        "file": "records/hoyo-backshell/hoyo-rings.txt",
+        "name": "河妖后壳_03 转台拍摄补充.txt",
+        "chars": 91
+      },
+      {
+        "id": "hoyo-result",
+        "kind": "report",
+        "title": "04 重建和网格审计",
+        "source": "工程实测",
+        "note": "记录图像与实体两类指标的适用范围。",
+        "file": "records/hoyo-backshell/hoyo-result.txt",
+        "name": "河妖后壳_04 重建和网格审计.txt",
+        "chars": 3518
+      },
+      {
+        "id": "hoyo-print",
+        "kind": "report",
+        "title": "05 首件试装与复测",
+        "source": "工单",
+        "note": "交给打印店前先确认材料、设备与原件。",
+        "file": "records/hoyo-backshell/hoyo-print.txt",
+        "name": "河妖后壳_05 首件试装与复测.txt",
+        "chars": 462
+      }
+    ],
+    "zip": "records/hoyo-backshell.zip"
+  },
+  {
     "id": "manshanyao",
     "title": "缦山谣 · 环绕与露台漫游",
     "short": "缦山谣",
