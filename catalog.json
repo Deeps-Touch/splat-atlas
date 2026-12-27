@@ -2,6 +2,380 @@
   "version": 2,
   "items": [
     {
+      "id": "manshanyao-v10",
+      "title": "缦山谣 · 环绕与露台漫游",
+      "variant": "v1.0",
+      "series": "空地联合",
+      "type": "splat",
+      "pair": "manshanyao-v11",
+      "noPose": true,
+      "description": "Osmo 360 地面全景与 Mini 3 航拍联合重建。从屋顶俯瞰阶梯，再沿露台走近酒馆。步行范围按露台路线近似划定。近景枝叶和桌椅可能模糊。下方原件链接为完整漫游视频。",
+      "date": "2026-12-27",
+      "place": "南昌 · 缦山谣城市营地酒馆",
+      "location": [
+        28.662546,
+        115.8681473
+      ],
+      "target": [
+        -33.5,
+        3,
+        9.6
+      ],
+      "views": [
+        {
+          "name": "营地全景",
+          "eye": [
+            -19,
+            35,
+            46
+          ],
+          "target": [
+            -33.5,
+            3,
+            9.6
+          ],
+          "image": "media/manshanyao-v10/0.webp"
+        },
+        {
+          "name": "酒馆正面",
+          "eye": [
+            -36.0,
+            2.5,
+            10.5
+          ],
+          "target": [
+            -42.0,
+            5.0,
+            -1.3
+          ],
+          "image": "media/manshanyao-v10/1.webp"
+        },
+        {
+          "name": "露台",
+          "eye": [
+            -19.3,
+            1.63,
+            13.02
+          ],
+          "target": [
+            -38.0,
+            3.2,
+            9.0
+          ],
+          "image": "media/manshanyao-v10/2.webp"
+        },
+        {
+          "name": "阶梯",
+          "eye": [
+            -62.0,
+            31.0,
+            29.0
+          ],
+          "target": [
+            -35.0,
+            4.0,
+            3.0
+          ],
+          "image": "media/manshanyao-v10/3.webp"
+        },
+        {
+          "name": "屋顶",
+          "eye": [
+            -41.0,
+            30.0,
+            -39.0
+          ],
+          "target": [
+            -47.0,
+            3.0,
+            -5.0
+          ],
+          "image": "media/manshanyao-v10/4.webp"
+        }
+      ],
+      "fov": 48,
+      "sky": "media/manshanyao-v10/sky.webp",
+      "transform": {
+        "scale": 58.562520000326536,
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quat": [
+          -0.7071067812,
+          0.0,
+          0.0,
+          0.7071067812
+        ]
+      },
+      "src": "media/manshanyao-v10/full.sog",
+      "srcBytes": 27037508,
+      "count": 1679976,
+      "lite": "media/manshanyao-v10/mobile.sog",
+      "liteBytes": 9983771,
+      "liteCount": 625000,
+      "cover": "media/manshanyao-v10/cover.webp",
+      "thumbnail": "media/manshanyao-v10/0.webp",
+      "short": "缦山谣 · 联合",
+      "preview": "media/manshanyao-v10/preview.mp4",
+      "previewBytes": 4565595,
+      "original": "https://github.com/Deeps-Touch/splat-atlas/releases/download/manshanyao-1227/manshanyao-v1.0.mp4",
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/manshanyao-1227/manshanyao-v1.0.ply",
+      "filename": "缦山谣_环绕与露台漫游v1.0.ply",
+      "bytes": 275517084,
+      "walk": "media/manshanyao-v10/walk.json"
+    },
+    {
+      "id": "manshanyao-v11",
+      "title": "缦山谣 · 环绕与露台漫游",
+      "variant": "v1.1",
+      "series": "Osmo 360 地面全景",
+      "type": "splat",
+      "pair": "manshanyao-v10",
+      "noPose": true,
+      "description": "仅使用 Osmo 360 双鱼眼画面独立重建。沿阶梯和露台观察气球、帐篷与酒馆立面，屋顶视角覆盖有限。步行范围按露台路线近似划定。近景枝叶和桌椅可能模糊。下方原件链接为完整漫游视频。",
+      "date": "2026-12-27",
+      "place": "南昌 · 缦山谣城市营地酒馆",
+      "location": [
+        28.662546,
+        115.8681473
+      ],
+      "target": [
+        -36.96104,
+        4.64501,
+        8.04033
+      ],
+      "views": [
+        {
+          "name": "气球",
+          "eye": [
+            -37.66681,
+            -0.86885,
+            27.41295
+          ],
+          "target": [
+            -36.96104,
+            4.64501,
+            8.04033
+          ],
+          "image": "media/manshanyao-v11/0.webp"
+        },
+        {
+          "name": "阶前",
+          "eye": [
+            -15.54828,
+            -0.80609,
+            27.1529
+          ],
+          "target": [
+            -32.96207,
+            3.86123,
+            8.03332
+          ],
+          "image": "media/manshanyao-v11/1.webp"
+        },
+        {
+          "name": "露台",
+          "eye": [
+            -20.07296,
+            1.6779,
+            12.28506
+          ],
+          "target": [
+            -37.18257,
+            3.05821,
+            8.7956
+          ],
+          "image": "media/manshanyao-v11/2.webp"
+        },
+        {
+          "name": "酒馆",
+          "eye": [
+            -38.19326,
+            2.24435,
+            9.36095
+          ],
+          "target": [
+            -42.0,
+            5.15,
+            -1.5
+          ],
+          "image": "media/manshanyao-v11/3.webp"
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            -35.75991,
+            2.51776,
+            5.30593
+          ],
+          "target": [
+            -43.55232,
+            4.85631,
+            -1.00122
+          ],
+          "image": "media/manshanyao-v11/4.webp"
+        }
+      ],
+      "fov": 48,
+      "sky": "media/manshanyao-v11/sky.webp",
+      "transform": {
+        "scale": 43.54919361516278,
+        "position": [
+          0.006998,
+          0.0004824,
+          -0.013709
+        ],
+        "quat": [
+          -0.70674576,
+          -0.0008132966,
+          0.0019111201,
+          0.7074645694
+        ]
+      },
+      "src": "media/manshanyao-v11/full.sog",
+      "srcBytes": 26922097,
+      "count": 1679964,
+      "lite": "media/manshanyao-v11/mobile.sog",
+      "liteBytes": 9920599,
+      "liteCount": 625000,
+      "cover": "media/manshanyao-v11/cover.webp",
+      "thumbnail": "media/manshanyao-v11/0.webp",
+      "short": "地面全景",
+      "preview": "media/manshanyao-v11/preview.mp4",
+      "previewBytes": 4622070,
+      "original": "https://github.com/Deeps-Touch/splat-atlas/releases/download/manshanyao-1227/manshanyao-v1.1.mp4",
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/manshanyao-1227/manshanyao-v1.1.ply",
+      "filename": "缦山谣_环绕与露台漫游v1.1.ply",
+      "bytes": 275515116,
+      "walk": "media/manshanyao-v11/walk.json"
+    },
+    {
+      "id": "manshanyao-v12",
+      "title": "缦山谣 · 环绕与露台漫游",
+      "variant": "v1.2",
+      "series": "Mini 3 无人机",
+      "type": "splat",
+      "pair": "manshanyao-v10",
+      "noPose": true,
+      "description": "仅使用 Mini 3 的定时照片、视频帧与四组全景分片独立重建。适合观察屋顶、阶梯与营地全貌，近地细节有限。近景枝叶和桌椅可能模糊。下方原件链接为完整漫游视频。",
+      "date": "2026-12-27",
+      "place": "南昌 · 缦山谣城市营地酒馆",
+      "location": [
+        28.662546,
+        115.8681473
+      ],
+      "target": [
+        -31.41215,
+        2.92955,
+        6.04672
+      ],
+      "views": [
+        {
+          "name": "正面",
+          "eye": [
+            -38.08914,
+            25.95374,
+            54.91529
+          ],
+          "target": [
+            -31.41215,
+            2.92955,
+            6.04672
+          ],
+          "image": "media/manshanyao-v12/0.webp"
+        },
+        {
+          "name": "东侧",
+          "eye": [
+            2.0,
+            22.0,
+            40.0
+          ],
+          "target": [
+            -27.0,
+            3.5,
+            5.0
+          ],
+          "image": "media/manshanyao-v12/1.webp"
+        },
+        {
+          "name": "西侧",
+          "eye": [
+            -84.83033,
+            36.41483,
+            19.06306
+          ],
+          "target": [
+            -43.72658,
+            4.0329,
+            1.69763
+          ],
+          "image": "media/manshanyao-v12/2.webp"
+        },
+        {
+          "name": "屋顶",
+          "eye": [
+            -55.98206,
+            41.50443,
+            -40.86736
+          ],
+          "target": [
+            -45.11632,
+            3.9927,
+            -1.15653
+          ],
+          "image": "media/manshanyao-v12/3.webp"
+        },
+        {
+          "name": "露台俯瞰",
+          "eye": [
+            -30.29856,
+            30.39113,
+            29.03289
+          ],
+          "target": [
+            -35.76052,
+            5.00393,
+            8.16997
+          ],
+          "image": "media/manshanyao-v12/4.webp"
+        }
+      ],
+      "fov": 48,
+      "sky": "media/manshanyao-v12/sky.webp",
+      "transform": {
+        "scale": 69.26771698290592,
+        "position": [
+          -0.002229,
+          -0.0074544,
+          7.7e-05
+        ],
+        "quat": [
+          -0.7070070607,
+          0.0006964877,
+          0.0006387188,
+          0.7072058562
+        ]
+      },
+      "src": "media/manshanyao-v12/full.sog",
+      "srcBytes": 26312330,
+      "count": 1579998,
+      "lite": "media/manshanyao-v12/mobile.sog",
+      "liteBytes": 10024475,
+      "liteCount": 625000,
+      "cover": "media/manshanyao-v12/cover.webp",
+      "thumbnail": "media/manshanyao-v12/0.webp",
+      "short": "无人机",
+      "preview": "media/manshanyao-v12/preview.mp4",
+      "previewBytes": 4518094,
+      "original": "https://github.com/Deeps-Touch/splat-atlas/releases/download/manshanyao-1227/manshanyao-v1.2.mp4",
+      "ply": "https://github.com/Deeps-Touch/splat-atlas/releases/download/manshanyao-1227/manshanyao-v1.2.ply",
+      "filename": "缦山谣_环绕与露台漫游v1.2.ply",
+      "bytes": 259120692
+    },
+    {
       "id": "torch-v10",
       "title": "火炬广场主建筑",
       "variant": "V1.0",

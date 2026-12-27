@@ -1,5 +1,11 @@
 # 浮光图册 · Splat Atlas
 
+## 南昌 · 缦山谣城市营地酒馆
+
+[缦山谣 · 环绕与露台漫游 v1.0 空地联合](https://deeps-touch.github.io/splat-atlas/#work/manshanyao-v10) · [v1.1 地面全景](https://deeps-touch.github.io/splat-atlas/#work/manshanyao-v11) · [v1.2 无人机](https://deeps-touch.github.io/splat-atlas/#work/manshanyao-v12) · [原始 PLY 与完整视频](https://github.com/Deeps-Touch/splat-atlas/releases/tag/manshanyao-1227)
+
+2026 年 12 月 27 日拍摄。查看器顶部可切换三个独立版本，每版有五个预设视角。v1.0 与 v1.1 支持沿露台步行，地形和边界按路线近似设置。v1.2 适合从空中观察屋面和台阶。三个版本的拍摄范围不同，切换时回到各自的初始视角。作品信息中的原件链接指向对应版本的 1080p 漫游视频。
+
 ## 南昌 · 火炬广场与 699 夜航
 
 [火炬广场初版](https://deeps-touch.github.io/splat-atlas/#work/torch-v10) · [天空修复版](https://deeps-touch.github.io/splat-atlas/#work/torch-v11) · [步行进入阶梯剧场](https://deeps-touch.github.io/splat-atlas/#work/torch-v13?walk=1) · [699 电吉他高斯](https://deeps-touch.github.io/splat-atlas/#work/guitar-699) · [近地建模步行](https://deeps-touch.github.io/splat-atlas/#work/guitar-mesh?walk=1) · [高位全景](https://deeps-touch.github.io/splat-atlas/#work/guitar-pano20) · [低位全景](https://deeps-touch.github.io/splat-atlas/#work/guitar-pano58) · [丰川祥子 V1](https://deeps-touch.github.io/splat-atlas/#work/saki-mesh) · [丰川祥子 V2](https://deeps-touch.github.io/splat-atlas/#work/saki-mesh-v2)
