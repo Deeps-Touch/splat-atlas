@@ -210,7 +210,7 @@ export const projects = [
         "note": "原厚、超轻和两版锋翼的体积、孔位与变形趋势。",
         "file": "records/hoyo-backshell/hoyo-structure.txt",
         "name": "河妖后壳_轻量设计与结构复算.txt",
-        "chars": 2918
+        "chars": 3094
       },
       {
         "id": "hoyo-wall",
