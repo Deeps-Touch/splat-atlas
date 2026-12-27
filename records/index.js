@@ -483,5 +483,26 @@ export const projects = [
       }
     ],
     "zip": "records/babaozhou.zip"
+  },
+  {
+    "id": "splat-atlas",
+    "title": "浮光图册 · 网站建设",
+    "short": "浮光图册",
+    "desc": "从缦山谣三版上线，到提示词下载、工程对话归档与两种 AI 发布方式。",
+    "standalone": true,
+    "works": [],
+    "docs": [
+      {
+        "id": "dialogue",
+        "kind": "chat",
+        "title": "从缦山谣上线到 AI 发布助手",
+        "source": "对话摘录",
+        "note": "按时间选录五次委托和公开答复，省略授权信息及部分过程消息。文档数量与测试结果以当时为准。",
+        "file": "records/splat-atlas/dialogue.txt",
+        "name": "浮光图册_网站建设与发布对话.txt",
+        "chars": 3109
+      }
+    ],
+    "zip": "records/splat-atlas.zip"
   }
 ];
