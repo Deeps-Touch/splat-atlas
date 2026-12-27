@@ -1,3 +1,5 @@
+import {setupSplit} from './splitPanel.js?v=63';
+let splitLab;
 import {profiles,materialPanel,costingLines} from './materials.js?v=59';
 import {mountControls} from './mounts.js?v=59';
 import {createViewport} from './viewport.js?v=59';
@@ -10,7 +12,7 @@ const all=s=>[...document.querySelectorAll(s)], num=(x,n=2)=>Number(x.toFixed(n)
  txt=(kvs)=>kvs.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join(''),clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const params=new URLSearchParams(location.search);
 const opts={
- fdm:{printers:[['常规桌面机',[220,220,250]],['Bambu Lab A1',[256,256,256]],['Creality K2 Pro',[300,300,300]],['Creality K2 Plus',[350,350,350]],['自定义空间',[300,300,350]]]},
+ fdm:{printers:[['常规桌面机',[220,220,250]],['Bambu Lab A1',[256,256,256]],['180 小型机',[180,180,180]],['200 方仓',[200,200,200]],['235 桌面机',[235,235,250]],['Creality K2 Pro',[300,300,300]],['Creality K2 Plus',[350,350,350]],['自定义空间',[300,300,350]]]},
  resin:{printers:[['Saturn 4 Ultra 16K',[211.68,118.37,220]],['Formlabs Form 4L',[353,196,350]],['PILOT 450',[450,450,400]],['自定义空间',[320,250,350]]]}
 };
 let viewer,items,part,series,spec,mesh,xyz,ext,head=59,scale=1,measuring=false,range={distance:null},active='sizing',size,rot,layerHeight=.2,N=1,mark=1,margin=3,allowed=false,box=false,tabSlice=false,selection=0,worker=null,syncId=0,timer,ready=false;
@@ -292,7 +294,7 @@ async function changePart(){
   }else toast('当前版本没有均衡减薄壳，已切换至原厚四槽壳')
  }
  $('goTrial').lastChild.textContent=engraved[series]?'试印复核版留实条':'先试印留实条';
- part=val('part');spec=items[series+'-'+part];compareLink();
+ part=val('part');splitLab?.refresh(series==='v8'&&part==='back');spec=items[series+'-'+part];compareLink();
  $('busy').hidden=false;put('busy','载入 '+(spec.bytes/1048576).toFixed(1)+' MB 打印网格…');
  try{
   const data=await baseMesh(series+"-"+part);if(id!==selection)return;
@@ -384,7 +386,24 @@ async function main(){
   save(new Blob([svg(sl,info())],{type:'image/svg+xml'}),name()+'_layer_'+mark+'.svg')};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&measuring)toggle(false)});
  printers();headChange(Number(params.get('cm'))>=20&&Number(params.get('cm'))<=120?Number(params.get('cm')):59,true);
+ splitLab=setupSplit({
+  snapshot:()=>{
+   const ok=ready&&!pending&&!!geometryPlan&&!worker;
+   return {ready:ok,supported:series==='v8'&&part==='back',mesh,scale,size,margin,
+    volume:(spec?.cm3||0)*1000,mount:geometryPlan?.enabled?(geometryPlan.shape==='circle'?'四圆孔':'四槽'):'留实锁座',
+    settings:ok?{version:label(),headCm:head,assembly:geometryPlan,baseSTL:spec.stl,material:sel('material'),layerHeight,mode:val('mode')}:null}
+  },
+  setBed:(bed,gap)=>{
+   const group=opts[val('mode')].printers,i=group.findIndex(q=>q[1].every((x,j)=>x===bed[j]));
+   set('printer',i<0?group.length-1:i);axes.forEach((id,j)=>set(id,bed[j]));set('margin',gap);updateMachine();renderLayer()
+  },
+  switchTo:async()=>{
+   if(!items['v8-back'])return toast('请刷新以载入锋翼R');
+   if(geometryPlan?.enabled===false||['solid','mark'].includes(val('part')))set('cutShape','blank');
+   set('series','v8');set('part','back');await changePart();tab('sizing');
+   let attempts=0;const tick=setInterval(()=>{if(++attempts>300||ready&&!pending&&series==='v8'){clearInterval(tick);if(ready&&!pending&&series==='v8')$('openSplit0').click()}},100)
+  },save,toast
+ });
  await changePart();if(Object.hasOwn(steps,params.get('tab')))tab(params.get('tab'))
 }
 main().catch(e=>{console.error(e);put('busy','工作台加载失败，请刷新检查网络。')});
-

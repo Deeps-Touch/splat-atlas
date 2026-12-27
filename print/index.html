@@ -2,10 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8f5">
 <title>河妖后壳 · 打印工作台 | 浮光图册</title>
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./work.css?v=59">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./work.css?v=59"><link rel="stylesheet" href="./split.css?v=63">
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
 <script defer src="../vendor/lucide.min.js"></script>
-<script type="module" src="./work.js?v=59"></script>
+<script type="module" src="./work.js?v=63"></script>
 </head>
 <body>
 <header><a class="brand" id="back" href="../#work/hoyo-backshell-v16"><i data-lucide="arrow-left"></i><img src="../mark.svg" alt="">浮光图册</a><span class="slash">/</span><strong>打印工作台</strong><span class="project">河妖 · Kigurumi 后壳</span><div class="spacer"></div><a id="compare" href="https://deeps-touch.github.io/splat-atlas/compare/?a=v16&amp;b=v18" target="_blank" rel="noopener" aria-label="在线对比后壳版本，新标签页打开"><i data-lucide="columns-2"></i><span>版本对比</span></a><button class="plain" id="guide" aria-label="试印指南"><i data-lucide="book-open"></i><span>试印指南</span></button><button class="primary" id="exportTop"><i data-lucide="download"></i>导出</button></header>
@@ -40,6 +40,7 @@
 <div class="row ratio advancedOnly"><span>壳体比例</span><label><input id="scale" aria-label="缩放比例百分数" type="number" min="33.8983" max="203.39" step=".01" value="100"> %</label></div>
 <p>按前后壳合戴 59 cm 换算。只有后壳模型，实际内围还受前脸和衬垫影响。</p>
 <button class="wide" id="holeShortcut" data-go="mounts"><i data-lucide="settings-2"></i>装配孔设置 <b id="holeStatus"></b><i data-lucide="chevron-right"></i></button>
+<button data-split id="openSplit0" class="spLaunch"><i data-lucide="blocks"></i><span class="spAction">自动分件</span><small>小机分拆 · 定位榫</small><i data-lucide="chevron-right"></i></button>
 <button class="simpleOnly primary wide" data-go="mounts">下一步 · 核对装配孔 →</button><hr><div class="row"><h2>两点测距</h2><button id="clear" class="link">清除</button></div>
 <button id="pick" class="wide"><i data-lucide="ruler"></i><span>在模型上选两点</span></button>
 <p id="pickHelp">测量表面两点的直线距离。缩放后标注会跟着更新。</p>
@@ -78,6 +79,7 @@
 <div class="triple"><label>宽 X · mm<input type="number" id="px" min="10" max="2000" step=".01"></label><label>深 Y · mm<input type="number" id="py" min="10" max="2000" step=".01"></label><label>高 Z · mm<input type="number" id="pz" min="10" max="2000" step=".01"></label></div>
 <div class="row margin"><label>每侧余量 · mm <input type="number" id="margin" min="0" max="50" value="3" step=".5"></label><button id="auto" class="link"><i data-lucide="rotate-3d"></i>搜索摆放角度</button></div>
 <div class="notice" id="fits"></div>
+<button data-split id="openSplit1" class="spLaunch"><i data-lucide="blocks"></i><span class="spAction">自动分件</span><small>小机分拆 · 定位榫</small><i data-lucide="chevron-right"></i></button>
 <div class="row advancedOnly"><h3>旋转摆放</h3><button class="link" id="zero">归零</button></div>
 <div class="triple advancedOnly"><label>X · °<input type="number" id="rx" min="-360" max="360" value="0"></label><label>Y · °<input type="number" id="ry" min="-360" max="360" value="0"></label><label>Z · °<input type="number" id="rz" min="-360" max="360" value="0"></label></div>
 <hr><div class="row"><h2>逐层预览</h2><label class="switch"><input type="checkbox" id="cut">显示截面</label></div>
@@ -97,6 +99,7 @@
 <p class="simpleOnly simpleIntro">优先下载 3MF，保留工单。导入切片器后保持 100% 比例，按机型设置材料和支撑。</p>
 <div class="row"><h2>导出打印件</h2><span class="badge">毫米制</span></div>
 <dl id="summary"></dl><div class="notice" id="warning"></div>
+<button data-split id="openSplit2" class="spLaunch"><i data-lucide="blocks"></i><span class="spAction">自动分件</span><small>小机分拆 · 定位榫</small><i data-lucide="chevron-right"></i></button>
 <button class="primary wide" id="mf"><i data-lucide="download"></i>下载 3MF 实体</button><button class="wide" id="stl"><i data-lucide="download"></i>下载 STL 实体</button>
 <p>已写入比例与摆放角度。切片器导入后保留 100% 比例。3MF 包含网格和设置记录。</p>
 <hr><h2>切层与工单</h2>
@@ -117,4 +120,4 @@
 <h3>05　整壳排版</h3><p>空间检查以摆放后的实际顶点为准。建议给支撑和底座另外留高。搜索只比较包围尺寸，需在切片器中检查接触面、支撑、薄壁与排液。改头围会改变壁厚及两侧锁座跨度。默认孔径、同侧孔距和中心离边保持固定。切勿把旧试条与复核版混用。</p>
 <p>在 <a href="https://github.com/OrcaSlicer/OrcaSlicer" target="_blank" rel="noopener">OrcaSlicer</a> 或 <a href="https://www.prusa3d.com/page/prusaslicer_424/" target="_blank" rel="noopener">PrusaSlicer</a> 选好真实机型与耗材后生成机台文件。树脂请使用对应设备的切片软件，可用 <a href="https://github.com/sn4k3/UVtools" target="_blank" rel="noopener">UVtools</a> 检查已切好的层图。</p>
 <p>本工具不直接输出机台指令。头围和材料预设是试算起点。实物尺寸请以同批样件为准。</p><p class="sources">尺寸来源　<a href="https://cdn1.bambulab.com/documentation/quick-start-a75adcb1d5d5e/Quick%20Start%20Guide%20for%20A1.pdf#page=22">A1</a>　<a href="https://store.creality.com/blogs/buying-guides/creality-k2-plus-vs-k2-pro-vs-k2">K2 系列</a>　<a href="https://us.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer">Saturn 4 Ultra 16K</a>　<a href="https://formlabs.com/global/products/form-4l-complete-package/">Form 4L</a>　<a href='https://www.uniontech3d.com/products/pilot-450-industrial-resin-sla-3d-printer.html'>PILOT 450</a></p>
-</dialog></body></html>
+<h3>小型打印机分件</h3><p>在锋翼R的头围、摆放或导出页打开自动分件。输入设备的可用空间，先打印两块盲槽和一枚扁榫组成的试配小样。建议每侧先留 3 mm。若需裙边、底筏或支撑，再按实际切片器增加余量。每片独立一盘，按装配单试拼后再粘合。切面位置已按锋翼R的通风孔、锁座、字牌和舌片筛选，其他款式不会自动套用。</p></dialog></body></html>
