@@ -1,4 +1,5 @@
-import {projects} from './records/index.js?v=56';
+import {installPlateCompare} from './plate.js?v=57';
+import {projects} from './records/index.js?v=57';
 
 const groups=[
   ['prompt','版本提示词','file-text'],
@@ -165,7 +166,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   const version=d=>g.works.find(w=>w.prompt===d.id)?.label||d.title;
   const current=d=>d===doc?' aria-current="page"':'';
   const thumb=group=>items.find(i=>i.id===group.works[0]?.id)?.cover;
-  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=56':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
+  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=57':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
   const type=category(g,doc.kind);
   const note=g.docs.some(d=>d.kind==='chat')?'对话仅收录与本工程相关的公开摘录。':'未找到可核实的工程对话。';
   const list=rows=>rows.map(s=>`<optgroup label="${s.label}">${s.rows.map(d=>`<option value="${href(d)}" ${d===doc?'selected':''}>${esc(version(d))}</option>`).join('')}</optgroup>`).join('');
@@ -192,7 +193,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
         <div class="doc-groups">${index.map(s=>`<div data-kind="${esc(s.type)}" ${enhanced&&s.type!==doc.kind?'hidden':''}><h3>${icon(s.glyph)}${s.label}</h3>${s.rows.map(d=>`<a href="${href(d)}"${current(d)}>${esc(version(d))}${d===doc?icon('chevron-right'):''}</a>`).join('')}</div>`).join('')}</div>
         <div class="doc-options">${index.map(s=>`<a href="${href(s.rows[0])}"${s.type===doc.kind?' aria-current="true"':''}>${s.label}</a>`).join('')}</div>
         <label class="doc-picker"><select aria-label="选择版本或文档">${list(enhanced?index.filter(s=>s.type===doc.kind):index)}</select>${icon('chevron-down')}</label>
-        <div class="doc-meta">${zip}<small>${note}${enhanced?'包含文字资料、填写页和测量单。':'下载包仅含本项目的文字资料。'}</small></div>
+        <div class="doc-meta">${zip}<small>${note}${enhanced?'含实拍对照、离线报告、填写页和测量单。':'下载包仅含本项目的文字资料。'}</small></div>
       </section>
       <article class="doc-sheet">
         <div class="doc-tools">
@@ -202,7 +203,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
         <h2>${esc(doc.title)}</h2>
         <p class="doc-note">${esc(doc.note)}</p>
         ${work.standalone?'':`<a class="doc-back" href="#work/${work.id}">${icon('box')}查看作品 · ${esc(work.label)} ${icon('arrow-up-right')}</a>`}
-        ${doc.id==='hoyo-report'?'<figure class="hoyo-proof"><div role="group" aria-label="在同一位置对照字牌"><button data-cut="20" aria-pressed="false">v2.0 原描摹</button><button data-cut="21" aria-pressed="false">v2.1 分笔</button><button data-cut="22" aria-pressed="true">v2.2 精修</button></div><img src="./records/hoyo-backshell/cut22.png" alt="v2.2 房河妖刻字网格近景" width="1400" height="700"><figcaption aria-live="polite">同机位网格剖面渲染。顶点收低，女旁靠近夭，字槽仍然分开。</figcaption></figure>':''}
+        ${doc.id==='hoyo-report'?'<figure class="hoyo-proof" aria-label="实拍与模型滑动对照"></figure>':''}
         ${outline}
         <div class="doc-content" aria-busy="true">正在读取文档…</div>
         <div class="doc-end"><span>${esc(g.short)}　/　${type}</span><button id="docTop">${icon('arrow-up')}回到顶部</button></div>
@@ -213,16 +214,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   bindHeader();draw();
   const find=q=>root.querySelector(q);
   const proof=find('.hoyo-proof');
-  if(proof){
-    const captions={'20':'最初沿原件描摹。部分笔画在交接处粘连。','21':'先拆开笔画。房的顶点偏高，妖的两侧留白偏大。','22':'顶点收低，女旁靠近夭，字槽仍然分开。'};
-    const controls=[...proof.querySelectorAll('button')],img=proof.querySelector('img');
-    for(const btn of controls)btn.onclick=()=>{
-      const k=btn.dataset.cut;
-      controls.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
-      img.src='./records/hoyo-backshell/cut'+k+'.png';img.alt=btn.textContent+' 房河妖刻字网格近景';
-      proof.querySelector('figcaption').textContent='同机位网格剖面渲染。'+captions[k]
-    }
-  }
+  if(proof)installPlateCompare(proof,'./records/hoyo-backshell/plate/');
   const scroller=find('.doc-projects'),selected=scroller.querySelector('[aria-current]');
   scroller.scrollLeft=selected.offsetLeft-(scroller.clientWidth-selected.clientWidth)/2;
   if(enhanced){

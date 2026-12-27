@@ -177,10 +177,10 @@ export const projects = [
         "kind": "report",
         "title": "河妖后壳工作报告 · 从实拍到试印",
         "source": "v2.2 复核",
-        "note": "点击下方版本切换同机位近景。数字几何已验证，实物试装待完成。",
+        "note": "左侧是手机实拍，右侧是模型。拖动分界线，切换版本或点单字放大。",
         "file": "records/hoyo-backshell/hoyo-report.txt",
         "name": "河妖后壳_河妖后壳工作报告 · 从实拍到试印.txt",
-        "chars": 3474
+        "chars": 3644
       },
       {
         "id": "run-hoyo-backshell-v10",
