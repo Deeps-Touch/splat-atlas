@@ -1,5 +1,5 @@
 import {installPlateCompare} from './plate.js?v=57';
-import {projects} from './records/index.js?v=58';
+import {projects} from './records/index.js?v=60';
 
 const groups=[
   ['prompt','版本提示词','file-text'],
@@ -28,12 +28,12 @@ function lookup(id){
   return {project,work,doc:project.docs.find(d=>d.id===work.prompt)};
 }
 const page=(work,doc)=>'#docs/'+encodeURIComponent(work.id)+(doc&&doc.id!==work.prompt?'?doc='+encodeURIComponent(doc.id):'');
-const projectPage=p=>master(p)?page(p.works.find(w=>w.id==='hoyo-backshell-v23')||firstWork(p),master(p)):page(firstWork(p));
+const projectPage=p=>master(p)?page(p.works.find(w=>w.id==='hoyo-backshell-v26')||firstWork(p),master(p)):page(firstWork(p));
 export function filesFor(item,{icon,esc}){
   const info=lookup(item.id);
   if(!info?.doc)return null;
   const {project,work,doc}=info;
-  const current=['hoyo-backshell-v22','hoyo-backshell-v23'].includes(item.id);
+  const current=['hoyo-backshell-v22','hoyo-backshell-v23','hoyo-backshell-v24','hoyo-backshell-v25','hoyo-backshell-v26'].includes(item.id);
   const label=current?'工作报告与工程资料':project.docs.some(d=>d.kind==='chat')?'工程对话与历史资料':'版本提示词与制作记录';
   const more='<a class="record-more" href="'+page(work,current?project.docs.find(d=>d.id==='hoyo-report'):undefined)+'">'+icon('book-open')+'<span>'+label+'</span></a>';
   const direct='<a class="record-download" href="'+esc(doc.file)+'" download="'+esc(doc.name)+'">'+icon('file-down')+'<span>本版提示词 · TXT</span></a>';
@@ -157,8 +157,8 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   const {project:g}=info;
   const param=new URLSearchParams(args).get('doc');
   const enhanced=shell(g),doc=g.docs.find(d=>d.id===param)||info.doc||g.docs[0];
-  const latest=g.works.find(w=>w.id==='hoyo-backshell-v23');
-  const work=(doc.id==='hoyo-report'&&latest)||g.works.find(w=>w.prompt===doc.id)||(doc===master(g)&&id==='project-'+g.id&&g.works.find(w=>w.id==='hoyo-backshell-v23'))||info.work;
+  const latest=g.works.find(w=>w.id==='hoyo-backshell-v26');
+  const work=(doc.id==='hoyo-report'&&latest)||g.works.find(w=>w.prompt===doc.id)||(doc===master(g)&&id==='project-'+g.id&&g.works.find(w=>w.id==='hoyo-backshell-v26'))||info.work;
   const href=d=>d.id==='hoyo-report'&&latest?page(latest,d):d===master(g)?projectPage(g):page(g.works.find(w=>w.prompt===d.id)||work,d);
   const kindsHere=kinds(g);
   const more=[...new Set(g.docs.map(d=>d.kind))].filter(k=>!kindsHere.some(([t])=>k===t));
@@ -166,7 +166,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   const version=d=>g.works.find(w=>w.prompt===d.id)?.label||d.title;
   const current=d=>d===doc?' aria-current="page"':'';
   const thumb=group=>items.find(i=>i.id===group.works[0]?.id)?.cover;
-  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=58':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
+  const zip='<a class="doc-zip" href="'+esc(g.zip)+(enhanced?'?v=60':'')+'" download="'+esc(g.short)+'_工程资料.zip">'+icon('archive')+'项目打包 · ZIP</a>';
   const type=category(g,doc.kind);
   const note=g.docs.some(d=>d.kind==='chat')?'对话仅收录与本工程相关的公开摘录。':'未找到可核实的工程对话。';
   const list=rows=>rows.map(s=>`<optgroup label="${s.label}">${s.rows.map(d=>`<option value="${href(d)}" ${d===doc?'selected':''}>${esc(version(d))}</option>`).join('')}</optgroup>`).join('');

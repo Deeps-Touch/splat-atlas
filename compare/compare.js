@@ -1,14 +1,14 @@
-import {lighting} from '../lighting.js?v=58';
-import {mount} from '../scene.js?v=58';
+import {lighting} from '../lighting.js?v=60';
+import {mount} from '../scene.js?v=60';
 import {loadMesh} from '../print/geometry.js';
 import {heat,palette} from './heat.js';
 import {Vector3} from 'three';
 
 const $=id=>document.getElementById(id), all=q=>[...document.querySelectorAll(q)];
 const params=new URLSearchParams(location.search), prefix='hoyo-backshell-';
-const pieces={v12:'v1-back',v14:'v1-light',v16:'v2-back',v17:'v2-light',v18:'v2-balance',v20:'v3-back',v21:'v4-back',v22:'v5-back',v23:'v5-back'};
-const wall={v12:'3.50',v14:'3.15',v16:'3.50',v17:'3.15',v18:'3.30',v20:'3.50',v21:'3.50',v22:'3.50',v23:'3.50'};
-const short={v10:'实拍',v11:'装配',v12:'原厚',v13:'试条',v14:'轻量',v15:'十二组',v16:'★ 原厚',v17:'轻量',v18:'均衡',v19:'装配',v20:'凹刻',v21:'笔画精修',v22:'★ 字形精修',v23:'裸壳'};
+const pieces={v12:'v1-back',v14:'v1-light',v16:'v2-back',v17:'v2-light',v18:'v2-balance',v20:'v3-back',v21:'v4-back',v22:'v5-back',v23:'v5-back',v24:'v6-back',v25:'v7-back',v26:'v8-back'};
+const wall={v12:'3.50',v14:'3.15',v16:'3.50',v17:'3.15',v18:'3.30',v20:'3.50',v21:'3.50',v22:'3.50',v23:'3.50',v24:'2.00',v25:'2.38',v26:'2.14'};
+const short={v10:'实拍',v11:'装配',v12:'原厚',v13:'试条',v14:'轻量',v15:'十二组',v16:'★ 原厚',v17:'轻量',v18:'均衡',v19:'装配',v20:'凹刻',v21:'笔画精修',v22:'★ 字形精修',v23:'裸壳',v24:'超轻版',v25:'锋翼',v26:'锋翼R'};
 const fmt=k=>k.slice(0,2)+'.'+k[2], num=(v,n=2)=>v.toFixed(n), signed=v=>v===0?'0.00':(v>0?'+':'−')+(Math.abs(v)<.0005?'<0.001':num(Math.abs(v),Math.abs(v)<.01?3:2));
 const pressed=(el,state)=>el.setAttribute('aria-pressed',String(state));
 const presets=[
@@ -127,7 +127,7 @@ function detail(side,k){
  (k==='v16'?'<span class="pill">★ 首选试制</span>':k===(library.v22?'v22':'v21')?'<span class="pill">★ 首选还原</span>':'')+'<a href="../#work/'+item.id+'">单独看 ↗</a></div><p></p>';
  el.querySelector('.tag+span').textContent=item.variant;
  el.querySelector('p').textContent=item.description.replace(/^★ 首选(?:试制|还原)。/,'');
- if(spec)el.insertAdjacentHTML('beforeend','<div class="metrics">'+metric('净体积',num(spec.cm3)+' cm³')+metric('面板设计薄区',wall[k]+' mm')+'</div><p>外包尺寸 '+spec.size.map(v=>num(v,1)).join(' × ')+' mm</p>')
+ if(spec)el.insertAdjacentHTML('beforeend','<div class="metrics">'+metric('净体积',num(spec.cm3)+' cm³')+ (wall[k]?metric('面板设计薄区',wall[k]+' mm'):metric('三角面数',spec.faces.toLocaleString('zh-CN')))+'</div><p>外包尺寸 '+spec.size.map(v=>num(v,1)).join(' × ')+' mm</p>')
 }
 function explain(){
  const {a,b,mode}=state,sa=parts[pieces[a]],sb=parts[pieces[b]],stat=maps[mapKey()];
@@ -136,10 +136,16 @@ function explain(){
  let info='';
  if(sa&&sb){
   const amount=sb.cm3-sa.cm3, pc=100*amount/sa.cm3;
-  info='<div class="row">B 相对 A 的变化</div><div class="metrics">'+metric('净体积',signed(amount)+' cm³')+metric('体积比例',signed(pc)+'%')+metric('设计薄区',signed(+wall[b]-wall[a])+' mm')+'</div>';
+  info='<div class="row">B 相对 A 的变化</div><div class="metrics">'+metric('净体积',signed(amount)+' cm³')+metric('体积比例',signed(pc)+'%')+ (wall[a]&&wall[b]?metric('设计薄区',signed(+wall[b]-wall[a])+' mm'):stat?metric('最大表面距离',num(stat.max,3)+' mm'):'')+'</div>';
   const change=pieces[a].slice(0,2)!==pieces[b].slice(0,2);
   if(fittingsPair()){
    info+='<p>v2.2 显示两侧金属锁扣，v2.3 展示拆下锁扣后的四个安装槽。两版使用同一份打印裸壳。选「锁座」后并排或滑动查看，当前组合不计算重复热图。</p>'
+  }else if([a,b].some(k=>k==='v24'||k==='v25'||k==='v26')){
+   if([a,b].includes('v24'))info+='<p>v2.4 保留 69 个通风孔，放大其中 67 孔。薄区设计为 2.00 mm，筋条区为 3.60 mm，锁座与字牌等局部保留原厚。切换「内腔」检查孔边和过渡面。</p>';
+   if([a,b].includes('v25'))info+='<p>v2.5 改为 44 个槽形通风孔，另有 4 个装配槽。面板设计 2.38 mm，主筋 4.25 mm。选「外壁」观察开槽，再切到「内腔」检查主筋。</p>';
+   if([a,b].includes('v26'))info+='<p>锋翼R 设有 74 个通风孔。面板设计厚度 2.14 mm。主筋设计厚度 5.40 mm。切换「内腔」比较筋条与开孔。请以实物试验评估承载和扣合。</p>';
+   info+='<p>热图测量 B 壳各顶点到 A 壳表面的距离。孔洞、边缘等处在交换方向后可能有很大差异。体积变化不能直接换算成承载能力。</p>';
+   if([a,b].includes('v23'))info+='<p>v2.3 使用 v2.2 的同一份打印裸壳，五金不计入比较。</p>';
   }else if([a,b].includes('v23')){
    info+='<p>v2.3 是 v2.2 的无五金展示版。差异热图沿用同一份裸壳网格，金属件不计入体积或表面距离。可选「字牌」查看刻槽，或选「锁座」观察安装孔。</p>'
   }else if([a,b].includes('v22')){
@@ -183,7 +189,7 @@ function render(){
  $('sync').disabled=mode!=='split';
  $('return').href='../#work/'+library[b].id;
  const part=pieces[b]||(b==='v13'?'v1-mark':+b.slice(1)>=15?'v2-back':'v1-back');
- $('print').href='../print/?series='+part.slice(0,2)+'&part='+part.slice(3);
+ $('print').href='../print/?series='+part.slice(0,2)+'&part='+part.slice(3)+(b==='v23'?'&origin=v23':'');
  $('tips').textContent=mode==='heat'?'悬停或点选读数 · 拖动旋转':mode==='wipe'?'拖动分界线 · 滚轮缩放':'拖动旋转 · 滚轮缩放 · 右键平移';
  all('button[data-mode]').forEach(btn=>{pressed(btn,btn.dataset.mode===mode);if(btn.dataset.mode==='heat'){btn.disabled=!stat;btn.title=stat?'查看 B 到 A 的表面距离':fittingsPair()?'同一份打印网格，五金仅作展示':'请选择两个可打印裸壳'}})
  all('[data-pair]').forEach(btn=>pressed(btn,btn.dataset.pair===a.slice(1)+','+b.slice(1)));
@@ -195,7 +201,7 @@ function render(){
   if(slots[2]?.id!==key()){
    peak=null;$('peak').disabled=true;$('sample').textContent='B → A';
    const opt=Array.from($('maximum').options).find(o=>+o.value>=stat.max-.0005);
-   $('maximum').value=opt?.value||'5';scale();load(2,key())
+   $('maximum').value=opt?.value||'66';scale();load(2,key())
   }
  }else{stop(2);stage.classList.remove('focused');load(0,a);load(1,b);showHardware();booth.update()}
 }
@@ -255,13 +261,14 @@ try{
  const [catalog,specs,summary]=await Promise.all([json('../catalog.json'),json('../print/models/parts.json'),json('maps/summary.json')]);
  parts=specs;maps=summary;
  for(const item of catalog.items)if(item.id.startsWith(prefix)&&Object.hasOwn(short,item.id.slice(prefix.length)))library[item.id.slice(prefix.length)]=item;
- if(!parts['v5-back']){delete library.v22;delete library.v23}
- if(!library.v22||!library.v23)document.querySelector('[data-pair="22,23"]')?.remove();
- if(!library.v22||!parts['v4-back']||!library.v21)document.querySelector('[data-pair="21,22"]')?.remove();
- if(!parts['v4-back'])delete library.v21;
- if(!library.v21)document.querySelector('[data-pair="20,21"]')?.remove();
- if(!parts['v3-back'])delete library.v20;
- if(!library.v20)document.querySelector('[data-pair="16,20"]')?.remove();
- if(Object.keys(short).some(k=>k!=='v23'&&k!=='v22'&&k!=='v21'&&k!=='v20'&&!library[k])||!parts['v2-balance'])throw Error('模型清单尚未同步');
+ // A newer catalog can arrive before the model or map files.
+ // Keep optional versions out of the picker until the matching data exist.
+ for(const k of ['v20','v21','v22','v23','v24','v25','v26']){
+  if(!parts[pieces[k]]||!maps[mapKey('v16-'+k)]||!maps[mapKey(k+'-v16')])delete library[k]
+ }
+ for(const btn of all('[data-pair]')){
+  if(btn.dataset.pair.split(',').some(n=>!library['v'+n]))btn.remove()
+ }
+ if(Object.keys(short).some(k=>Number(k.slice(1))<20&&!library[k])||!parts['v2-balance'])throw Error('模型清单尚未同步');
  init()
 }catch(e){console.error(e);$('panel0').querySelector('output').innerHTML='未能加载版本，请稍后重试。<button>刷新</button>';$('panel0').querySelector('button').onclick=()=>location.reload()}

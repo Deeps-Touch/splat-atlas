@@ -1,5 +1,6 @@
-import {mountControls} from './mounts.js?v=56';
-import {createViewport} from './viewport.js?v=56';
+import {profiles,materialPanel,costingLines} from './materials.js?v=59';
+import {mountControls} from './mounts.js?v=59';
+import {createViewport} from './viewport.js?v=59';
 import {orient,layerZ,loadMesh} from './geometry.js';
 import {slice,draw,svg} from './slicer.js';
 import {zip} from './export.js';
@@ -9,11 +10,34 @@ const all=s=>[...document.querySelectorAll(s)], num=(x,n=2)=>Number(x.toFixed(n)
  txt=(kvs)=>kvs.map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join(''),clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
 const params=new URLSearchParams(location.search);
 const opts={
- fdm:{mats:[['PLA · 经济试样',1.24,.20,3,15],['PETG · 试配',1.27,.20,3,20],['PLA · 细节核对',1.24,.12,4,18]],printers:[['常规桌面机',[220,220,250]],['Bambu Lab A1',[256,256,256]],['Creality K2 Pro',[300,300,300]],['Creality K2 Plus',[350,350,350]],['自定义空间',[300,300,350]]]},
- resin:{mats:[['标准树脂 · 小样',1.10,.05],['韧性树脂 · 试装',1.12,.05],['高精度树脂 · 浮字',1.13,.03]],printers:[['Saturn 4 Ultra 16K',[211.68,118.37,220]],['Formlabs Form 4L',[353,196,350]],['PILOT 450',[450,450,400]],['自定义空间',[320,250,350]]]}
+ fdm:{printers:[['常规桌面机',[220,220,250]],['Bambu Lab A1',[256,256,256]],['Creality K2 Pro',[300,300,300]],['Creality K2 Plus',[350,350,350]],['自定义空间',[300,300,350]]]},
+ resin:{printers:[['Saturn 4 Ultra 16K',[211.68,118.37,220]],['Formlabs Form 4L',[353,196,350]],['PILOT 450',[450,450,400]],['自定义空间',[320,250,350]]]}
 };
 let viewer,items,part,series,spec,mesh,xyz,ext,head=59,scale=1,measuring=false,range={distance:null},active='sizing',size,rot,layerHeight=.2,N=1,mark=1,margin=3,allowed=false,box=false,tabSlice=false,selection=0,worker=null,syncId=0,timer,ready=false;
 const degs=['rx','ry','rz'],axes=['px','py','pz'];
+let costing;
+const steps={sizing:'核对头围',mounts:'核对锁扣',materials:'估算用料',layers:'检查空间',out:'保存打印件'};
+const workflowKey='hoyo.workbench.interface.v1';
+function progressStep(){
+ const n=Object.keys(steps).indexOf(active)+1;
+ put('stepHint',(document.body.dataset.ux==='simple'?n+' / 5　':'')+steps[active])
+}
+function setWorkflow(mode,persist=false){
+ document.body.dataset.ux=mode;
+ for(const b of all('[data-ux]'))if(b!==document.body)b.setAttribute('aria-pressed',String(b.dataset.ux===mode));
+ progressStep();
+ if(persist)try{localStorage.setItem(workflowKey,mode)}catch{}
+ if(active==='layers')renderLayer();
+}
+function workflow(){
+ let ux='simple';
+ try{if(localStorage.getItem(workflowKey)==='pro')ux='pro'}catch{}
+ if(params.get('ui')==='pro'||params.get('ui')==='simple')ux=params.get('ui');
+ setWorkflow(ux);
+ for(const b of all('button[data-ux]'))b.onclick=()=>setWorkflow(b.dataset.ux,true);
+ for(const b of all('[data-advanced]'))b.onclick=()=>setWorkflow('pro',true);
+}
+
 function toast(s){clearTimeout(timer);put('toast',s);$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,4600)}
 function read(id,round=false){
  let e=$(id),v=Number(e.value);if(!isFinite(v)||!e.value)v=+e.min;v=clamp(v,+e.min,+e.max);if(round)v=Math.round(v);e.value=num(v,5);return v
@@ -22,7 +46,10 @@ function read(id,round=false){
 const engraved={
  v3:{label:'v2.0',pair:['v16','v20']},
  v4:{label:'v2.1',pair:['v20','v21']},
- v5:{label:'v2.2',pair:['v21','v22']}
+ v5:{label:'v2.2',pair:['v21','v22']},
+ v6:{label:'v2.4',pair:['v23','v24']},
+ v7:{label:'v2.5',pair:['v24','v25']},
+ v8:{label:'v2.6',pair:['v25','v26']}
 };
 function fromBare(){return series==='v5'&&params.get('origin')==='v23'}
 function label(){
@@ -72,7 +99,7 @@ function pendingState(v,why=''){
   viewer?.clearSeats?.();
   $('busy').hidden=false;put('busy',why);$('cross').hidden=true;
   viewer?.setCut(null);put('warning',why);
-  $('summary').replaceChildren();$('fitData').replaceChildren();put('hardware',why);put('volume','—');
+  costing?.pending();$('summary').replaceChildren();$('fitData').replaceChildren();put('hardware',why);put('volume','—');
   cancelAnimationFrame(syncId)
  }else $('busy').hidden=true
 }
@@ -142,13 +169,13 @@ function name(){
 function finish(){viewer?.setFinish?.({enabled:$('texture').checked,color:val('pigment'),layerHeight,mode:val('mode')})}
 function info(){
  const fdm=val('mode')==='fdm';
- return {appearance:{color:val('pigment'),simulate:$('texture').checked},title:name(),part,version:label(),partName:sel('part'),assembly:geometryPlan,baseCircumferenceCm:59,targetCm:head,scale,unit:'mm',rotate:rot,rotationOrder:'X,Y,Z',origin:'XY bed centre, Z minimum',extents:ext,size,margin,clearanceOK:allowed,mode:val('mode'),material:sel('material'),printer:sel('printer'),density:+val('density'),layerHeight,layers:N,layer:mark,nozzle:fdm?+val('nozzle'):null,walls:fdm?+val('walls'):null,infill:fdm?+val('infill'):null,referenceVolumeCC:spec.cm3*scale**3,measurement:range.distance!=null?range:null,sourceSTL_SHA256:spec.stl,fitNote:'头围按原前后壳合戴59厘米换算。头围换算改变两锁座跨度、壁厚和前壳接口。孔位按各侧锁座计算，尚未实物试配。'}
+ return {workflow:document.body.dataset.ux,budget:costing.estimate(spec.cm3*scale**3),appearance:{color:val('pigment'),simulate:$('texture').checked},title:name(),part,version:label(),partName:sel('part'),assembly:geometryPlan,baseCircumferenceCm:59,targetCm:head,scale,unit:'mm',rotate:rot,rotationOrder:'X,Y,Z',origin:'XY bed centre, Z minimum',extents:ext,size,margin,clearanceOK:allowed,mode:val('mode'),material:sel('material'),printer:sel('printer'),density:+val('density'),layerHeight,layers:N,layer:mark,nozzle:fdm?+val('nozzle'):null,walls:fdm?+val('walls'):null,infill:fdm?+val('infill'):null,referenceVolumeCC:spec.cm3*scale**3,measurement:range.distance!=null?range:null,sourceSTL_SHA256:spec.stl,fitNote:'头围按原前后壳合戴59厘米换算。头围换算改变两锁座跨度、壁厚和前壳接口。孔位按各侧锁座计算，尚未实物试配。'}
 }
 function tab(k){
  const changed=k!==active;
  if(changed&&k==='layers'){box=true;tabSlice=true;check('cut',true)}
  if(changed&&active==='layers'){tabSlice=false;box=false}
- active=k;for(const b of all('[data-tab]')){const on=b.dataset.tab===k;b.setAttribute('aria-selected',on);$(b.dataset.tab).hidden=!on}
+ active=k;costing.move(k);progressStep();for(const b of all('[data-tab]')){const on=b.dataset.tab===k;b.setAttribute('aria-selected',on);$(b.dataset.tab).hidden=!on}
  $('controls').scrollTop=0;if(matchMedia('(max-width:820px)').matches)window.scrollTo({top:0,behavior:'instant'});
  if(k!=='sizing')toggle(false);
  if(k!=='mounts')viewer?.clearSeats?.();
@@ -189,6 +216,7 @@ function headChange(h,strict=false){
 function updateShape(){
  if(!ready||pending)return;
  rot=degs.map(id=>read(id));ext=orient(mesh.P,scale,rot,xyz);
+ costing.geometry(xyz,mesh.I,JSON.stringify([geometryKey,scale,rot]));
  viewer?.setTransform(scale,...rot);
  put('size',line(ext,1));put('volume',(spec.cm3*scale**3).toFixed(1)+' cm³');put('headHud',num(head,4)+' cm');put('version',label()+' · 尺寸 mm');
  const g=geometryPlan,solid=!g?.enabled;
@@ -197,11 +225,12 @@ function updateShape(){
   if(!option.dataset.orig)option.dataset.orig=option.textContent;
   option.textContent=option.dataset.orig.replace('四槽',option.selected?shape:'四槽')
  }
- let pairs=[['双锁基准跨度',(218.87*scale).toFixed(2)+' mm'],['参考壁厚 / 主筋',(3.5*scale).toFixed(2)+' / '+(5.5*scale).toFixed(2)+' mm']];
+ const [panel,rib]=({v6:[2,3.6],v7:[2.38,4.25],v8:[2.14,5.4]})[series]||[3.5,5.5];
+ let pairs=[['双锁基准跨度',(218.87*scale).toFixed(2)+' mm'],['参考壁厚 / 主筋',(panel*scale).toFixed(2)+' / '+(rib*scale).toFixed(2)+' mm']];
  if(part==='light'||part==='balance')pairs.push(['面板名义薄区',((part==='balance'?3.30:3.15)*scale).toFixed(2)+' mm']);
  if(!solid)pairs.push(...assemblyRows(g));
  $('fitData').innerHTML=txt(pairs);
- put('hardware',(solid?'锁座留实，请对照原件转印孔位。':'孔位按各侧锁座独立计算。原件孔位被五金遮挡，建议先用留实条转印。')+(engraved[series]?' 字牌修正版与复核版共用试条。':' 请用同版试条。')+(Math.abs(scale-1)>1e-6?' 改头围后，两侧锁座跨度和前脸接口会变化。':''));
+ put('hardware',(solid?'锁座留实，请对照原件转印孔位。':'孔位按各侧锁座独立计算。原件孔位被五金遮挡，建议先用留实条转印。')+(engraved[series]?' 此版与复核版共用试条。':' 请用同版试条。')+(Math.abs(scale-1)>1e-6?' 改头围后，两侧锁座跨度和前脸接口会变化。':''));
  updateMachine();layers(true)
 }
 function updateMachine(){
@@ -215,9 +244,9 @@ function updateMachine(){
 }
 function summarize(){
  if(!ready||pending)return;
- const vol=spec.cm3*scale**3;
- $('summary').innerHTML=txt([['版本',label()],['零件',sel('part')],['头围',num(head,4)+' cm'],['壳体比例',num(scale*100,4)+'%'],...assemblyRows(geometryPlan),['尺寸 mm',line(ext,2)],['净体积',vol.toFixed(2)+' cm³'],['实心等效质量',(vol*Number(val('density'))).toFixed(1)+' g'],['机型',sel('printer')],['材料',sel('material')],['层高与层数',num(layerHeight,4)+' mm · '+N+' 层'],...(range.distance!=null?[['选点距离',range.distance.toFixed(2)+' mm']]:[])]);
- $('warning').classList.toggle('good',allowed&&scale===1);put('warning',(allowed?'已满足设定余量，需另核支撑。':'当前摆放超出设定空间。可导出实体换机排版，切层需先调好空间。')+(engraved[series]?'请先试印复核版试条。':'请先试印同版试条。')+'质量按净体积和密度估算，未计填充及支撑。');
+ const vol=spec.cm3*scale**3,t=costing.estimate(vol);put('densityEcho',val('density'));
+ $('summary').innerHTML=txt([['版本',label()],['零件',sel('part')],['头围',num(head,4)+' cm'],['壳体比例',num(scale*100,4)+'%'],...assemblyRows(geometryPlan),['尺寸 mm',line(ext,2)],['净体积',vol.toFixed(2)+' cm³'],['实心等效 · 单件',t.solidG.toFixed(1)+' g'],...costing.drawCost(t),['机型',sel('printer')],['材料',sel('material')],['层高与层数',num(layerHeight,4)+' mm · '+N+' 层'],...(range.distance!=null?[['选点距离',range.distance.toFixed(2)+' mm']]:[])]);
+ $('warning').classList.toggle('good',allowed&&scale===1);put('warning',(allowed?'已满足设定余量，需另核支撑。':'当前摆放超出设定空间。可导出实体换机排版，切层需先调好空间。')+(engraved[series]?'请先试印复核版试条。':'请先试印同版试条。')+'模型估重不含支撑。材料费按材料页设置试算。');
 }
 function layers(reframe=false){
  if(!ready||pending)return;
@@ -236,27 +265,30 @@ function renderLayer(){
  $('cross').hidden=!open;if(!open){viewer?.setCut(null);$('cross').classList.remove('large');return}
  syncId=requestAnimationFrame(()=>{
   let z=layerZ(mark,layerHeight,ext[2]);viewer?.setCut(z);
-  try{const result=slice(xyz,mesh.I,z);const actual=info();actual.size=size.map((v,i)=>Math.max(v,ext[i]+2));draw($('canvas'),result,actual);put('area',result.area.toFixed(1)+' mm²　·　'+result.paths.length+' 条轮廓'+(result.open?'　有开线':''))}
+  try{const result=slice(xyz,mesh.I,z);const actual=info();actual.size=size.map((v,i)=>Math.max(v,ext[i]+2));if(actual.mode==='fdm')actual.nozzle=actual.budget.lineMM;draw($('canvas'),result,actual);put('area',result.area.toFixed(1)+' mm²　·　'+result.paths.length+' 条轮廓'+(result.open?'　有开线':''))}
   catch(err){put('area','截面不可用，请重选层号');console.error(err)}
  })
 }
 function printers(){
  const m=opts[val('mode')];
- $('material').innerHTML=m.mats.map((r,i)=>'<option value="'+i+'">'+r[0]+'</option>').join('');
+ $('material').innerHTML=profiles[val('mode')].map((r,i)=>'<option value="'+i+'">'+r.name+'</option>').join('');
  $('printer').innerHTML=m.printers.map((r,i)=>'<option value="'+i+'">'+r[0]+'</option>').join('');
  set('printer',val('mode')==='fdm'?1:0);$('resin').hidden=val('mode')==='fdm';$('fdm').hidden=!$('resin').hidden;machine();material()
 }
 function machine(){const a=opts[val('mode')].printers[+val('printer')][1];axes.forEach((id,i)=>set(id,a[i]));updateMachine();renderLayer()}
-function material(){const a=opts[val('mode')].mats[+val('material')];set('density',a[1]);set('lh',a[2]);if(a.length>3){set('walls',a[3]);set('infill',a[4])}layers(true)}
+function material(resetCost=true){costing.select(resetCost);layers(true)}
 async function changePart(){
  resetJobs();geometryPlan=null;geometryKey='';pendingState(true,'正在切换零件…');
  const id=++selection;ready=false;series=val('series');
  const requested=val('part');
+ const design=series==='v6'?'超轻版':series==='v7'?'锋翼':series==='v8'?'锋翼R':'原厚裸壳';
+ const optBack=$('part').querySelector('option[value="back"]');
+ optBack.dataset.orig=optBack.textContent=design+' · 四槽';
  for(const opt of $('part').options)opt.hidden=opt.disabled=!items[series+'-'+opt.value];
  if(!items[series+'-'+requested]){
   set('part','back');
   if(engraved[series]){
-   if(id>1||params.has('part'))toast('字牌修正版采用原厚壳，可在装配孔页设置孔型')
+   if(id>1||params.has('part'))toast('已选择'+design+'，可在装配孔页设置孔型')
   }else toast('当前版本没有均衡减薄壳，已切换至原厚四槽壳')
  }
  $('goTrial').lastChild.textContent=engraved[series]?'试印复核版留实条':'先试印留实条';
@@ -301,15 +333,21 @@ function job(op){
 }
 async function ticket(){
  if(!ready||pending)return;const q=info();
- let t=['河妖后壳　打印工单',q.title,'','零件　'+q.partName,'合戴头围参考　'+num(head,5)+' cm　/　基准 59 cm','已烘焙缩放　'+num(scale*100,5)+'%　导入请保留 100%','实际尺寸 mm　'+line(ext,3),'摆放角 X / Y / Z　'+rot.join(' / ')+'°　已应用，无需再次旋转','锁座中心参考跨度　'+(218.87*scale).toFixed(2)+' mm',...ticketSpecs(geometryPlan),'材料试算　'+q.material,'设备空间 mm　'+line(size)+'　每侧余量 '+margin+' mm',allowed?'空间检查通过，支撑另计':'警告　此机型在当前摆放与预留量下不合适','层高　'+layerHeight+' mm　合计 '+N+' 层',q.mode==='fdm'?'FDM 建议　喷嘴 '+q.nozzle+' mm　墙数 '+q.walls+'　填充 '+q.infill+'%':'树脂　请在实际机型中复核曝光、支撑、排液和后固化。','净体积　'+q.referenceVolumeCC.toFixed(2)+' cm³　无支撑、耗损与填充修正',q.measurement?'选点弦长　'+q.measurement.distance.toFixed(3)+' mm':'',q.fitNote,engraved[series]?'先印同一比例的复核版留实试条，复测后再打印字牌修正版整壳。':'先印同版留实试条，复测后再开孔及打印整壳。','样件记录　设备____  材料____  养护时长____  轴距____  孔距 A/B____  翘曲____','前脸同时贴合____  自然开合____  日期____'].join('\r\n');
+ let t=['河妖后壳　打印工单',q.title,'','零件　'+q.partName,'合戴头围参考　'+num(head,5)+' cm　/　基准 59 cm','已烘焙缩放　'+num(scale*100,5)+'%　导入请保留 100%','实际尺寸 mm　'+line(ext,3),'摆放角 X / Y / Z　'+rot.join(' / ')+'°　已应用，无需再次旋转','锁座中心参考跨度　'+(218.87*scale).toFixed(2)+' mm',...ticketSpecs(geometryPlan),'材料试算　'+q.material,...costingLines(q.budget),'设备空间 mm　'+line(size)+'　每侧余量 '+margin+' mm',allowed?'空间检查通过，支撑另计':'警告　此机型在当前摆放与预留量下不合适','层高　'+layerHeight+' mm　合计 '+N+' 层',q.mode==='fdm'?'FDM 建议　喷嘴 '+q.nozzle+' mm　墙数 '+q.walls+'　填充 '+q.infill+'%':'树脂　请在实际机型中复核曝光、支撑、排液和后固化。','净体积　'+q.referenceVolumeCC.toFixed(2)+' cm³　无支撑、耗损与填充修正',q.measurement?'选点弦长　'+q.measurement.distance.toFixed(3)+' mm':'',q.fitNote,engraved[series]?'先印同一比例的复核版留实试条，复测后再打印当前整壳。':'先印同版留实试条，复测后再开孔及打印整壳。','样件记录　设备____  材料____  养护时长____  轴距____  孔距 A/B____  翘曲____','前脸同时贴合____  自然开合____  日期____'].join('\r\n');
  save(await zip([{name:'job.txt',data:'\uFEFF'+t},{name:'settings.json',data:JSON.stringify(q,null,2)}]),q.title+'_job.zip')
 }
 async function main(){
  window.lucide?.createIcons();
  try{viewer=createViewport($('render'),{onMeasure,onError:e=>toast(e.message)})}catch(err){toast('3D 视窗需要 WebGL，仍可换算尺寸和导出。')}
- items=await(await fetch('models/parts.json?v=56')).json();
- calibration=await(await fetch('models/holes.json?v=56')).json();
+ items=await(await fetch('models/parts.json?v=59')).json();
+ calibration=await(await fetch('models/holes.json?v=59')).json();
+ costing=materialPanel({refresh:draw=>{summarize();if(draw)renderLayer()},changeMaterial:material});
+ workflow();
  fixture=mountControls(calibration,{changed:inputPlan,view:showSeat,choose:(s,p)=>{set('series',s);set('part',p);changePart()}});
+ const next=$('mounts').querySelector('[data-go="layers"]');
+ if(next){next.dataset.go='materials';next.textContent='选择材料与估算用量 →'}
+ $('mounts').insertAdjacentHTML('afterbegin','<p class="simpleOnly simpleIntro">没有量过五金时先印留实条。已有尺寸可选槽孔或圆孔，按实测调整。</p>');
+ $('mounts').insertAdjacentHTML('beforeend','<button class="simpleOnly link unlock" data-advanced>专业模式可调补偿和单侧偏移 →</button>');
  for(const key of Object.keys(engraved)){
   const option=$('series').querySelector('option[value="'+key+'"]');
   option.hidden=option.disabled=!items[key+'-back']||!calibration.blanks[calibration.sourceToBlank[key+'-back']]
@@ -325,7 +363,7 @@ async function main(){
  $('applyDistance').onclick=()=>{const t=+val('goal');if(!(range.distance>1e-5&&t>0)){toast('请先选取两个不同的点，并输入目标距离');return}let h=head*t/range.distance;headChange(h,true);if(h>=20&&h<=120){toast('已调整壳体比例，请复核锁座和前脸接口');set('goal','')}};
  for(const b of all('[data-tab],[data-go]'))b.onclick=()=>tab(b.dataset.tab||b.dataset.go);
  $('texture').onchange=finish;$('pigment').oninput=()=>{check('texture',true);finish()};
- $('mode').onchange=printers;$('printer').onchange=machine;$('material').onchange=material;
+ $('mode').onchange=printers;$('printer').onchange=machine;$('material').onchange=()=>material();
  for(const id of axes)$(id).onchange=()=>{set('printer',opts[val('mode')].printers.length-1);updateMachine();renderLayer()};
  for(const id of degs)$(id).onchange=updateShape;
  $('zero').onclick=()=>{degs.forEach(id=>set(id,0));updateShape()};$('margin').onchange=updateMachine;
@@ -346,7 +384,7 @@ async function main(){
   save(new Blob([svg(sl,info())],{type:'image/svg+xml'}),name()+'_layer_'+mark+'.svg')};
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&measuring)toggle(false)});
  printers();headChange(Number(params.get('cm'))>=20&&Number(params.get('cm'))<=120?Number(params.get('cm')):59,true);
- await changePart();if(params.get('tab')==='mounts')tab('mounts')
+ await changePart();if(Object.hasOwn(steps,params.get('tab')))tab(params.get('tab'))
 }
 main().catch(e=>{console.error(e);put('busy','工作台加载失败，请刷新检查网络。')});
 

@@ -1909,6 +1909,525 @@
       ]
     },
     {
+      "id": "hoyo-backshell-v24",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v2.4 超轻版",
+      "short": "超轻版",
+      "series": "轻量设计 · 无五金",
+      "type": "model",
+      "pair": "hoyo-backshell-v23",
+      "description": "面板减至 2.0 mm，保留原三角孔布局，放大其中 67 孔。锁座、接边、顶部舌片与凹刻字牌保留。四槽版净体积 377.97 cm³，较 v2.3 减少 34.2%。 属于设计改型。接口延用原版，强度与扣合仍须试印验证。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            -0.368,
+            0.171,
+            0.572
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0.000276,
+            -0.0265,
+            0.0435
+          ],
+          "target": [
+            0.000276,
+            -0.134848,
+            0.021662
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        },
+        {
+          "name": "凸台",
+          "eye": [
+            0.009,
+            -0.028,
+            0.061
+          ],
+          "target": [
+            0,
+            0.132,
+            0.016
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v24/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v24/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v24/main.glb",
+      "srcBytes": 12955516,
+      "sun": 1.28,
+      "light": 2.68,
+      "preview": "media/hoyo-backshell-v24/small.mp4",
+      "previewBytes": 8234919,
+      "previewHD": "media/hoyo-backshell-v24/preview.mp4",
+      "previewHDBytes": 26221842,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-air-refined/hoyo-v24-shell.3mf",
+          "file": "hoyo-v24-shell.3mf",
+          "label": "四槽整壳 · 3MF",
+          "bytes": 7956774
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-air-refined/hoyo-v24-shell.stl",
+          "file": "hoyo-v24-shell.stl",
+          "label": "四槽整壳 · STL",
+          "bytes": 21726384
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-air-refined/hoyo-v24-solid.stl",
+          "file": "hoyo-v24-solid.stl",
+          "label": "锁座留实 · STL",
+          "bytes": 21682884
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-air-refined/hoyo-v24-four.png",
+          "file": "hoyo-v24-four.png",
+          "label": "四视图",
+          "bytes": 2943222
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-air-refined/hoyo-v24-nine.png",
+          "file": "hoyo-v24-nine.png",
+          "label": "九视图",
+          "bytes": 6944730
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-air-refined/hoyo-v24-inside.png",
+          "file": "hoyo-v24-inside.png",
+          "label": "内侧筋位",
+          "bytes": 2967426
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-air-refined/hoyo-v24-outer.png",
+          "file": "hoyo-v24-outer.png",
+          "label": "外侧风口",
+          "bytes": 2757452
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-air-refined/hoyo-v24-orbit-1440p60.mp4",
+          "file": "hoyo-v24-orbit-1440p60.mp4",
+          "label": "环绕与细节 · 1440p60",
+          "bytes": 346741551
+        }
+      ]
+    },
+    {
+      "id": "hoyo-backshell-v25",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v2.5 锋翼",
+      "short": "锋翼",
+      "series": "轻量设计 · 无五金",
+      "type": "model",
+      "pair": "hoyo-backshell-v23",
+      "description": "44 道后掠风口围绕中脊左右展开，内壁弧形横筋连接纵向筋。面板 2.38 mm，主筋 4.25 mm。四槽版净体积 443.22 cm³，较 v2.3 减少 22.8%。 属于设计改型。接口延用原版，强度与扣合仍须试印验证。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            -0.368,
+            0.171,
+            0.572
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0.000276,
+            -0.0265,
+            0.0435
+          ],
+          "target": [
+            0.000276,
+            -0.134848,
+            0.021662
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        },
+        {
+          "name": "凸台",
+          "eye": [
+            0.009,
+            -0.028,
+            0.061
+          ],
+          "target": [
+            0,
+            0.132,
+            0.016
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v25/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v25/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v25/main.glb",
+      "srcBytes": 14868252,
+      "sun": 1.28,
+      "light": 2.68,
+      "preview": "media/hoyo-backshell-v25/small.mp4",
+      "previewBytes": 8162855,
+      "previewHD": "media/hoyo-backshell-v25/preview.mp4",
+      "previewHDBytes": 26038315,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-refined/hoyo-v25-shell.3mf",
+          "file": "hoyo-v25-shell.3mf",
+          "label": "四槽整壳 · 3MF",
+          "bytes": 8881689
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-refined/hoyo-v25-shell.stl",
+          "file": "hoyo-v25-shell.stl",
+          "label": "四槽整壳 · STL",
+          "bytes": 24322784
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-refined/hoyo-v25-solid.stl",
+          "file": "hoyo-v25-solid.stl",
+          "label": "锁座留实 · STL",
+          "bytes": 24276884
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-refined/hoyo-v25-four.png",
+          "file": "hoyo-v25-four.png",
+          "label": "四视图",
+          "bytes": 2876073
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-refined/hoyo-v25-nine.png",
+          "file": "hoyo-v25-nine.png",
+          "label": "九视图",
+          "bytes": 6798924
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-refined/hoyo-v25-inside.png",
+          "file": "hoyo-v25-inside.png",
+          "label": "内侧筋位",
+          "bytes": 3007791
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-refined/hoyo-v25-outer.png",
+          "file": "hoyo-v25-outer.png",
+          "label": "外侧风口",
+          "bytes": 2800829
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-refined/hoyo-v25-orbit-1440p60.mp4",
+          "file": "hoyo-v25-orbit-1440p60.mp4",
+          "label": "环绕与细节 · 1440p60",
+          "bytes": 374904051
+        }
+      ]
+    },
+    {
+      "id": "hoyo-backshell-v26",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v2.6 锋翼R",
+      "short": "锋翼R",
+      "series": "轻量设计 · 无五金",
+      "type": "model",
+      "pair": "hoyo-backshell-v25",
+      "description": "74 个分段风口，薄区 2.14 mm，主筋 5.40 mm。短孔间增加桥接，内侧弧筋相交。四槽版比原厚壳少用约 13.6% 的实体体积。简化计算显示变形小于 v2.5，实物刚度与耐久性待试印。",
+      "date": "2026-12-28",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            -0.368,
+            0.171,
+            0.572
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0.000276,
+            -0.0265,
+            0.0435
+          ],
+          "target": [
+            0.000276,
+            -0.134848,
+            0.021662
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        },
+        {
+          "name": "凸台",
+          "eye": [
+            0.009,
+            -0.028,
+            0.061
+          ],
+          "target": [
+            0,
+            0.132,
+            0.016
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "media/hoyo-backshell-v26/cover.webp",
+      "thumbnail": "media/hoyo-backshell-v26/thumb.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://github.com/Deeps-Touch/1227-hoyo-saki-backshell",
+      "src": "media/hoyo-backshell-v26/main.glb",
+      "srcBytes": 33572956,
+      "sun": 1.28,
+      "light": 2.68,
+      "preview": "media/hoyo-backshell-v26/small.mp4",
+      "previewBytes": 8185528,
+      "previewHD": "media/hoyo-backshell-v26/preview.mp4",
+      "previewHDBytes": 26247823,
+      "fabrication": [
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-r-refined/hoyo-v26-shell.3mf",
+          "file": "hoyo-v26-shell.3mf",
+          "label": "四槽整壳 · 3MF",
+          "bytes": 19044382
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-r-refined/hoyo-v26-shell.stl",
+          "file": "hoyo-v26-shell.stl",
+          "label": "四槽整壳 · STL",
+          "bytes": 52716484
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-r-refined/hoyo-v26-solid.stl",
+          "file": "hoyo-v26-solid.stl",
+          "label": "锁座留实 · STL",
+          "bytes": 52675584
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-r-refined/hoyo-v26-four.png",
+          "file": "hoyo-v26-four.png",
+          "label": "四视图",
+          "bytes": 3296818
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-r-refined/hoyo-v26-nine.png",
+          "file": "hoyo-v26-nine.png",
+          "label": "九视图",
+          "bytes": 7664724
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-r-refined/hoyo-v26-inside.png",
+          "file": "hoyo-v26-inside.png",
+          "label": "内侧筋位",
+          "bytes": 3152211
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-r-refined/hoyo-v26-outer.png",
+          "file": "hoyo-v26-outer.png",
+          "label": "外侧风口",
+          "bytes": 2788754
+        },
+        {
+          "href": "https://github.com/Deeps-Touch/splat-atlas/releases/download/hoyo-backshell-1227-wing-r-refined/hoyo-v26-orbit-1440p60.mp4",
+          "file": "hoyo-v26-orbit-1440p60.mp4",
+          "label": "环绕与细节 · 1440p60",
+          "bytes": 398928492
+        }
+      ]
+    },
+    {
       "id": "manshanyao-v10",
       "title": "缦山谣 · 环绕与露台漫游",
       "variant": "v1.0",

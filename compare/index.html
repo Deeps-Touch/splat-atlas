@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#f7f7f3"><link rel="icon" href="../mark.svg">
 <link rel="stylesheet" href="compare.css?v=50">
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/postprocessing/Pass.js":"../vendor/Pass.js"}}</script>
-<script defer src="../vendor/lucide.min.js"></script><script type="module" src="compare.js?v=58"></script></head>
+<script defer src="../vendor/lucide.min.js"></script><script type="module" src="compare.js?v=60"></script></head>
 <body><header><a id="return" href="../#gallery"><i data-lucide="arrow-left"></i><img src="../mark.svg" alt=""><strong>浮光图册</strong></a><span class="sep">/</span><h1>版本对比</h1><span id="project"></span>
 <div class="spacer"></div><button id="share" title="复制当前对比链接"><i data-lucide="link"></i><span>分享</span></button><a id="print" class="primary" href="../print/"><i data-lucide="printer"></i><span>打印工作台</span></a></header>
 <main>
@@ -29,13 +29,13 @@
  <div id="curtain" role="slider" aria-label="左右拖动查看重合处" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0"><span><i data-lucide="chevrons-left-right"></i></span></div>
  <div id="thermo"><div><b>表面距离</b><strong id="sample">B → A</strong></div>
   <div id="spectrum"></div><div class="nums" id="marks"></div>
-  <div class="toolsRow"><label>量程 <select id="maximum" aria-label="热图量程"><option value=".25">0.25 mm</option><option value=".5">0.5 mm</option><option value="1">1 mm</option><option value="2">2 mm</option><option value="3.5">3.5 mm</option><option value="5">5 mm</option></select></label><button id="peak">定位最大值</button></div></div>
+  <div class="toolsRow"><label>量程 <select id="maximum" aria-label="热图量程"><option value=".25">0.25 mm</option><option value=".5">0.5 mm</option><option value="1">1 mm</option><option value="2">2 mm</option><option value="3.5">3.5 mm</option><option value="5">5 mm</option><option value="8">8 mm</option><option value="16">16 mm</option><option value="32">32 mm</option><option value="66">66 mm</option></select></label><button id="peak">定位最大值</button></div></div>
  <div id="tips">拖动旋转 · 滚轮缩放 · 右键平移</div>
  <div class="viewTools"><button title="缩小" aria-label="缩小" id="minus"><i data-lucide="minus"></i></button><button title="放大" aria-label="放大" id="plus"><i data-lucide="plus"></i></button><button id="spin" title="自动旋转" aria-label="自动旋转" aria-pressed="false"><i data-lucide="rotate-3d"></i></button><button id="home" title="回到初始视角" aria-label="回到初始视角"><i data-lucide="scan"></i></button></div>
  <div id="presets"></div>
 </section>
 <div class="quick" id="quick"><span>常用对比</span>
- <button data-pair="22,23">装扣与裸壳</button><button data-pair="21,22">v2.2 字形精修</button><button data-pair="12,16">首版与复核</button><button data-pair="20,21">笔画与凸台</button><button data-pair="16,20">初版凹刻</button><button data-pair="16,18">原厚与均衡</button><button data-pair="18,17">两版减薄</button><button data-pair="11,19">装扣效果</button><button data-pair="10,15">两版实拍重建</button><button data-pair="15,19">实拍与装配</button>
+ <button data-pair="25,26">锋翼与锋翼R</button><button data-pair="23,26">裸壳与锋翼R</button><button data-pair="23,24">裸壳与超轻</button><button data-pair="23,25">裸壳与锋翼</button><button data-pair="24,25">超轻与锋翼</button><button data-pair="22,23">装扣与裸壳</button><button data-pair="21,22">v2.2 字形精修</button><button data-pair="12,16">首版与复核</button><button data-pair="20,21">笔画与凸台</button><button data-pair="16,20">初版凹刻</button><button data-pair="16,18">原厚与均衡</button><button data-pair="18,17">两版减薄</button><button data-pair="11,19">装扣效果</button><button data-pair="10,15">两版实拍重建</button><button data-pair="15,19">实拍与装配</button>
 </div>
 <div id="heatInfo" hidden></div>
 <section class="analysis">

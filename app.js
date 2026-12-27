@@ -1,5 +1,6 @@
+import {createProjects,sortOptions,showEditions} from './projects.js?v=60';
 import {lighting} from './lighting.js?v=58';
-import {filesFor,renderArchive} from './docs.js?v=58';
+import {filesFor,renderArchive} from './docs.js?v=60';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
@@ -13,6 +14,7 @@ const num=count=>String(count).padStart(2,'0');
 const isLocated=item=>Array.isArray(item.location)&&item.location.length===2&&item.location.every(Number.isFinite)&&Math.abs(item.location[0])<=90&&Math.abs(item.location[1])<=180;
 const safeURL=value=>{try{const url=new URL(value,location.href);return ['https:','http:'].includes(url.protocol)?url.href:''}catch{return ''}};
 let items=[],published=[],localFiles=null,urls=new Map(),layout='grid',query='',kind='',cleanup=()=>{},toastTimer,previous='#gallery';
+let projectOrder='time-desc',projectSource,projectIndex;
 let year='',featured=0,mapState=null,libraryScroll=0;
 const fullTitle=item=>[item.title,item.variant].filter(Boolean).join(' · ');
 const stamp=item=>[item.date?.replaceAll('-','.'),item.time].filter(Boolean).join(' ');
@@ -63,44 +65,45 @@ async function share(item,live){
   try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:item.title+' · 浮光图册',url});else{await navigator.clipboard.writeText(url);notify('作品链接已复制')}}catch(error){if(error.name!=='AbortError')window.prompt('复制作品链接',url)}
 }
 function picture(item,path=item.thumbnail||item.cover){return media(path)?`<img loading="lazy" src="${esc(media(path))}" alt="${esc(item.title)}">`:`<span class="placeholder">${icon(glyphs[item.type])}</span>`}
-function filtered(){return items.filter(item=>(!kind||item.type===kind)&&(!year||item.date?.startsWith(year))&&[fullTitle(item),item.series,item.date,item.time,item.description,item.place,item.filename].join(' ').toLowerCase().includes(query.toLowerCase().trim()))}
+function filtered(){return items.filter(item=>(!kind||item.type===kind)&&(!year||item.date?.startsWith(year))&&projects().match(item,query))}
 function filters(){
   const opts=[...new Set(items.map(item=>item.type))].map(type=>`<option ${kind===type?'selected':''} value="${type}">${labels[type]}</option>`).join('');
   const years=[...new Set(items.map(item=>item.date?.slice(0,4)).filter(Boolean))].sort().reverse().map(value=>`<option ${year===value?'selected':''}>${esc(value)}</option>`).join('');
-  return `<div class="filters"><label>${icon('search')}<input id="search" type="search" placeholder="搜索作品、地点或文件名" value="${esc(query)}" aria-label="搜索作品"></label><select id="kind" aria-label="作品类型"><option value="">全部类型</option>${opts}</select><select id="year" aria-label="拍摄年份"><option value="">全部年份</option>${years}</select></div>`
+  return `<div class="filters"><label>${icon('search')}<input id="search" type="search" placeholder="搜索项目、版本或地点" value="${esc(query)}" aria-label="搜索作品"></label><select id="kind" aria-label="作品类型"><option value="">全部类型</option>${opts}</select><select id="year" aria-label="拍摄年份"><option value="">全部年份</option>${years}</select></div>`
 }
 function bindFilters(render){el('search').oninput=event=>{query=event.target.value;render()};el('kind').onchange=event=>{kind=event.target.value;render()};el('year').onchange=event=>{year=event.target.value;render()}}
-// Collapse this series after filtering. Every version keeps its direct link.
-const isShell=item=>/^hoyo-backshell-v[0-9]+$/.test(item.id);
-function projectCards(rows){
-  const same=rows.filter(isShell);
-  if(same.length<2)return rows;
-  const version=query.trim().match(/\bv(\d+)\.(\d+)\b/i);
-  const match=version&&same.find(item=>item.id==='hoyo-backshell-v'+version[1]+version[2]);
-  if(match)return rows.filter(entry=>!isShell(entry)||entry===match);
-  const latest=same.reduce((a,b)=>Number(a.id.split('-v').pop())>=Number(b.id.split('-v').pop())?a:b);
-  return rows.flatMap(entry=>!isShell(entry)?[entry]:entry===same[0]?[latest]:[]);
+// Group after type/year/search filtering. Selecting an older version in a
+// category never changes the gallery's unfiltered latest-version choice.
+function projects(){
+  if(projectSource!==items){projectIndex=createProjects(items);projectSource=items}
+  return projectIndex
 }
+function projectCards(rows,focus){return projects().collapse(rows,projectOrder,focus)}
 function card(item){
-  const versions=isShell(item)?items.filter(isShell).length:0;
-  const grouped=versions>1;
-  const note=grouped?item.variant.split(' ')[0]+'　·　'+versions+' 个版本　·　'+stamp(item):stamp(item)||item.series;
-  return `<a class="card" href="${link(item)}"><div class="thumb">${picture(item)}${item.preview?`<video ${item.id==='guitar-699'?'data-portrait':''} muted loop playsinline preload="none" data-src="${esc(media(item.preview))}"></video>`:''}<span class="badge">${icon(glyphs[item.type])}${item.type==='splat'?'3DGS':labels[item.type]}</span>${item.place?`<span class="pinLabel">${icon('map-pin')}${esc(item.place)}</span>`:''}</div><div class="caption"><div><h3>${item.recommended?'<span class="trialStar" title="'+esc(item.recommended)+'">★</span> ':''}${esc(grouped?item.title:fullTitle(item))}</h3><small>${esc(note)}</small></div>${icon('arrow-up-right')}</div></a>`
+  const p=projects(),versions=p.members(item),grouped=versions.length>1;
+  const title=grouped?item.title:fullTitle(item);
+  const note=[grouped?item.variant||item.series:null,stamp(item)||item.series].filter(Boolean).join(' · ');
+  const action=grouped?'<button class="editionOpen" data-history="'+esc(item.id)+'" aria-haspopup="dialog" aria-label="'+esc(item.title)+' · 查看全部 '+versions.length+' 个版本">'+icon('layers')+'<span>'+versions.length+' 个版本</span></button>':'';
+  return '<article class="projectEntry"><a class="card" href="'+link(item)+'"><div class="thumb">'+picture(item)+
+   (item.preview?'<video '+(item.id==='guitar-699'?'data-portrait':'')+' muted loop playsinline preload="none" data-src="'+esc(media(item.preview))+'"></video>':'')+
+   '<span class="badge">'+icon(glyphs[item.type])+(item.type==='splat'?'3DGS':labels[item.type])+'</span>'+
+   (item.place?'<span class="pinLabel">'+icon('map-pin')+esc(item.place)+'</span>':'')+
+   '</div><div class="caption"><div><h3>'+(item.recommended?'<span class="trialStar" title="'+esc(item.recommended)+'">★</span> ':'')+esc(title)+'</h3><small>'+esc(note)+'</small></div>'+icon('arrow-up-right')+'</div></a>'+action+'</article>'
 }
 function gallery(){
-  const picks=projectCards(items.filter(item=>item.type==='splat'||item.type==='model')).slice(0,6);
+  const picks=projects().collapse(items).filter(x=>projects().members(x).some(t=>['splat','model'].includes(t.type))).slice(0,6);
   const item=picks[featured]||items[0];previous='#gallery';
   const hero=!item?'':`<section class="hero"><div class="reel">${picture(item,item.cover)}${item.preview?`<video id="film" ${item.id==='guitar-699'?'data-portrait':''} muted playsinline loop preload="metadata"  poster="${esc(media(item.cover))}" src="${esc(media(item.preview))}"></video>`:''}</div><div class="shade"></div>
     <div class="heroText"><div class="kicker"><b></b> 精选作品 <span>/</span> ${esc(item.date?.replaceAll('-','.'))}</div><h1>${esc(item.title)}</h1>
     <div class="sub">${icon(glyphs[item.type])}${labels[item.type]}<em></em>${esc(item.series||'个人作品')}${item.count?`<em></em>${Number(item.count).toLocaleString('en-US')} 点`:''}</div>
     <div class="heroActions"><a class="primary" href="${link(item)}">${item.type==='splat'||item.type==='model'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
     ${item.preview?`<div class="movie">${button('play','play','播放预览')}<span>动态预览</span><div><i id="progress"></i></div></div>`:''}</section>`;
-  root.innerHTML=header()+`<main class="wrap home">${hero}<div class="tools"><h2>${localFiles?'本地作品':'全部作品'} <sup id="number"></sup></h2>${filters()}<div class="switch">${button('grid','layout-grid','网格视图')}${button('list','list','列表视图')}</div></div><div id="cards"></div><footer><span>© Deeps-Touch</span><a href="/cutbook/3dgs/">3DGS 制作指南 ↗</a><a href="/1217-pages/">所有页面 ↗</a><span>SPLAT ATLAS</span></footer></main>`;
+  root.innerHTML=header()+`<main class="wrap home">${hero}<div class="tools"><h2>${localFiles?'本地作品':'全部作品'} <sup id="number"></sup></h2>${filters()}<label class="projectSort">${icon('arrow-down-wide-narrow')}<select aria-label="项目排序" id="projectSort">${sortOptions(projectOrder)}</select></label><div class="switch">${button('grid','layout-grid','网格视图')}${button('list','list','列表视图')}</div></div><div id="cards"></div><footer><span>© Deeps-Touch</span><a href="/cutbook/3dgs/">3DGS 制作指南 ↗</a><a href="/1217-pages/">所有页面 ↗</a><span>SPLAT ATLAS</span></footer></main>`;
   if(picks.length>1){
     document.querySelector('.hero').insertAdjacentHTML('beforeend',`<div class="filmStrip">${picks.map((entry,i)=>`<button class="${i===featured?'current':''}" data-pick="${i}" aria-label="预览${esc(fullTitle(entry))}">${picture(entry)}<span>${esc(entry.short||entry.variant||entry.title)}</span></button>`).join('')}</div>`);
     for(const btn of root.querySelectorAll('[data-pick]'))btn.onclick=()=>{featured=+btn.dataset.pick;cleanup();gallery()};
   }
-  const sections=[['','全部'],['splat','3DGS'],['model','建模'],['pano','360° 全景'],['photo','照片']].filter(([type])=>!type||items.some(i=>i.type===type));
+  const sections=[['','全部'],['splat','3DGS'],['model','建模'],['pano','360° 全景'],['photo','照片'],['video','视频'],['pano-video','360° 视频'],['link','外部视频']].filter(([type])=>!type||items.some(i=>i.type===type));
   root.querySelector('.tools').insertAdjacentHTML('afterend',`<div class="facets">${sections.map(([type,label])=>`<button data-kind="${type}">${label}<span>${projectCards(items.filter(entry=>!type||entry.type===type)).length}</span></button>`).join('')}<a href="#map">${icon('map-pinned')}地图浏览</a></div>`);
   for(const btn of root.querySelectorAll('[data-kind]'))btn.onclick=()=>{el('kind').value=btn.dataset.kind;el('kind').dispatchEvent(new Event('change'))};
   bindHeader();if(el('share'))el('share').onclick=()=>share(item);
@@ -114,11 +117,15 @@ function gallery(){
     const results=projectCards(filtered());el('number').textContent=num(results.length);el('cards').className=layout;
     for(const btn of root.querySelectorAll('[data-kind]'))btn.classList.toggle('chosen',btn.dataset.kind===kind);
     el('cards').innerHTML=results.map(card).join('')||'<p class="empty">没有匹配的作品</p>';
+    for(const b of el('cards').querySelectorAll('[data-history]'))b.onclick=()=>{
+      const target=results.find(x=>x.id===b.dataset.history);
+      if(target)showEditions(projects(),target,{root,icon,esc,link,draw,picture,stamp,labels},projectOrder.startsWith('version')?projectOrder:'version-desc')
+    };
     for(const mode of ['grid','list']){el(mode).classList.toggle('selected',layout===mode);el(mode).onclick=()=>{layout=mode;render()}}
     for(const clip of el('cards').querySelectorAll('video')){
       const parent=clip.closest('a');parent.onmouseenter=parent.onfocus=()=>{if(!clip.src)clip.src=clip.dataset.src;clip.play().catch(()=>{})};clip.onplaying=()=>clip.classList.add('visible');parent.onmouseleave=parent.onblur=()=>{clip.pause();clip.classList.remove('visible')};
     }draw();
-  };bindFilters(render);render();root.querySelectorAll(".card").forEach(card=>card.onclick=()=>{libraryScroll=scrollY});if(libraryScroll)scrollTo(0,libraryScroll);cleanup=()=>{if(video){video.ontimeupdate=video.onplay=video.onpause=null;video.pause()}for(const clip of root.querySelectorAll('.thumb video'))clip.pause()};
+  };el('projectSort').onchange=()=>{projectOrder=el('projectSort').value;render()};bindFilters(render);render();if(libraryScroll)scrollTo(0,libraryScroll);cleanup=()=>{if(video){video.ontimeupdate=video.onplay=video.onpause=null;video.pause()}for(const clip of root.querySelectorAll('.thumb video'))clip.pause()};
 }
 function viewer(item){
   const splat=item.type==='splat'||item.type==='model',immersive=splat||item.type.startsWith('pano'),hasMovie=!!media(item.preview);
@@ -129,18 +136,18 @@ function viewer(item){
   <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">打开原件链接 ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
   const archive=!localFiles&&filesFor(item,{icon,esc});
-  const printVersion=item.id==='hoyo-backshell-v23'?'13':item.id==='hoyo-backshell-v22'?'12':item.id==='hoyo-backshell-v21'?'11':item.id==='hoyo-backshell-v20'?'10':/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
+  const printVersion=item.id==='hoyo-backshell-v26'?'16':item.id==='hoyo-backshell-v25'?'15':item.id==='hoyo-backshell-v24'?'14':item.id==='hoyo-backshell-v23'?'13':item.id==='hoyo-backshell-v22'?'12':item.id==='hoyo-backshell-v21'?'11':item.id==='hoyo-backshell-v20'?'10':/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
   const printable=printVersion!==undefined;
   const printPart=printVersion==='8'?'balance':printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
-  const workshop=printable?'print/?series='+ ((+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(printVersion==='13'?'&origin=v23':''):'';
+  const workshop=printable?'print/?series='+ (printVersion==='16'?'v8':printVersion==='15'?'v7':printVersion==='14'?'v6':(+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(+printVersion>=13?'&origin=v'+(+printVersion+10):''):'';
   const printButton=printable?'<a class="workshopLink" href="'+workshop+'">'+icon('printer')+'<span>打印工作台</span></a>':'';
   if(printable){
     root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="printWorkshop" aria-label="打印工作台" title="打印工作台 · 测距、头围与切片">'+icon('printer')+'<span>打印工作台</span></button>');
     el('printWorkshop').onclick=()=>location.assign(workshop);
     if(!localFiles){
-      const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19','16,20','20,21','21,22','22,23'];
+      const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19','16,20','20,21','21,22','22,23','23,24','24,25','25,26'];
       const [va,vb]=pairMap[+printVersion].split(',');
-      const compare='compare/?a=v'+va+'&b=v'+vb+(+vb>=20&&vb!=='23'?'&view=0.000276,-0.0265,0.0435,0.000276,-0.134848,0.021662':'');
+      const compare='compare/?a=v'+va+'&b=v'+vb+(+vb>=20&&+vb<=22?'&view=0.000276,-0.0265,0.0435,0.000276,-0.134848,0.021662':'');
       root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="compareVersions" aria-label="版本对比" title="版本对比 · 并排、滑动和毫米热图">'+icon('columns-2')+'<span>版本对比</span></button>');
       el('compareVersions').onclick=()=>location.assign(compare);
     }
@@ -156,14 +163,12 @@ function viewer(item){
     el('download').onclick=()=>{el('details').hidden=true;el('saveList').hidden=!el('saveList').hidden};
     el('closeSave').onclick=()=>el('saveList').hidden=true;
   }
-  if(pair){
-    const order=['3DGS','近地建模','18.9m 全景','39.3m 全景','V1','V1r','V1.0','V1.1','V1.1.1','V1.3 建模','V4.1','V4.2','V1 建模','V2 建模'];
-    const variants=items.filter(entry=>entry.pair&&entry.title===item.title)
-      .sort((a,b)=>order.indexOf(a.variant)-order.indexOf(b.variant));
-    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${entry.recommended?'<span class="trialStar" title="'+esc(entry.recommended)+'" aria-label="'+esc(entry.recommended)+'">★</span> ':''}${esc(entry.variant)}</button>`).join('')}</div>`);
-    if(printable){
+  const variants=projects().members(item);
+  if(variants.length>1){
+    root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div class="versions">${variants.map(entry=>`<button ${entry===pair?'id="pair"':''} data-version="${esc(entry.id)}" class="${entry.id===item.id?'active':''}">${entry.recommended?'<span class="trialStar" title="'+esc(entry.recommended)+'" aria-label="'+esc(entry.recommended)+'">★</span> ':''}${esc(projects().label(entry))}</button>`).join('')}</div>`);
+    {
       const bar=root.querySelector('.versions'),active=bar.querySelector('.active');
-      bar.classList.add('shellVersions');
+      bar.classList.add(printable?'shellVersions':'projectVersions');
       if(active)bar.scrollLeft=active.offsetLeft-(bar.clientWidth-active.offsetWidth)/2;
     }
     for(const btn of root.querySelectorAll('[data-version]'))btn.onclick=()=>{
@@ -176,12 +181,12 @@ function viewer(item){
         }
         return (n+(target.offset?.[k]||0)-(item.offset?.[k]||0)).toFixed(6);
       };
-      const coords=live&&!live.walk?.active&&(!target.noPose&&!item.noPose)?[...live.camera.position.toArray(),...live.controls.target.toArray()].map(align):[];
+      const coords=live&&item.pair&&target.pair&&!live.walk?.active&&(!target.noPose&&!item.noPose)?[...live.camera.position.toArray(),...live.controls.target.toArray()].map(align):[];
       location.hash=link(target)+(live?.walk?.active&&target.walk?'?walk=1':coords.length?'?pose='+coords.join(','):'');
     };
   }
   const group=projectCards(filtered().filter(entry=>splat?['splat','model'].includes(entry.type):['photo','pano'].includes(entry.type)));
-  const pos=isShell(item)?group.findIndex(isShell):group.indexOf(item);
+  const pos=group.findIndex(entry=>projects().same(entry,item));
   if(pos>=0&&group.length>1){
     root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<a class="step prev" href="${link(group[(pos+group.length-1)%group.length])}" aria-label="上一个作品">${icon('chevron-left')}</a><a class="step next" href="${link(group[(pos+1)%group.length])}" aria-label="下一个作品">${icon('chevron-right')}</a>`);
   }
@@ -247,7 +252,7 @@ function viewer(item){
     if(media(item.cover))stage.style.backgroundImage=`linear-gradient(#0c1013aa,#0c1013aa),url("${encodeURI(media(item.cover))}")`;
     const manual=()=>el('spin')?.classList.remove('on');
     try{
-      const {mount}=await import('./scene.js?v=58');if(run!==cycle)return;
+      const {mount}=await import('./scene.js?v=60');if(run!==cycle)return;
       const settings=localFiles&&typeof item.walk==='string'?{...item,sky:item.sky?media(item.sky):null,walk:JSON.parse(await localFiles.get(item.walk).text())}:item;
       const result=await mount(stage,settings,media(lite?item.lite:item.src),(bytes,total)=>{if(signal.aborted)return;el('status').textContent=bytes===total?'正在绘制高斯点':`场景加载中 · ${(bytes/1e6).toFixed(1)} MB`;if(total)el('bar').value=bytes/total},signal,manual,lite);
       if(run!==cycle)return;live=result;loading.hidden=true;
@@ -333,7 +338,7 @@ async function mapPage(){
   const summary=item=>`<div class="mapSummary">${cover(item)}<strong>${esc(fullTitle(item))}</strong><small>${labels[item.type]} · ${esc(stamp(item))}</small></div>`;
   function render(refit=true){
     clearTimeout(hoverTimer);map.closePopup();group.clearLayers();paths.clearLayers();pins.clear();
-    const results=projectCards(filtered()),located=results.filter(isLocated),other=results.filter(item=>!isLocated(item));
+    const results=projectCards(filtered(),mapState?.focus),located=results.filter(isLocated),other=results.filter(item=>!isLocated(item));
     el('total').textContent=num(located.length);
     const row=item=>`<div class="place"><a href="${link(item)}">${picture(item)}<div><strong>${esc(fullTitle(item))}</strong><small>${esc([item.place,labels[item.type],item.date].filter(Boolean).join(' · '))}</small></div></a>${isLocated(item)?`<button data-pin="${esc(item.id)}" aria-label="地图定位：${esc(fullTitle(item))}">${icon('locate-fixed')}</button>`:''}</div>`;
     el('places').innerHTML=located.map(row).join('')+(other.length?'<h4>未定位 · '+other.length+'</h4>'+other.map(row).join(''):'')+(!results.length?'<p>没有匹配的作品</p>':'');

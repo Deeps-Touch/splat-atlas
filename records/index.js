@@ -3,7 +3,7 @@ export const projects = [
     "id": "hoyo-backshell",
     "title": "河妖 · Kigurumi 后壳",
     "short": "河妖后壳",
-    "desc": "对照实拍字牌、查看内壁检查，或用河妖案例填写下一个项目。",
+    "desc": "实拍字牌滑动对照、三款轻量设计、打印与试装记录。新项目可用河妖案例填表。",
     "works": [
       {
         "id": "hoyo-backshell-v10",
@@ -74,6 +74,21 @@ export const projects = [
         "id": "hoyo-backshell-v23",
         "label": "v2.3 裸壳",
         "prompt": "run-hoyo-backshell-v23"
+      },
+      {
+        "id": "hoyo-backshell-v24",
+        "label": "v2.4 超轻版",
+        "prompt": "run-hoyo-backshell-v24"
+      },
+      {
+        "id": "hoyo-backshell-v25",
+        "label": "v2.5 锋翼",
+        "prompt": "run-hoyo-backshell-v25"
+      },
+      {
+        "id": "hoyo-backshell-v26",
+        "label": "v2.6 锋翼R",
+        "prompt": "run-hoyo-backshell-v26"
       }
     ],
     "docs": [
@@ -185,7 +200,17 @@ export const projects = [
         "note": "左侧是手机实拍，右侧是模型。拖动分界线，切换版本或点单字放大。",
         "file": "records/hoyo-backshell/hoyo-report.txt",
         "name": "河妖后壳_河妖后壳工作报告 · 从实拍到试印.txt",
-        "chars": 3868
+        "chars": 4250
+      },
+      {
+        "id": "hoyo-structure",
+        "kind": "report",
+        "title": "轻量设计与结构复算",
+        "source": "v2.4 至 v2.6",
+        "note": "原厚、超轻和两版锋翼的体积、孔位与变形趋势。",
+        "file": "records/hoyo-backshell/hoyo-structure.txt",
+        "name": "河妖后壳_轻量设计与结构复算.txt",
+        "chars": 2918
       },
       {
         "id": "hoyo-wall",
@@ -426,6 +451,36 @@ export const projects = [
         "file": "records/hoyo-backshell/run-hoyo-backshell-v23.txt",
         "name": "河妖后壳_v2.3 独立裸壳.txt",
         "chars": 266
+      },
+      {
+        "id": "run-hoyo-backshell-v24",
+        "kind": "prompt",
+        "title": "v2.4 超轻版",
+        "source": "改型复现",
+        "note": "独立保留原版与改型，复验打印几何。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v24.txt",
+        "name": "河妖后壳_v2.4 超轻版.txt",
+        "chars": 347
+      },
+      {
+        "id": "run-hoyo-backshell-v25",
+        "kind": "prompt",
+        "title": "v2.5 锋翼",
+        "source": "改型复现",
+        "note": "独立保留原版与改型，复验打印几何。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v25.txt",
+        "name": "河妖后壳_v2.5 锋翼.txt",
+        "chars": 338
+      },
+      {
+        "id": "run-hoyo-backshell-v26",
+        "kind": "prompt",
+        "title": "v2.6 锋翼R",
+        "source": "改型复现",
+        "note": "独立保留原版与改型，复验打印几何。",
+        "file": "records/hoyo-backshell/run-hoyo-backshell-v26.txt",
+        "name": "河妖后壳_v2.6 锋翼R.txt",
+        "chars": 351
       }
     ],
     "zip": "records/hoyo-backshell.zip"

@@ -1,0 +1,44 @@
+## 01　先选目标，再选版本
+
+同一前脸、同一参考头围下，数字模型的实体体积可以比较。实际耗料受壳线、填充和支撑影响。下面的减量均以 v2.3 四槽裸壳为基准。
+
+| 裸壳 | 通风孔 | 面板 / 主筋 mm | 实体 cm³ | 减量 |
+|---|---|---|---|---|
+| [v2.3 原厚](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v23) | 69 | 3.50 / 5.50 | 574.15 | 基准 |
+| [v2.4 超轻](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v24) | 69 | 2.00 / 3.60 | 377.97 | 34.2% |
+| [v2.5 锋翼](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v25) | 44 | 2.38 / 4.25 | 443.22 | 22.8% |
+| [v2.6 锋翼R](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v26) | 74 | 2.14 / 5.40 | 496.18 | 13.6% |
+
+**原厚壳适合核对原样**。v2.3 与 v2.2 打印几何相同。优先省料时看超轻版。喜欢连贯长风口时看锋翼。在三款改型中，建议先试锋翼R。它保留了后掠方向，又增加了孔间桥接。与 v2.5 相比，为此多用 52.95 cm³ 实体材料。
+
+[原厚与超轻](https://deeps-touch.github.io/splat-atlas/compare/?a=v23&b=v24)　[长孔与分段孔](https://deeps-touch.github.io/splat-atlas/compare/?a=v25&b=v26)　[原厚与锋翼R](https://deeps-touch.github.io/splat-atlas/compare/?a=v23&b=v26)
+
+## 02　风口怎样影响变形
+
+v2.5 第一次筛选时，长孔两侧更容易变形。v2.6 把部分长孔分段，保留跨孔连接，再用纵筋与弧形横筋相交。在下表四个受力位置，v2.6 的相对位移均小于 v2.4 和 v2.5，仍高于 v2.3。各项设计同时改变了开孔、筋和壁厚，不能把差异全归给某一个参数。
+
+模拟在同一外形参考面上取三角网格，沿局部法线向实体取厚度。边缘约束区沿展开图边界向内取 14 个坐标单位。四组载荷分别分布在背心、上部和左右侧面，每次只加载一处。每组都用相同归一化总载荷，取该处的加权平均位移。每列除以相同网格、相同位置的原厚壳结果。**数值越小，模拟下越不容易弯。表内数值均为倍数。**
+
+| 展开网格步距 | 版本 | 后中 | 上部 | 侧面 A | 侧面 B |
+|---|---|---|---|---|---|
+| 3.6 | v2.3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| 3.6 | v2.4 | 3.38 | 3.17 | 4.24 | 4.36 |
+| 3.6 | v2.5 | 5.02 | 4.73 | 7.33 | 7.40 |
+| 3.6 | v2.6 | 1.86 | 1.84 | 1.92 | 1.89 |
+| 2.65 | v2.3 | 1.00 | 1.00 | 1.00 | 1.00 |
+| 2.65 | v2.4 | 3.32 | 3.17 | 3.98 | 4.13 |
+| 2.65 | v2.5 | 4.92 | 4.62 | 7.21 | 7.40 |
+| 2.65 | v2.6 | 1.86 | 1.84 | 1.87 | 1.87 |
+
+这是线性薄壳趋势筛选，采用各向同性材料、泊松比 0.34、三角膜单元与相邻面折角能量。忽略锁扣滑移、前脸接触、打印方向、实际填充和屈曲破坏。边界也比实际锁扣约束更理想化。只用于比较方案。不能据此给出真实挠度、承重、冲击强度或寿命。[离散弯曲计算参考](https://media.disneyanimation.com/uploads/production/publication_asset/75/asset/WDAS_TR_201307.pdf)　[打印方向与材料各向异性](https://www.stratasys.co.jp/contentassets/b7785854f88542eb96af69c22af766f5/dg_fdm_designconsiderationsfdmtooling_0718a.pdf?v=49eb38)
+
+## 03　网格与接口
+
+保留原轮廓和前脸接口的设计基准，包括舌片、两侧锁座和接边。改型的四槽及留实版均做闭合与自交检查。四槽版另将 3MF 和 STL 按毫米重读。逐孔发射检查射线，每款的留实版和四槽版分别通过 8,349、21,432、35,910 条通风检查。锋翼R 在简化后发现自交，最终保留未简化的 1,054,328 面打印网格，自交为零。下载和切换时请留出载入时间。
+
+## 04　第一件怎么印
+
+1. [新手模式试打留实双锁条](https://deeps-touch.github.io/splat-atlas/print/?series=v2&part=mark&ui=simple)。先沿用 59 cm 合戴参考值，把前脸和原扣贴合试条，确认弧度、两侧跨度和舌片。孔被原件遮挡，需转印后测量。
+2. [专业模式打开锋翼R](https://deeps-touch.github.io/splat-atlas/print/?series=v8&part=back&origin=v26&ui=pro)。缩放头围会改变锁座之间的跨度。固定单孔尺寸无法固定整个接口。沿用原前脸时优先维持原比例。
+3. 在相同材料、摆放和后处理条件下对照短孔桥接、锁座与字牌试件。记录冷却或固化后的翘曲和孔径，再判断是否值得打印整壳。实际层路径、支撑及机器参数以对应切片器为准。
+4. 材料页提供 10 个熔融沉积预设和 7 个光固化预设，其中包含同材料的精细层高配置。可按实心净体积、线材填充近似或切片器实耗估算预算。密度示例来自 [Polymaker](https://wiki.polymaker.com/polymaker-products/polymaker-filaments/technical-data-at-a-glance) 与 [Formlabs](https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/?language=zh_CN)。

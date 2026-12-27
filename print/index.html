@@ -2,10 +2,10 @@
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8f5">
 <title>河妖后壳 · 打印工作台 | 浮光图册</title>
-<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./work.css?v=56">
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="./work.css?v=59">
 <script type="importmap">{"imports":{"three":"../vendor/three.module.min.js"}}</script>
 <script defer src="../vendor/lucide.min.js"></script>
-<script type="module" src="./work.js?v=58"></script>
+<script type="module" src="./work.js?v=59"></script>
 </head>
 <body>
 <header><a class="brand" id="back" href="../#work/hoyo-backshell-v16"><i data-lucide="arrow-left"></i><img src="../mark.svg" alt="">浮光图册</a><span class="slash">/</span><strong>打印工作台</strong><span class="project">河妖 · Kigurumi 后壳</span><div class="spacer"></div><a id="compare" href="https://deeps-touch.github.io/splat-atlas/compare/?a=v16&amp;b=v18" target="_blank" rel="noopener" aria-label="在线对比后壳版本，新标签页打开"><i data-lucide="columns-2"></i><span>版本对比</span></a><button class="plain" id="guide" aria-label="试印指南"><i data-lucide="book-open"></i><span>试印指南</span></button><button class="primary" id="exportTop"><i data-lucide="download"></i>导出</button></header>
@@ -13,7 +13,7 @@
 <div class="stage">
 <div id="render"></div>
 <div class="overlay"><label class="part"><i data-lucide="box"></i><select id="part" aria-label="选择零件">
-<option value="solid">原厚裸壳 · 锁座留实</option><option value="back">原厚裸壳 · 四槽</option><option value="mark">双锁试条 · 留实</option><option value="strip">双锁试条 · 四槽</option><option value="balance">均衡减薄壳 · 四槽</option><option value="light">轻量实验壳 · 四槽</option></select></label><select id="series" aria-label="几何版本"><option value="v2">复核版</option><option value="v5">★ v2.2 / v2.3 裸壳</option><option value="v4">v2.1 精修</option><option value="v3">v2.0 凹刻</option><option value="v1">首版</option></select></div>
+<option value="solid">原厚裸壳 · 锁座留实</option><option value="back">原厚裸壳 · 四槽</option><option value="mark">双锁试条 · 留实</option><option value="strip">双锁试条 · 四槽</option><option value="balance">均衡减薄壳 · 四槽</option><option value="light">轻量实验壳 · 四槽</option></select></label><select id="series" aria-label="几何版本"><option value="v2">复核版</option><option value="v8">v2.6 锋翼R</option><option value="v7">v2.5 锋翼</option><option value="v6">v2.4 超轻版</option><option value="v5">★ v2.2 / v2.3 裸壳</option><option value="v4">v2.1 精修</option><option value="v3">v2.0 凹刻</option><option value="v1">首版</option></select></div>
 <div class="tools">
 <button title="旋转观察" aria-label="旋转观察" id="orbit" aria-pressed="true"><i data-lucide="orbit"></i></button>
 <button title="选取两点测距" aria-label="选取两点测距" id="ruler" aria-pressed="false"><i data-lucide="ruler"></i></button>
@@ -27,36 +27,65 @@
 <div id="hud"><div><small id="version">实体尺寸 · mm</small><b id="size">—</b></div><div><small>头围基准换算</small><b id="headHud">59 cm</b></div><div><small>净体积</small><b id="volume">—</b></div></div>
 </div>
 <aside>
-<nav><button data-tab="sizing" aria-selected="true">尺寸与测量</button><button data-tab="mounts">装配孔</button><button data-tab="layers">摆放与切片</button><button data-tab="out">导出</button></nav>
+<div class="workflowBar"><strong id="stepHint">准备试印</strong><div id="workflow" role="group" aria-label="工作模式"><button data-ux="simple" aria-pressed="true">新手</button><button data-ux="pro" aria-pressed="false">专业</button></div></div>
+<nav aria-label="工作流程"><button data-tab="sizing" aria-selected="true">尺寸</button><button data-tab="mounts">装配孔</button><button data-tab="materials">材料</button><button data-tab="layers">摆放切片</button><button data-tab="out">导出</button></nav>
 <div id="controls">
 <section id="sizing">
+<p class="simpleOnly simpleIntro">先量前后壳合戴时的头围。只想试扣，可先用下方「留实条」，用原扣转印孔位。</p>
 <div class="row"><h2>目标头围</h2><button id="reset" class="link"><i data-lucide="rotate-ccw"></i>还原 59 cm</button></div>
 <div class="head"><button id="minus" aria-label="减小0.1厘米"><i data-lucide="minus"></i></button><div><input id="head" type="number" step=".1" min="20" max="120" inputmode="decimal" value="59" aria-label="头围厘米"><span>cm</span></div><button id="plus" aria-label="增大0.1厘米"><i data-lucide="plus"></i></button></div>
 <input aria-label="常用头围" id="headRange" type="range" min="48" max="70" step=".1" value="59">
 <div class="ticks"><span>48</span><span>59 标准</span><span>70</span></div>
 <div class="pills"><button data-head="56">56</button><button data-head="58.2">58.2</button><button data-head="59">59</button><button data-head="59.3">59.3</button><button data-head="62">62</button></div>
-<div class="row ratio"><span>壳体比例</span><label><input id="scale" aria-label="缩放比例百分数" type="number" min="33.8983" max="203.39" step=".01" value="100"> %</label></div>
+<div class="row ratio advancedOnly"><span>壳体比例</span><label><input id="scale" aria-label="缩放比例百分数" type="number" min="33.8983" max="203.39" step=".01" value="100"> %</label></div>
 <p>按前后壳合戴 59 cm 换算。只有后壳模型，实际内围还受前脸和衬垫影响。</p>
 <button class="wide" id="holeShortcut" data-go="mounts"><i data-lucide="settings-2"></i>装配孔设置 <b id="holeStatus"></b><i data-lucide="chevron-right"></i></button>
-<hr><div class="row"><h2>两点测距</h2><button id="clear" class="link">清除</button></div>
+<button class="simpleOnly primary wide" data-go="mounts">下一步 · 核对装配孔 →</button><hr><div class="row"><h2>两点测距</h2><button id="clear" class="link">清除</button></div>
 <button id="pick" class="wide"><i data-lucide="ruler"></i><span>在模型上选两点</span></button>
 <p id="pickHelp">测量表面两点的直线距离。缩放后标注会跟着更新。</p>
 <div id="distanceRow" hidden><div class="row"><b>直线距离</b><strong id="distance"></strong></div><p class="num" id="deltas"></p><div class="row"><input id="goal" type="number" aria-label="目标点距毫米" placeholder="目标距离 mm" step=".01" min=".01"><button class="secondary" id="applyDistance">按点距缩放</button></div><p id="goalNote">按壳体比例换算，孔位按装配设置重建。涉及改孔区域的测点需重新选取。</p></div>
 <hr><h2>配合复核</h2><dl id="fitData"></dl><div id="hardware" class="notice"></div>
-<button class="next" data-go="layers">检查打印空间 <i data-lucide="arrow-right"></i></button>
+<button class="next" data-go="materials">估算材料用量 <i data-lucide="arrow-right"></i></button>
 </section>
 <section id="mounts" hidden></section>
+<section id="materials" hidden>
+<div class="row"><h2>材料与用量</h2><button class="link" id="resetMaterial">恢复预设</button></div>
+<div id="matHere">
+<div id="matCore">
+<div class="pair materialsPair"><label>工艺<select id="mode"><option value="fdm">FDM 熔丝</option><option value="resin">树脂光固化</option></select></label><label>材料牌号<select id="material"></select></label></div>
+<label id="customRow" hidden>自定义材料名<input id="customMaterial" type="text" maxlength="48" placeholder="可填写牌号或批次"></label>
+<div class="pair" id="densities"><label><span id="densityTitle">线材密度 · g/cm³</span><input id="density" type="number" min=".1" max="8" step=".001" value="1.17" inputmode="decimal"></label><label id="liquidRow" hidden>液体密度 · g/mL<input id="liquidDensity" type="number" min=".1" max="8" step=".001" value="1.11" inputmode="decimal"></label><button id="budgetShortcut" class="link" data-go="materials">材料与报价 →</button></div>
+</div></div>
+<p id="tipMat"></p><div class="referenceRow"><span id="dataStatus"></span><a id="densityRef" target="_blank" rel="noopener noreferrer">厂商密度表 ↗</a></div>
+<div class="quote">
+<div class="row"><div><small>单件模型估重</small><strong id="estWeight">—</strong></div><div><small>材料费合计</small><strong id="estCost">待填单价</strong></div></div>
+<dl id="costRows"></dl><p id="costCaveat"></p>
+</div>
+<div class="pair"><label><span id="priceUnit">材料单价 · 元/kg</span><input id="unitPrice" type="number" inputmode="decimal" min="0" max="1000000" step=".01" placeholder="按采购价填写"></label>
+<label>件数<input id="quantity" type="number" inputmode="numeric" min="1" max="10000" step="1" value="1"></label></div>
+<div class="pair"><label><span id="extraLabel">支撑等额外用量 · g/件</span><input id="extra" type="number" inputmode="decimal" min="0" max="1000000" step=".1" value="0"></label>
+<label>损耗预留 · %<input id="reserve" type="number" inputmode="decimal" min="0" max="200" step=".1" value="0"></label></div>
+<label><span id="manualLabel">切片器总用量 · g/件</span><input id="manual" type="number" min=".001" max="1000000" inputmode="decimal" step=".01" placeholder="可选，含支撑的单件用量"></label>
+<p id="usageHint">填入后优先按切片器用量计价，不另加支撑。预留按单件用量加成。</p>
+<details id="assumptions"><summary>试算依据与限制</summary><p id="method"></p><p>实心等效重量按网格净体积乘材料密度计算，保留已有孔洞。费用仅含材料，不计设备、人工、后处理及运费。数量不会复制网格。</p><p>牌号只用于密度参考。切换材料会套用可调整的试样层高和填充参数。实际强度、收缩及机型兼容性需另作验证。自定义密度以当前输入为准。</p></details>
+<button class="next" data-go="layers">检查摆放和切片 →</button>
+</section>
 <section id="layers" hidden>
-<h2>打印方式</h2><div class="pair"><label>工艺<select id="mode"><option value="fdm">FDM 熔丝</option><option value="resin">树脂光固化</option></select></label><label>材料<select id="material"></select></label></div>
+<div class="row"><h2>打印方式</h2><button class="link" data-go="materials">查看材料预算 →</button></div>
+<p class="simpleOnly simpleIntro">选择实际设备。若空间不够，先试「搜索摆放角度」，再核对支撑和装配孔。</p>
+<div id="layerHere"></div>
 <label>成形空间预设<select id="printer"></select></label>
 <div class="triple"><label>宽 X · mm<input type="number" id="px" min="10" max="2000" step=".01"></label><label>深 Y · mm<input type="number" id="py" min="10" max="2000" step=".01"></label><label>高 Z · mm<input type="number" id="pz" min="10" max="2000" step=".01"></label></div>
 <div class="row margin"><label>每侧余量 · mm <input type="number" id="margin" min="0" max="50" value="3" step=".5"></label><button id="auto" class="link"><i data-lucide="rotate-3d"></i>搜索摆放角度</button></div>
 <div class="notice" id="fits"></div>
-<div class="row"><h3>旋转摆放</h3><button class="link" id="zero">归零</button></div>
-<div class="triple"><label>X · °<input type="number" id="rx" min="-360" max="360" value="0"></label><label>Y · °<input type="number" id="ry" min="-360" max="360" value="0"></label><label>Z · °<input type="number" id="rz" min="-360" max="360" value="0"></label></div>
+<div class="row advancedOnly"><h3>旋转摆放</h3><button class="link" id="zero">归零</button></div>
+<div class="triple advancedOnly"><label>X · °<input type="number" id="rx" min="-360" max="360" value="0"></label><label>Y · °<input type="number" id="ry" min="-360" max="360" value="0"></label><label>Z · °<input type="number" id="rz" min="-360" max="360" value="0"></label></div>
 <hr><div class="row"><h2>逐层预览</h2><label class="switch"><input type="checkbox" id="cut">显示截面</label></div>
-<div class="pair"><label>层高 · mm<input id="lh" type="number" min=".01" max="1" step=".01" value=".2"></label><label>密度 · g/cm³<input id="density" type="number" min=".1" max="8" step=".01" value="1.24"></label></div>
+<div class="pair"><label>层高 · mm<input id="lh" type="number" min=".01" max="1" step=".01" value=".2"></label><label>当前密度 · g/cm³<output id="densityEcho"></output></label></div>
 <div id="fdm" class="triple"><label>喷嘴 · mm<input type="number" id="nozzle" value=".4" step=".05" min=".1" max="1.6"></label><label>外墙数<input type="number" id="walls" value="3" min="1" max="12"></label><label>填充 · %<input type="number" id="infill" min="0" max="100" value="15"></label></div>
+<div id="fdmExtras" class="advancedOnly"><div class="pair"><label>线宽 · mm<input id="lineWidth" type="number" min=".05" max="3" step=".01" inputmode="decimal" placeholder="随喷嘴"></label><label>线径 · mm<input id="filamentDia" type="number" min=".4" max="5" step=".01" inputmode="decimal" value="1.75"></label></div><div class="pair"><label>顶部实心层数<input id="topLayers" type="number" min="0" max="100" step="1" value="4"></label><label>底部实心层数<input id="bottomLayers" type="number" min="0" max="100" step="1" value="4"></label></div><p>线宽用于墙带预览和用量估算。顶底层只参与估算，切片器中需另设。</p></div>
+<button class="layerQuote" data-go="materials"><span><b id="layerWeight">—</b><small id="layerEstimate"></small></span>用量详情 →</button>
+<button class="simpleOnly link unlock" data-advanced>专业模式可调线宽、顶底层和角度 →</button>
 <div id="resin" hidden><p>显示实体截面。曝光、抬升、支撑和离型参数按机器与树脂的实测配置设置。</p></div>
 <div class="row finish"><label class="switch"><input id="texture" type="checkbox">预览打印材质</label><label class="switch">颜色 <input type="color" value="#dc8c73" id="pigment" aria-label="材料颜色"></label></div>
 <div class="row layerNum"><span>第 <input type="number" id="layer" min="1" value="1" aria-label="层号"> / <b id="total"></b> 层</span><span id="layerZ"></span></div>
@@ -65,6 +94,7 @@
 <button class="next" data-go="out">导出模型和切层 <i data-lucide="arrow-right"></i></button>
 </section>
 <section id="out" hidden>
+<p class="simpleOnly simpleIntro">优先下载 3MF，保留工单。导入切片器后保持 100% 比例，按机型设置材料和支撑。</p>
 <div class="row"><h2>导出打印件</h2><span class="badge">毫米制</span></div>
 <dl id="summary"></dl><div class="notice" id="warning"></div>
 <button class="primary wide" id="mf"><i data-lucide="download"></i>下载 3MF 实体</button><button class="wide" id="stl"><i data-lucide="download"></i>下载 STL 实体</button>
@@ -83,7 +113,8 @@
 <h3>02　同材料复测</h3><p>用拟生产的树脂、设备、摆放方向和后固化流程复印试条。量固化后的跨度与翘曲。只有确认底板和螺杆位置后才用带槽版。</p>
 <p>复核版的四槽整壳有三种厚度。59 cm 基准下，原厚壳面板为 3.50 mm，均衡减薄壳薄区为 3.30 mm，轻量实验壳薄区为 3.15 mm。三款共用复核版试条。v2.0、v2.1、v2.2 均采用原厚壳，锁扣试配沿用复核版试条。v2.3 与 v2.2 共用同一份打印几何。v2.2 调整了字牌上「房」「河」「妖」的笔画和留白。「版本对比」会在新标签页打开在线整壳对比图。</p>
 <h3>03　调整装配孔</h3><p>以各侧锁座为基准，默认固定槽长、槽宽、孔距和中心离边。选择「整件等比」可恢复传统缩放，也可分项指定。各项补偿在缩放之后仅加一次。孔位是根据五金外观反推的试装值。建议先印留实条转印孔位，再选择同参数开孔试条验证。重新载入页面会恢复默认孔位，导出时请一并保存工单。</p>
-<h3>04　整壳排版</h3><p>空间检查以摆放后的实际顶点为准。建议给支撑和底座另外留高。搜索只比较包围尺寸，需在切片器中检查接触面、支撑、薄壁与排液。改头围会改变壁厚及两侧锁座跨度。默认孔径、同侧孔距和中心离边保持固定。切勿把旧试条与复核版混用。</p>
+<h3>04　材料和预算</h3><p>新手模式保留常用设置。切到专业模式可改线宽、顶底层和摆放角度。切换模式会沿用当前参数，仅在本浏览器记住模式偏好。</p><p>密度参考 <a href="https://wiki.polymaker.com/polymaker-products/polymaker-filaments/technical-data-at-a-glance" target="_blank" rel="noopener noreferrer">Polymaker 线材表</a> 和 <a href="https://formlabs.com/support/Density-of-selected-Formlabs-SLA-resins/?language=zh_CN" target="_blank" rel="noopener noreferrer">Formlabs 树脂表</a>。离线可直接使用预填值，查看厂商页面需要联网。不同批次和配方请以实物数据表为准。</p>
+<h3>05　整壳排版</h3><p>空间检查以摆放后的实际顶点为准。建议给支撑和底座另外留高。搜索只比较包围尺寸，需在切片器中检查接触面、支撑、薄壁与排液。改头围会改变壁厚及两侧锁座跨度。默认孔径、同侧孔距和中心离边保持固定。切勿把旧试条与复核版混用。</p>
 <p>在 <a href="https://github.com/OrcaSlicer/OrcaSlicer" target="_blank" rel="noopener">OrcaSlicer</a> 或 <a href="https://www.prusa3d.com/page/prusaslicer_424/" target="_blank" rel="noopener">PrusaSlicer</a> 选好真实机型与耗材后生成机台文件。树脂请使用对应设备的切片软件，可用 <a href="https://github.com/sn4k3/UVtools" target="_blank" rel="noopener">UVtools</a> 检查已切好的层图。</p>
 <p>本工具不直接输出机台指令。头围和材料预设是试算起点。实物尺寸请以同批样件为准。</p><p class="sources">尺寸来源　<a href="https://cdn1.bambulab.com/documentation/quick-start-a75adcb1d5d5e/Quick%20Start%20Guide%20for%20A1.pdf#page=22">A1</a>　<a href="https://store.creality.com/blogs/buying-guides/creality-k2-plus-vs-k2-pro-vs-k2">K2 系列</a>　<a href="https://us.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer">Saturn 4 Ultra 16K</a>　<a href="https://formlabs.com/global/products/form-4l-complete-package/">Form 4L</a>　<a href='https://www.uniontech3d.com/products/pilot-450-industrial-resin-sla-3d-printer.html'>PILOT 450</a></p>
 </dialog></body></html>

@@ -374,7 +374,10 @@
   "v2": "v2",
   "v3": "v2",
   "v4": "v2",
-  "v5": "v2"
+  "v5": "v2",
+  "v6": "v2",
+  "v7": "v2",
+  "v8": "v2"
  },
  "blanks": {
   "v1-light-blank": {
@@ -460,6 +463,48 @@
    ],
    "cm3": 574.3258451059231,
    "bytes": 5464519
+  },
+  "v6-back-blank": {
+   "url": "models/v6-back-blank.bin",
+   "hash": "b4629631d89f5e91ef8d4857ac6bbb2b64c9d64f126cd2817eb929d46f46a118",
+   "stl": "67a379d95c89d1924bd04a497841afaf697322861dd5de3fd3ac16e0ecd1da43",
+   "faces": 433656,
+   "vertices": 216692,
+   "size": [
+    231.79752349853516,
+    292.7664031982422,
+    225.10857391357422
+   ],
+   "cm3": 378.1413223030295,
+   "bytes": 4004963
+  },
+  "v7-back-blank": {
+   "url": "models/v7-back-blank.bin",
+   "hash": "3a66ded98a092a887729e7e9d945bbb415f7a49a73953f1a305c7c54bf153ede",
+   "stl": "2885ed7e586f9adbe1f536d0b0cbb2fe027a0aacd25a2a4ad662a2c90a1cd417",
+   "faces": 485536,
+   "vertices": 242682,
+   "size": [
+    231.79417419433594,
+    292.7664031982422,
+    225.10857391357422
+   ],
+   "cm3": 443.3999371915607,
+   "bytes": 4470808
+  },
+  "v8-back-blank": {
+   "url": "models/v8-back-blank.bin",
+   "hash": "c8ee2bd48bc3141c44f15d61b21df4b2e2668e3f2b992902e55c6f4861a15f26",
+   "stl": "67a143a145d4d35a1c72c8e9f69570a231a030480438e8ad975a8e3d8fdf95ee",
+   "faces": 1053510,
+   "vertices": 526609,
+   "size": [
+    231.79559326171875,
+    292.76611328125,
+    225.10794830322266
+   ],
+   "cm3": 496.35396229172795,
+   "bytes": 9637382
   }
  },
  "sourceToBlank": {
@@ -472,6 +517,9 @@
   "v2-balance": "v2-balance-blank",
   "v3-back": "v3-back-blank",
   "v4-back": "v4-back-blank",
-  "v5-back": "v5-back-blank"
+  "v5-back": "v5-back-blank",
+  "v6-back": "v6-back-blank",
+  "v7-back": "v7-back-blank",
+  "v8-back": "v8-back-blank"
  }
 }

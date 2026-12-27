@@ -1,10 +1,16 @@
 ## 01　这次拿到了什么
 
-现在推荐 **v2.2 字形精修版**。适合先验证字牌和接口，再决定要不要打印整壳。v1.5 保留相机拍到的外观，v2.2 提供有厚度、可切片的实体。试戴、锁扣启闭和固化收缩仍待实物验证。
+复核原样和字形时推荐 **v2.2 字形精修版**。适合先验证字牌和接口，再决定要不要打印整壳。v1.5 保留相机拍到的外观，v2.2 提供有厚度、可切片的实体。试戴、锁扣启闭和固化收缩仍待实物验证。
 
 [查看字牌近景](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v22?view=3)　[对比两版](https://deeps-touch.github.io/splat-atlas/compare/?a=v21&b=v22)　[打开打印工作台](https://deeps-touch.github.io/splat-atlas/print/?series=v5&part=back)　[下载模型和渲染原片](https://github.com/Deeps-Touch/splat-atlas/releases/tag/hoyo-backshell-1227-lettering-refined)
 
 [v2.3 裸壳内壁检查](https://deeps-touch.github.io/splat-atlas/#docs/hoyo-backshell-v23?doc=hoyo-wall)　[查看无五金内腔](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v23?view=1)
+
+## 轻量设计与试印
+
+[四款对照与结构复算](https://deeps-touch.github.io/splat-atlas/#docs/hoyo-backshell-v26?doc=hoyo-structure)　[长孔和分段孔对比](https://deeps-touch.github.io/splat-atlas/compare/?a=v25&b=v26)　[新手试印](https://deeps-touch.github.io/splat-atlas/print/?series=v2&part=mark&ui=simple)
+
+需要尽量还原实物时选 **v2.3**。需要减料时选 **v2.4**。偏好长风口造型可看 **v2.5**。要在改型里兼顾外观和刚度，建议试 **v2.6 锋翼R**。三款改型都没有做实物载荷测试。
 
 ## 02　从实拍到毫米坐标
 
