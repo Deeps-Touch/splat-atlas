@@ -1,0 +1,22 @@
+浮光图册 · AI 发布便携包 v1.0
+
+日常使用
+把“交给AI.txt”中的一句话发给能访问本机工程、网络和 GitHub 的 AI，在它的安全授权入口提供仅限 Deeps-Touch/splat-atlas 的写入权限。无需填写工程路径、历史版本或文件清单。图册网址 https://deeps-touch.github.io/splat-atlas/
+如果 AI 无法直读网址，把 PUBLISH.txt 和工程目录访问权限交给它。断网时可以先在本地整理，联网后再检查最新仓库与发布。此包没有内置凭证，网站没有令牌输入框。发布前可先让 AI 只做检查。
+
+随包文件
+交给AI.txt　日常短指令
+PUBLISH.txt　完整提示词，包含范围、版本、去重、发布和验收规则
+tools/atlas_pack.py　可选本地辅助脚本，仅使用 Python 3.10 及以上版本的标准库。可在已授权环境中由 AI 调用。它不联网、不读取令牌、不上传。实际发布由获授权的 AI 完成。
+
+供 AI 核对
+先看最新仓库，再用命令进行本地检查。尖括号内容换成实际参数。所有输出清单仅限本机。
+python tools/atlas_pack.py scan "<工程库>" --depth 4
+python tools/atlas_pack.py compare "<成品目录>" --site "<网站工作区>" --assets "<已保存的发布清单.json>"
+python tools/atlas_pack.py pack <项目id> --site "<网站工作区>" --check
+python tools/atlas_pack.py pack <项目id> --site "<网站工作区>"
+
+scan 可一次给多个授权目录，列出候选和时间，不自动选定。优先用浅层结果，再对有关工程增加深度。候选里的模型数量按文件计算。
+compare 可提供多份从 GitHub 获取的 Release 或 assets JSON，只按本地已知内容做精确匹配。对缺少摘要、同名冲突、网页派生档和不完整检出另行核对。源文件不变时不要因封装差异重复发布。
+pack 只处理 records/index.js 中指定项目的文字包。先用 --check 检查，确需更新时在独立工作副本中去掉 --check 执行。只更新该项目 ZIP，未变化则不写入。正文长度按统一换行并去掉首尾空白后的 Unicode 字符数填写。敏感信息规则只能辅助检查，仍须复核全部拟公开内容。
+不要把随包样例参数、局部检查清单或本机路径提交进作品。遇到目录结构变化，以用户授权和仓库实际文件为准。

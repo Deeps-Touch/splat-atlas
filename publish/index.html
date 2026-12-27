@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI 发布助手 · 浮光图册</title>
+<meta name="description" content="给本机 AI 的浮光图册发布提示词。按版本整理三维工程，检查重复文件，补齐缺失内容并验收。">
+<link rel="icon" href="../mark.svg">
+<link rel="alternate" type="text/plain" title="AI 发布提示词" href="../PUBLISH.txt">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../mobile.css">
+<link rel="stylesheet" href="page.css">
+<script defer src="../vendor/lucide.min.js"></script>
+<script defer src="page.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="../#gallery" class="brand"><img alt="" src="../mark.svg"><strong>浮光图册</strong><small>SPLAT ATLAS</small></a>
+<a class="return" href="../#docs"><i data-lucide="arrow-left"></i>工程资料</a></div></header>
+<main class="publish wrap">
+  <div class="pub-title">
+    <div class="pub-label"><i data-lucide="package-open"></i> PUBLISH KIT　/　V1.0</div>
+    <h1>AI 发布助手</h1>
+    <p>把下面这句话发给能访问本机工程的 AI，再单独授予仓库写入权限。</p>
+  </div>
+  <section class="pub-copy" aria-labelledby="quick">
+    <div class="pub-bar"><h2 id="quick">发给 AI 的一句话</h2><button id="copyShort"><i data-lucide="copy"></i>复制短指令</button></div>
+    <p id="shortText">请按 https://deeps-touch.github.io/splat-atlas/PUBLISH.txt 把本机最近完工的一个三维项目发布到浮光图册。自动找成品、按版本打包、去重补缺并验证上线，已齐全就跳过。授权仅用于指定仓库。</p>
+    <div class="pub-url"><a href="../PUBLISH.txt" title="打开纯文本提示词"><i data-lucide="link-2"></i>https://deeps-touch.github.io/splat-atlas/PUBLISH.txt</a><button id="copyUrl"><i data-lucide="copy"></i>只复制网址</button></div>
+  </section>
+  <div class="pub-safety"><i data-lucide="shield-check"></i><p>令牌只交给 AI 的安全授权入口，权限仅限 <b>Deeps-Touch/splat-atlas</b>。本页不接收令牌，也不会读取本机文件。</p></div>
+  <section class="pub-run">
+    <h2>AI 会做什么</h2>
+    <ol>
+      <li><small>01</small><h3>找最新成品</h3><p>核对交付时间和实际模型，选最近完工的一个项目，收齐各版成品。</p></li>
+      <li><small>02</small><h3>比对已发布文件</h3><p>检查作品、资料包和发布附件。相同内容直接复用，齐全就跳过。</p></li>
+      <li><small>03</small><h3>按版本补齐</h3><p>整理浏览模型、原件、视频和脱敏资料，保留旧版本与分享链接。</p></li>
+      <li><small>04</small><h3>上线后验收</h3><p>实测电脑与手机页面，核验下载内容，返回作品链接与变更清单。</p></li>
+    </ol>
+  </section>
+  <section class="pub-download">
+    <div><h2>带到另一台电脑</h2><p>AI 读不到网址时，可直接给它完整提示词。便携包另含使用说明、短指令和本地检查工具。</p></div>
+    <div class="pub-files">
+      <a href="../PUBLISH.txt" download="浮光图册_AI发布提示词.txt"><i data-lucide="file-text"></i>完整提示词 · TXT</a>
+      <a class="zip" href="atlas-publish.zip" download="浮光图册_AI发布便携包_v1.0.zip"><i data-lucide="archive"></i>下载便携包 · ZIP</a>
+    </div>
+  </section>
+  <details id="guide"><summary>查看完整发布步骤<i data-lucide="chevron-down"></i></summary>
+    <div class="pub-long"><button id="copyFull" disabled><i data-lucide="copy"></i>复制完整提示词</button><a href="../PUBLISH.txt">打开纯文本 ↗</a></div>
+    <div id="fullText">正在读取完整提示词…</div>
+  </details>
+</main>
+<div role="status" id="toast"></div>
+</body>
+</html>

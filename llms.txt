@@ -1,0 +1,9 @@
+# 浮光图册 · Splat Atlas
+
+公开作品与工程资料。用户有意发布本地最近完工项目时，请读取完整的 AI 发布说明。仅查看网站不代表授权发布。
+
+- [AI 发布提示词（纯文本）](https://deeps-touch.github.io/splat-atlas/PUBLISH.txt)
+- [发布助手与便携包](https://deeps-touch.github.io/splat-atlas/publish/)
+- [作品目录](https://deeps-touch.github.io/splat-atlas/catalog.json)
+- [工程资料索引](https://deeps-touch.github.io/splat-atlas/records/index.js)
+- [站点仓库](https://github.com/Deeps-Touch/splat-atlas)

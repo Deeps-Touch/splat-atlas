@@ -1,0 +1,67 @@
+.bar{align-items:center;height:78px;padding:0}
+.return{gap:8px;color:#555750;font-size:14px;padding:10px 14px;border-radius:24px}
+.return:hover{background:#ebebe6}
+.publish{max-width:1036px;padding:38px 0 60px}
+.pub-label,.pub-title p,.pub-bar,.pub-copy button,.pub-url,.pub-url a,.pub-safety,.pub-files,.pub-files a,.pub-long,.pub-long button,summary{display:flex;align-items:center;gap:8px}
+.pub-label{font:600 12px/1.4 Consolas,monospace;color:#af3c17;letter-spacing:1.4px}
+.pub-label svg{width:20px;height:20px}
+.pub-title h1{font-size:clamp(32px,4vw,46px);letter-spacing:-1.55px;line-height:1.2;margin:10px 0 13px}
+.pub-title p,.pub-run p,.pub-download p,.pub-safety p{color:#63655e;font-size:15px;line-height:1.72}
+.pub-title p{font-size:16px}
+.pub-copy{background:white;padding:26px 30px 15px;border:1px solid var(--line);border-radius:22px;margin-top:26px;box-shadow:0 6px 24px #22221905}
+.pub-bar,.pub-url,summary{justify-content:space-between}
+.publish h2{font-size:21px;line-height:1.4;letter-spacing:-.4px}
+.publish button,.pub-files a{font-weight:600;font-size:14px;white-space:nowrap;border-radius:26px;padding:12px 18px;justify-content:center}
+.publish svg,.return svg{width:17px;height:17px}
+#copyShort,.pub-files .zip{color:white;background:var(--ink)}
+#copyShort:hover,.pub-files .zip:hover{background:#444640}
+#shortText{padding:21px 0 23px;font-size:18px;line-height:1.9;letter-spacing:.005em;overflow-wrap:anywhere;user-select:all}
+.pub-url{border-top:1px solid var(--line);padding-top:12px}
+.pub-url a{font:14px/1.5 Consolas,monospace;color:#52554c;overflow-wrap:anywhere}
+.pub-url a:hover,.pub-long a:hover{color:#a73613}
+#copyUrl{font-size:13px;padding:9px 12px;color:#a83c19;background:#fff1ea}
+#copyUrl:hover{background:#ffe8dc}
+.pub-safety{margin:14px 2px 37px;align-items:flex-start}
+.pub-safety svg{margin-top:3px;color:#61705d}
+.pub-safety p{font-size:13px;overflow-wrap:anywhere}
+.pub-safety b{font-weight:550}
+.pub-run ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:18px 0 37px}
+.pub-run li{border-top:1px solid #d4d5ce;padding-top:14px}
+.pub-run small{color:#ad3e1a;font:600 14px/1.4 Consolas,monospace}
+.pub-run h3{font-size:17px;margin:8px 0 6px}
+.pub-run p,.pub-download p{font-size:14px}
+.pub-download{padding:24px 28px;background:#efefe9;display:flex;justify-content:space-between;align-items:center;gap:22px;border-radius:18px}
+.pub-download p{margin-top:6px;max-width:500px}
+.pub-files a,.pub-long button{border:1px solid var(--line);background:#fff}
+.pub-files a:hover,.pub-long button:hover{background:#fafaf7}
+details{border-block:1px solid var(--line);margin-top:30px}
+summary{padding:20px 0;list-style:none;font-weight:600;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+details[open] summary svg{transform:rotate(180deg)}
+.pub-long{gap:20px;margin-bottom:24px;font-size:14px}
+#fullText{white-space:pre-wrap;font-size:15px;line-height:1.9;overflow-wrap:anywhere;background:white;border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:24px}
+@media(max-width:910px){
+ .pub-download{display:block}
+ .pub-files{margin-top:16px}
+ .pub-run ol{grid-template-columns:repeat(2,1fr);gap:20px}
+}
+@media(max-width:720px){
+ .bar{height:64px}.return{padding:8px}
+ .publish{padding-top:22px}
+ .pub-title p{font-size:14px}
+ .pub-copy{margin-top:20px;padding:16px;border-radius:16px}
+ .publish h2{font-size:17px}
+ .publish button,.pub-files a{font-size:13px;padding:11px 13px;gap:6px}
+ #shortText{font-size:16px;line-height:1.75;padding:16px 0}
+ .pub-url{display:block}
+ .pub-url a{font-size:12px}
+ #copyUrl{margin:10px 0 0 auto}
+ .pub-safety{margin-bottom:30px}
+ .pub-run h3{font-size:16px;margin:5px 0}
+ .pub-run p,.pub-safety p{font-size:13px}
+ .pub-run ol{gap:15px;margin:13px 0 26px}
+ .pub-download,#fullText{padding:16px}
+ .pub-files{flex-wrap:wrap}
+ .pub-files a{flex:1;font-size:12px;padding:12px 9px}
+}
+@media(max-width:370px){.pub-bar h2{font-size:15px}#copyShort{font-size:12px;padding:10px} .pub-long{gap:8px;font-size:12px}}

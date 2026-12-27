@@ -1,5 +1,13 @@
 # 浮光图册 · Splat Atlas
 
+## AI 发布助手
+
+[复制发布指令](https://deeps-touch.github.io/splat-atlas/publish/) · [给 AI 的纯文本网址](https://deeps-touch.github.io/splat-atlas/PUBLISH.txt) · [下载便携包](https://deeps-touch.github.io/splat-atlas/publish/atlas-publish.zip)
+
+把上面的纯文本网址交给能访问工程目录的 AI，单独通过安全方式提供对应仓库授权。AI 按最近完工项目归集版本，核对图册和已发布原件，仅补齐缺失内容并实测上线结果。网站没有令牌输入框。只想查看差异时，请明确告诉 AI 仅检查。
+
+可选工具 `tools/atlas_pack.py` 只读本地目录与已保存的资产清单，`pack` 可更新选定项目的文字包。用法见 [使用说明](publish/start.txt)。维护发布规则时同步更新 `PUBLISH.txt` 和相关说明，再运行 `python tools/build_publish.py` 重建便携包。不要加入个人信息或真实凭证。
+
 ## 工程资料
 
 [在线阅读与下载](https://deeps-touch.github.io/splat-atlas/#docs) · [缦山谣工程对话](https://deeps-touch.github.io/splat-atlas/#docs/manshanyao-v10?doc=dialogue) · [火炬广场历史原稿](https://deeps-touch.github.io/splat-atlas/#docs/torch-v10?doc=v20)

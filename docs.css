@@ -126,3 +126,22 @@
  .doc-tools>div{gap:5px}
  .doc-search input::placeholder{font-size:11px}
 }
+.actions .pub-launch{gap:6px;background:#fff1ea;color:#9f3818;border:1px solid #f4d3c4;font-size:14px;font-weight:600;padding:10px 14px;border-radius:24px;white-space:nowrap}
+.actions .pub-launch:hover{background:#ffe3d5}
+@media(min-width:721px) and (max-width:1000px){
+ .actions:has(.pub-launch){gap:6px}
+ .actions .pub-launch{font-size:13px;padding:11px}
+}
+@media(min-width:721px) and (max-width:860px){
+ .actions .pub-launch svg{display:none}
+ .actions:has(.pub-launch) .git{width:30px}
+}
+@media(max-width:720px){
+ .actions .pub-launch{font-size:12px;height:35px;padding:8px 11px}
+ .actions:has(.pub-launch) #library span{display:none}
+}
+@media(max-width:365px){
+ .actions .pub-launch svg{display:none}
+ .actions:has(.pub-launch){gap:4px}
+}
+@media(min-width:1001px) and (max-width:1080px){.actions:has(.pub-launch) #library span{display:none}}
