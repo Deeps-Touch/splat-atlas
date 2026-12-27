@@ -355,7 +355,7 @@ export const projects = [
         "note": "数字量测不保证实物槽深。",
         "file": "records/hoyo-backshell/hoyo-studio.txt",
         "name": "河妖后壳_08 凹刻字牌与棚拍.txt",
-        "chars": 363
+        "chars": 459
       },
       {
         "id": "run-hoyo-backshell-v21",
