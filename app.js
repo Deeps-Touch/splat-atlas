@@ -1,6 +1,6 @@
 import {createProjects,sortOptions,showEditions} from './projects.js?v=60';
 import {lighting} from './lighting.js?v=58';
-import {filesFor,renderArchive} from './docs.js?v=65';
+import {filesFor,renderArchive} from './docs.js?v=66';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
@@ -146,6 +146,10 @@ function viewer(item){
   if(printable){
     root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="printWorkshop" aria-label="打印工作台" title="打印工作台 · 测距、头围与切片">'+icon('printer')+'<span>打印工作台</span></button>');
     el('printWorkshop').onclick=()=>location.assign(workshop);
+    if(!localFiles&&custom){
+      root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="compareVersions" aria-label="高斯对比" title="原版和优化版 · 同机位高斯对比">'+icon('columns-2')+'<span>高斯对比</span></button>');
+      el('compareVersions').onclick=()=>location.assign('https://deeps-touch.github.io/longtail-tit/gscompare/');
+    }
     if(!localFiles&&!custom){
       const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19','16,20','20,21','21,22','22,23','23,24','24,25','25,26'];
       const [va,vb]=pairMap[+printVersion].split(',');

@@ -12,3 +12,5 @@
 
 - [长尾山雀 · 头壳工坊 AI 资料索引](https://deeps-touch.github.io/longtail-tit/llms.txt)
 - [灼凉 · 双批转台与装配报告](https://deeps-touch.github.io/longtail-tit/docs/zhuoliang.md)
+
+- [灼凉 · 高斯优化与同机位对照](https://deeps-touch.github.io/longtail-tit/docs/splat-v2.txt)

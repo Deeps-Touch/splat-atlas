@@ -232,6 +232,114 @@
       ]
     },
     {
+      "id": "zhuoliang-backshell-v10c",
+      "projectId": "zhuoliang-backshell",
+      "title": "灼凉 · Kigurumi 后壳",
+      "variant": "v1.0c 高斯优化版",
+      "short": "优化高斯",
+      "series": "实物逆向 · 高斯内外壁复核",
+      "type": "splat",
+      "description": "以实拍 NEF 和 JPG 分别重建内外表面，抑制外壁透出的黑色内贴。可打开高斯对比页同步查看两版实拍。",
+      "date": "2026-12-29",
+      "target": [
+        0,
+        0.015,
+        0.163
+      ],
+      "up": [
+        0,
+        0,
+        -1
+      ],
+      "views": [
+        {
+          "name": "外壁",
+          "eye": [
+            0.3,
+            -0.388,
+            -0.145
+          ],
+          "target": [
+            0,
+            0.015,
+            0.163
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.116,
+            0.255,
+            0.62
+          ],
+          "target": [
+            0,
+            0.015,
+            0.163
+          ]
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            -0.51,
+            -0.06,
+            0.12
+          ],
+          "target": [
+            0,
+            0.015,
+            0.163
+          ]
+        },
+        {
+          "name": "内侧圆贴",
+          "eye": [
+            0.008,
+            0.115,
+            0.274
+          ],
+          "target": [
+            0.014,
+            -0.112,
+            0.158
+          ]
+        },
+        {
+          "name": "圆贴外侧",
+          "eye": [
+            0.063,
+            -0.317,
+            0.078
+          ],
+          "target": [
+            0.014,
+            -0.112,
+            0.158
+          ]
+        }
+      ],
+      "fov": 48,
+      "cover": "https://deeps-touch.github.io/longtail-tit/assets/zhuoliang.webp",
+      "thumbnail": "https://deeps-touch.github.io/longtail-tit/assets/zhuoliang.webp",
+      "bg": "#1e3133",
+      "noPose": true,
+      "original": "https://deeps-touch.github.io/longtail-tit/docs/splat-v2.html",
+      "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/scan2.ply",
+      "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/scan2_lite.ply",
+      "srcBytes": 41480416,
+      "liteBytes": 12315828,
+      "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=back",
+      "clip": 0.012,
+      "ply": "https://deeps-touch.github.io/longtail-tit/viewer/files/scan2.ply",
+      "filename": "Zhuoliang-optimized-mm.ply",
+      "count": 610000,
+      "liteCount": 181109,
+      "bytes": 41480416,
+      "transform": {
+        "scale": 0.001
+      }
+    },
+    {
       "id": "zhuoliang-backshell-v10b",
       "projectId": "zhuoliang-backshell",
       "title": "灼凉 · Kigurumi 后壳",

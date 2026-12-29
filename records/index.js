@@ -502,6 +502,11 @@ export const projects = [
         "prompt": "zl-brief"
       },
       {
+        "id": "zhuoliang-backshell-v10c",
+        "label": "v1.0c 高斯优化版",
+        "prompt": "zl-brief"
+      },
+      {
         "id": "zhuoliang-backshell-v10b",
         "label": "v1.0b 装配试条",
         "prompt": "zl-brief"
@@ -522,6 +527,16 @@ export const projects = [
         "file": "records/zhuoliang-backshell/zl-report.txt",
         "name": "灼凉后壳 · 工作报告.txt",
         "chars": 3482
+      },
+      {
+        "id": "zl-opt2",
+        "kind": "report",
+        "title": "灼凉 · 高斯优化与同机位验收",
+        "source": "复核记录",
+        "note": "检查内侧黑贴在外壁的透影，保留原高斯与打印实体。",
+        "file": "records/zhuoliang-backshell/zl-opt2.txt",
+        "name": "灼凉后壳_高斯优化与留出验收.txt",
+        "chars": 3420
       },
       {
         "id": "zl-brief",
