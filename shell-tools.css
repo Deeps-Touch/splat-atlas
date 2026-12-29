@@ -1,0 +1,19 @@
+.viewer.withZl #details .zlLinks{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}
+.viewer.withZl #details .zlLinks a{display:inline-flex;padding:6px 10px;line-height:1.45;color:#fff;background:#ffffff18;border-radius:8px;font-size:13px;margin:0}
+.viewer.withZl .zlLinks a:hover{background:#ffffff32}
+.viewer.withZl .presets{overflow-x:auto;scrollbar-width:none;max-width:95vw}
+.viewer.withZl .presets button{flex-shrink:0;padding:0 13px}
+#backTools{display:none;position:absolute;right:15px;top:15px;padding:10px 14px;background:#1119;border-radius:30px;color:white;align-items:center;gap:6px;opacity:.76}
+#backTools:hover{opacity:1}
+.viewer.withZl.zlPure>:not(#stage,#backTools){display:none!important}
+.viewer.withZl.zlPure #backTools{display:inline-flex}
+#rulerMarks{display:none;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;stroke:#11221e;stroke-width:2.5;fill:#ffdf8b;filter:drop-shadow(0 2px 4px #11221e45)}
+#rulerMarks line{stroke:#ffd567;stroke-dasharray:6 4;stroke-width:2}
+#rulerMarks text{stroke-width:5;paint-order:stroke;font-weight:750;text-anchor:middle;font-size:14px}
+.zlMeasuring #rulerMarks{display:block}
+.zlMeasuring #stage canvas{cursor:crosshair!important}
+#zlReadout:not([hidden]){display:flex;align-items:center;gap:10px;max-width:92vw;padding:7px 11px 7px 16px;border:1px solid #ffffff32;border-radius:24px;color:white;background:#12231feb;font-size:13px}
+#zlReadout button,#zlReadout a{padding:6px 8px;border-radius:20px;background:#fff2;color:white;font-size:12px}
+@media(max-width:1100px){.viewer.withZl .viewName{display:none}.viewer.withZl .viewMenu{margin-left:auto}}
+@media(max-width:740px){.viewer.withZl .dock button{padding:0 9px;height:36px}.viewer.withZl .dock span,.viewer.withZl .dock em,.viewer.withZl .viewMenu button span{display:none}.viewer.withZl .presets button{padding:0 10px}.viewer.withZl .viewMenu button{width:31px;min-width:31px!important;padding:0}.viewer.withZl .viewMenu{gap:4px}.viewer.withZl .topView{padding-left:9px;padding-right:9px;gap:5px}.viewer.withZl .round{width:32px;height:32px}.viewer.withZl .viewMenu select{max-width:56px}}
+@media(max-width:370px){.viewer.withZl .viewMenu button{min-width:26px!important;width:26px}.viewer.withZl .viewMenu{gap:2px}.viewer.withZl .topView{gap:2px}.viewer.withZl .dock button{padding:0 7px}}

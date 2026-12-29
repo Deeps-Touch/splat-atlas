@@ -44,6 +44,7 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       const gltf=await new GLTFLoader().loadAsync(source,e=>{if(!signal.aborted)notify(e.loaded,e.total)});
       if(!alive)return;
       mesh=gltf.scene;
+      if(item.id?.startsWith('zhuoliang-'))mesh.traverse(n=>{if(n.isMesh&&n.geometry?.attributes?.color)n.name='Shell'});
       ambient=new THREE.HemisphereLight(0xfff9f4,0xe9e5e0,item.light??2.2);
       key=new THREE.DirectionalLight(0xfff5e6,item.sun??1.8);
       if(item.projectId==='zhuoliang-backshell')key.position.set(-3,-7,-11);else key.position.set(-8,14,8);scene.add(ambient,key);
@@ -85,12 +86,12 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       controls.minPolarAngle=.87;controls.maxPolarAngle=1.68;controls.minDistance=13;controls.maxDistance=45;controls.enablePan=false;
     }
     scene.add(mesh);
-    if(item.type==='model'&&item.id?.startsWith('hoyo-backshell-')){
+    if(item.type==='model'&&/^(hoyo-backshell-|zhuoliang-)/.test(item.id)){
       showFittings(!item.comparing);
       try{
         const setup=await import('./studio.js?v=58');
         if(!alive)return;
-        studio=setup.studio({THREE,renderer,scene,camera,mesh,refresh,ambient,key,item});
+        studio=setup.studio({THREE,renderer,scene,camera,mesh,refresh,ambient,key,item:item.id.startsWith('zhuoliang-')?{...item,id:null}:item});
       }catch(e){console.warn('棚拍布光未载入',e.message)}
     }
     function view(index=0,immediate=false){
@@ -98,6 +99,9 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       const eye=new THREE.Vector3().fromArray(preset?.eye||[0,0,.01]),target=preset?.target?new THREE.Vector3().fromArray(preset.target):focus.clone();
       if((item.detachable||/^hoyo-backshell-v2[3456]$/.test(item.id))&&preset?.name==='字牌'&&camera.aspect<.75){
         eye.sub(target).multiplyScalar(Math.min(1.95,Math.max(1,.67/camera.aspect))).add(target)
+      }
+      if(item.projectId==='zhuoliang-backshell'&&camera.aspect<.75){
+        eye.sub(target).multiplyScalar(Math.max(1,.68/camera.aspect)).add(target);
       }
       if(immediate){camera.position.copy(eye);controls.target.copy(target);controls.update();move=null}
       else move={eye,target,from:camera.position.clone(),at:controls.target.clone(),start:performance.now()};
@@ -129,6 +133,6 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       walk=attachWalk({scene,camera,controls,canvas,refresh,config,signal,leave:()=>view(0,true)});
     }
     view(0,true);frame=requestAnimationFrame(tick);
-    return {walk,view,setMode,adjust,dispose,canvas,camera,controls,refresh,studio,showFittings};
+    return {walk,view,setMode,adjust,dispose,canvas,camera,controls,refresh,studio,showFittings,model:item.type==='model'?mesh:null};
   }catch(error){dispose();throw error}
 }

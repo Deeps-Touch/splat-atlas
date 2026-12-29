@@ -41,6 +41,7 @@ export function createProjects(items){
  const same=(a,b)=>keys.has(a)&&keys.get(a)===keys.get(b);
  function compare(a,b,order='version-desc'){
   const va=codes.get(a),vb=codes.get(b),dated=order.startsWith('time');
+  if(order==='version-desc'&&same(a,b)&&a.projectId==='zhuoliang-backshell'&&!!a.preferred!==!!b.preferred)return a.preferred?-1:1;
   const dir=order.endsWith('asc')?1:-1;
   const date=stamp(a).localeCompare(stamp(b));
   if(dated&&date)return !a.date||!b.date?Number(!a.date)-Number(!b.date):dir*date;

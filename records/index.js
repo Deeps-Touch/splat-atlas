@@ -489,11 +489,26 @@ export const projects = [
     "id": "zhuoliang-backshell",
     "title": "灼凉 · Kigurumi 后壳",
     "short": "灼凉后壳",
-    "desc": "双批转台、四槽与留实裸壳、M3 螺杆及头围试装。",
+    "desc": "转台实拍与高斯复核、中央横向内筋、锁扣试装与头围适配。",
     "works": [
       {
+        "id": "zhuoliang-backshell-v14",
+        "label": "v1.4 ★ 中筋四槽",
+        "prompt": "zl-rib-brief"
+      },
+      {
+        "id": "zhuoliang-backshell-v13",
+        "label": "v1.3 中筋无槽",
+        "prompt": "zl-rib-brief"
+      },
+      {
+        "id": "zhuoliang-backshell-v14b",
+        "label": "v1.4b 装配带",
+        "prompt": "zl-rib-brief"
+      },
+      {
         "id": "zhuoliang-backshell-v12",
-        "label": "v1.2 ★ 四槽裸壳",
+        "label": "v1.2 初版四槽",
         "prompt": "zl-brief"
       },
       {
@@ -519,9 +534,29 @@ export const projects = [
     ],
     "docs": [
       {
+        "id": "zl-rib",
+        "kind": "report",
+        "title": "中筋四槽 v1.4 · 工作报告",
+        "source": "实物复核",
+        "note": "补充视频与照片、修订尺寸、423 组缩放复核与试装建议。",
+        "file": "records/zhuoliang-backshell/zl-rib.txt",
+        "name": "灼凉后壳_中筋四槽工作报告.txt",
+        "chars": 2026
+      },
+      {
+        "id": "zl-rib-brief",
+        "kind": "prompt",
+        "title": "中筋四槽、无槽与装配带",
+        "source": "复现稿",
+        "note": "按 59 cm 基准复现三种制造实体，单独核对缩放保护与装配。",
+        "file": "records/zhuoliang-backshell/zl-rib-brief.txt",
+        "name": "灼凉后壳_中筋修订复现稿.txt",
+        "chars": 1029
+      },
+      {
         "id": "zl-report",
         "kind": "report",
-        "title": "灼凉后壳 · 工作报告",
+        "title": "初版后壳 · 工作报告",
         "source": "制作记录",
         "note": "两批转台、钢尺复核、四槽与杆件适配。",
         "file": "records/zhuoliang-backshell/zl-report.txt",

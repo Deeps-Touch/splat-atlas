@@ -1,6 +1,6 @@
-import {createProjects,sortOptions,showEditions} from './projects.js?v=60';
+import {createProjects,sortOptions,showEditions} from './projects.js?v=69';
 import {lighting} from './lighting.js?v=58';
-import {filesFor,renderArchive} from './docs.js?v=66';
+import {filesFor,renderArchive} from './docs.js?v=69';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
@@ -138,17 +138,26 @@ function viewer(item){
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
   const archive=!localFiles&&filesFor(item,{icon,esc});
   const printVersion=item.id==='hoyo-backshell-v26'?'16':item.id==='hoyo-backshell-v25'?'15':item.id==='hoyo-backshell-v24'?'14':item.id==='hoyo-backshell-v23'?'13':item.id==='hoyo-backshell-v22'?'12':item.id==='hoyo-backshell-v21'?'11':item.id==='hoyo-backshell-v20'?'10':/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
-  const custom=item.projectId==='zhuoliang-backshell'&&item.workshop?.startsWith('https://deeps-touch.github.io/longtail-tit/viewer/');
+  const factory='https://deeps-touch.github.io/longtail-tit/';
+  const zlKey=({'zhuoliang-backshell-v14':'back','zhuoliang-backshell-v13':'solid','zhuoliang-backshell-v14b':'strip','zhuoliang-backshell-v12':'v12','zhuoliang-backshell-v11':'v11','zhuoliang-backshell-v10b':'v10b','zhuoliang-backshell-v10':'scan','zhuoliang-backshell-v10c':'scan2'})[item.id];
+  const custom=item.projectId==='zhuoliang-backshell'&&!!zlKey;
+  const inspect=factory+'inspect/?model=zhuoliang&variant='+zlKey;
+  const comparison=custom&&(item.type==='splat'?factory+'gscompare/':factory+'compare/?model=zhuoliang&a='+zlKey+'&b='+({back:'v12',solid:'v11',strip:'v10b',v12:'back',v11:'solid',v10b:'strip'})[zlKey]);
   const printable=custom||printVersion!==undefined;
   const printPart=printVersion==='8'?'balance':printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
-  const workshop=custom?item.workshop:printable?'print/?series='+ (printVersion==='16'?'v8':printVersion==='15'?'v7':printVersion==='14'?'v6':(+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(+printVersion>=13?'&origin=v'+(+printVersion+10):''):'';
-  const printButton=printable?'<a class="workshopLink" href="'+workshop+'">'+icon('printer')+'<span>打印工作台</span></a>':'';
+  const workshop=custom?factory+'viewer/?model=zhuoliang&variant='+(item.type==='splat'?'back':zlKey):printable?'print/?series='+ (printVersion==='16'?'v8':printVersion==='15'?'v7':printVersion==='14'?'v6':(+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(+printVersion>=13?'&origin=v'+(+printVersion+10):''):'';
+  const printUrl=custom?workshop+'&tool=fit':workshop;
+  const printButton=printable?'<a class="workshopLink" href="'+printUrl+'">'+icon('printer')+'<span>打印工作台</span></a>':'';
   if(printable){
     root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="printWorkshop" aria-label="打印工作台" title="打印工作台 · 测距、头围与切片">'+icon('printer')+'<span>打印工作台</span></button>');
-    el('printWorkshop').onclick=()=>location.assign(workshop);
+    el('printWorkshop').onclick=()=>location.assign(printUrl);
     if(!localFiles&&custom){
-      root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="compareVersions" aria-label="高斯对比" title="原版和优化版 · 同机位高斯对比">'+icon('columns-2')+'<span>高斯对比</span></button>');
-      el('compareVersions').onclick=()=>location.assign('https://deeps-touch.github.io/longtail-tit/gscompare/');
+      const text=item.type==='splat'?'高斯对比':'版本对比';
+      root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="compareVersions" aria-label="'+text+'" title="'+text+'">'+icon('columns-2')+'<span>'+text+'</span></button>');
+      el('compareVersions').onclick=()=>location.assign(comparison);
+      const options=[['单版细看',inspect],['版本对比',item.type==='splat'?factory+'compare/?model=zhuoliang&a=back&b=v12':comparison],['高斯对比',factory+'gscompare/'],['测量',workshop+'&tool=measure'],['切片',workshop+'&tool=slice'],['制作资料',factory+'#docs/zhuoliang'],['中筋修订报告',factory+'docs/rib.html']];
+      el('details').insertAdjacentHTML('afterbegin','<div class="zlLinks">'+options.map(([name,url])=>'<a href="'+esc(url)+'">'+name+' ↗</a>').join('')+'</div>');
+      root.querySelector('.viewer').classList.add('withZl');
     }
     if(!localFiles&&!custom){
       const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19','16,20','20,21','21,22','22,23','23,24','24,25','25,26'];
@@ -258,7 +267,7 @@ function viewer(item){
     if(media(item.cover))stage.style.backgroundImage=`linear-gradient(#0c1013aa,#0c1013aa),url("${encodeURI(media(item.cover))}")`;
     const manual=()=>el('spin')?.classList.remove('on');
     try{
-      const {mount}=await import('./scene.js?v=65');if(run!==cycle)return;
+      const {mount}=await import('./scene.js?v=69');if(run!==cycle)return;
       const settings=localFiles&&typeof item.walk==='string'?{...item,sky:item.sky?media(item.sky):null,walk:JSON.parse(await localFiles.get(item.walk).text())}:item;
       const result=await mount(stage,settings,media(lite?item.lite:item.src),(bytes,total)=>{if(signal.aborted)return;el('status').textContent=bytes===total?'正在绘制高斯点':`场景加载中 · ${(bytes/1e6).toFixed(1)} MB`;if(total)el('bar').value=bytes/total},signal,manual,lite);
       if(run!==cycle)return;live=result;loading.hidden=true;
@@ -285,6 +294,11 @@ function viewer(item){
       if(live.walk&&params.get('walk')==='1')el('walk').click();
       for(const btn of bottom.querySelectorAll('[data-view]'))btn.onclick=()=>choose(+btn.dataset.view);
       el('spin').onclick=()=>live.setMode(el('spin').classList.toggle('on')?'turn':'orbit');el('reset').onclick=()=>choose(0);
+      if(custom&&!localFiles){
+        const {shellTools}=await import('./shell-tools.js?v=69');
+        if(signal.aborted||run!==cycle)return;
+        shellTools({live,signal,bottom,icon,notify,workshop,custom,item,inspect,comparison});
+      }
       el('plus').onclick=()=>live.adjust(.82);el('minus').onclick=()=>live.adjust(1.22);if(el('movie'))el('movie').onclick=()=>movie();draw();
     }catch(error){if(run!==cycle)return;console.warn('场景未加载',error.message);if(!lite&&item.lite){lite=true;el('quality').value='lite';notify('正在尝试轻量版');return load()}
       if(hasMovie||item.cover)movie('三维加载失败，已切换预览');else{loading.hidden=false;loading.innerHTML='<p>请检查文件格式、网络或 WebGL 2 支持。</p><button id="retry">重新加载</button>';el('retry').onclick=load}}
