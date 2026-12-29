@@ -2,6 +2,433 @@
   "version": 2,
   "items": [
     {
+      "id": "zhuoliang-backshell-v12",
+      "projectId": "zhuoliang-backshell",
+      "title": "灼凉 · Kigurumi 后壳",
+      "variant": "v1.2 ★ 四槽裸壳",
+      "short": "四槽",
+      "series": "实物逆向 · 灼凉后壳",
+      "type": "model",
+      "description": "59 cm 试装版。53 个通风孔、四条可调长槽和 Ø5.2 mm 筒耳。定尺外宽 246 mm。长尾山雀工作台可调头围，螺杆保持 75 mm。请先试装。",
+      "date": "2026-12-29",
+      "target": [
+        0,
+        0,
+        0.096
+      ],
+      "up": [
+        0,
+        0,
+        -1
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            0.245,
+            -0.373,
+            -0.174
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "内侧",
+          "eye": [
+            0.045,
+            0.057,
+            0.613
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            -0.515,
+            -0.067,
+            0.024
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "筒耳",
+          "eye": [
+            0.101,
+            -0.259,
+            0.206
+          ],
+          "target": [
+            0,
+            -0.144,
+            0.149
+          ]
+        }
+      ],
+      "fov": 48,
+      "cover": "https://deeps-touch.github.io/longtail-tit/viewer/files/back.webp",
+      "thumbnail": "https://deeps-touch.github.io/longtail-tit/viewer/files/back.webp",
+      "bg": "#1e3133",
+      "noPose": true,
+      "original": "https://deeps-touch.github.io/longtail-tit/#docs/zhuoliang",
+      "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/back.glb",
+      "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/back_lite.glb",
+      "srcBytes": 5501648,
+      "liteBytes": 1062840,
+      "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=back",
+      "clip": 0.012,
+      "light": 1.85,
+      "sun": 2.05,
+      "fabrication": [
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/back.3mf",
+          "label": "★ 四槽裸壳 · 3MF",
+          "file": "灼凉_back.3mf",
+          "bytes": 2997575
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/back.stl",
+          "label": "★ 四槽裸壳 · STL",
+          "file": "灼凉_back.stl",
+          "bytes": 8100084
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/ZL_FitKit.zip",
+          "label": "筒耳与衬套试件",
+          "file": "灼凉_ZL_FitKit.zip",
+          "bytes": 412600
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/assembly.webp",
+          "label": "装配四视图",
+          "file": "灼凉_assembly.webp",
+          "bytes": 126782
+        }
+      ]
+    },
+    {
+      "id": "zhuoliang-backshell-v11",
+      "projectId": "zhuoliang-backshell",
+      "title": "灼凉 · Kigurumi 后壳",
+      "variant": "v1.1 留实裸壳",
+      "short": "留实",
+      "series": "实物逆向 · 灼凉后壳",
+      "type": "model",
+      "description": "保留 53 个通风孔和中央筒耳，两侧扣位不预开孔，便于用原装扣片转印位置。",
+      "date": "2026-12-29",
+      "target": [
+        0,
+        0,
+        0.096
+      ],
+      "up": [
+        0,
+        0,
+        -1
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            0.245,
+            -0.373,
+            -0.174
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "内侧",
+          "eye": [
+            0.045,
+            0.057,
+            0.613
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            -0.515,
+            -0.067,
+            0.024
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "筒耳",
+          "eye": [
+            0.101,
+            -0.259,
+            0.206
+          ],
+          "target": [
+            0,
+            -0.144,
+            0.149
+          ]
+        }
+      ],
+      "fov": 48,
+      "cover": "https://deeps-touch.github.io/longtail-tit/viewer/files/solid.webp",
+      "thumbnail": "https://deeps-touch.github.io/longtail-tit/viewer/files/solid.webp",
+      "bg": "#1e3133",
+      "noPose": true,
+      "original": "https://deeps-touch.github.io/longtail-tit/#docs/zhuoliang",
+      "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/solid.glb",
+      "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/solid_lite.glb",
+      "srcBytes": 5487404,
+      "liteBytes": 1054000,
+      "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=solid",
+      "clip": 0.012,
+      "light": 1.85,
+      "sun": 2.05,
+      "fabrication": [
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/solid.3mf",
+          "label": "留实裸壳 · 3MF",
+          "file": "灼凉_solid.3mf",
+          "bytes": 2998928
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/solid.stl",
+          "label": "留实裸壳 · STL",
+          "file": "灼凉_solid.stl",
+          "bytes": 8100084
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/ZL_FitKit.zip",
+          "label": "筒耳与衬套试件",
+          "file": "灼凉_ZL_FitKit.zip",
+          "bytes": 412600
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/assembly.webp",
+          "label": "装配四视图",
+          "file": "灼凉_assembly.webp",
+          "bytes": 126782
+        }
+      ]
+    },
+    {
+      "id": "zhuoliang-backshell-v10b",
+      "projectId": "zhuoliang-backshell",
+      "title": "灼凉 · Kigurumi 后壳",
+      "variant": "v1.0b 装配试条",
+      "short": "试条",
+      "series": "实物逆向 · 灼凉后壳",
+      "type": "model",
+      "description": "同一基准下的双侧锁扣与中央筒耳，优先检查前脸贴合、螺杆外露和扣片孔距。配合孔径小样使用。",
+      "date": "2026-12-29",
+      "target": [
+        0,
+        0,
+        0.014
+      ],
+      "up": [
+        0,
+        0,
+        -1
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            0.18,
+            -0.306,
+            0.257
+          ],
+          "target": [
+            0,
+            0,
+            0.014
+          ]
+        },
+        {
+          "name": "内侧",
+          "eye": [
+            0.02,
+            0.03,
+            0.44
+          ],
+          "target": [
+            0,
+            0,
+            0.014
+          ]
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            -0.515,
+            -0.067,
+            0.024
+          ],
+          "target": [
+            0,
+            0,
+            0.014
+          ]
+        },
+        {
+          "name": "筒耳",
+          "eye": [
+            0.101,
+            -0.192,
+            0.077
+          ],
+          "target": [
+            0,
+            -0.077,
+            0.02
+          ]
+        }
+      ],
+      "fov": 48,
+      "cover": "https://deeps-touch.github.io/longtail-tit/viewer/files/strip.webp",
+      "thumbnail": "https://deeps-touch.github.io/longtail-tit/viewer/files/strip.webp",
+      "bg": "#1e3133",
+      "noPose": true,
+      "original": "https://deeps-touch.github.io/longtail-tit/#docs/zhuoliang",
+      "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/strip.glb",
+      "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/strip_lite.glb",
+      "srcBytes": 576108,
+      "liteBytes": 302172,
+      "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=strip",
+      "clip": 0.012,
+      "light": 1.85,
+      "sun": 2.05,
+      "fabrication": [
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/strip.3mf",
+          "label": "装配试条 · 3MF",
+          "file": "灼凉_strip.3mf",
+          "bytes": 315395
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/strip.stl",
+          "label": "装配试条 · STL",
+          "file": "灼凉_strip.stl",
+          "bytes": 825084
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/ZL_FitKit.zip",
+          "label": "筒耳与衬套试件",
+          "file": "灼凉_ZL_FitKit.zip",
+          "bytes": 412600
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/assembly.webp",
+          "label": "装配四视图",
+          "file": "灼凉_assembly.webp",
+          "bytes": 126782
+        }
+      ]
+    },
+    {
+      "id": "zhuoliang-backshell-v10",
+      "projectId": "zhuoliang-backshell",
+      "title": "灼凉 · Kigurumi 后壳",
+      "variant": "v1.0 实拍高斯",
+      "short": "实拍",
+      "series": "实物逆向 · 灼凉后壳",
+      "type": "splat",
+      "description": "两次装夹后按实际转角配准。18 组照片中 540 张训练、36 张留出。保留实际定位环与残余五金。用于查看外观，打印请切换到实体版本。",
+      "date": "2026-12-29",
+      "target": [
+        0,
+        0.015,
+        0.163
+      ],
+      "up": [
+        0,
+        0,
+        -1
+      ],
+      "views": [
+        {
+          "name": "外壁",
+          "eye": [
+            0.3,
+            -0.388,
+            -0.145
+          ],
+          "target": [
+            0,
+            0.015,
+            0.163
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.02,
+            0.13,
+            0.676
+          ],
+          "target": [
+            0,
+            0.015,
+            0.163
+          ]
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            -0.51,
+            -0.06,
+            0.12
+          ],
+          "target": [
+            0,
+            0.015,
+            0.163
+          ]
+        }
+      ],
+      "fov": 48,
+      "cover": "https://deeps-touch.github.io/longtail-tit/assets/zhuoliang.webp",
+      "thumbnail": "https://deeps-touch.github.io/longtail-tit/assets/zhuoliang.webp",
+      "bg": "#1e3133",
+      "noPose": true,
+      "original": "https://deeps-touch.github.io/longtail-tit/#docs/zhuoliang",
+      "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/scan.ply",
+      "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/scan_lite.ply",
+      "srcBytes": 52479544,
+      "liteBytes": 7140416,
+      "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=scan",
+      "clip": 0.012,
+      "ply": "https://deeps-touch.github.io/longtail-tit/viewer/files/scan.ply",
+      "filename": "Zhuoliang-mm.ply",
+      "count": 319991,
+      "liteCount": 105000,
+      "bytes": 52479544,
+      "transform": {
+        "scale": 0.001
+      }
+    },
+    {
       "id": "hoyo-backshell-v10",
       "title": "河妖 · Kigurumi 后壳",
       "variant": "v1.0 照片重建",

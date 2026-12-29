@@ -1,5 +1,5 @@
 import {installPlateCompare} from './plate.js?v=57';
-import {projects} from './records/index.js?v=64';
+import {projects} from './records/index.js?v=65';
 
 const groups=[
   ['prompt','版本提示词','file-text'],
@@ -28,14 +28,14 @@ function lookup(id){
   return {project,work,doc:project.docs.find(d=>d.id===work.prompt)};
 }
 const page=(work,doc)=>'#docs/'+encodeURIComponent(work.id)+(doc&&doc.id!==work.prompt?'?doc='+encodeURIComponent(doc.id):'');
-const projectPage=p=>master(p)?page(p.works.find(w=>w.id==='hoyo-backshell-v26')||firstWork(p),master(p)):page(firstWork(p));
+const projectPage=p=>p.id==='zhuoliang-backshell'?page(firstWork(p),p.docs[0]):master(p)?page(p.works.find(w=>w.id==='hoyo-backshell-v26')||firstWork(p),master(p)):page(firstWork(p));
 export function filesFor(item,{icon,esc}){
   const info=lookup(item.id);
   if(!info?.doc)return null;
   const {project,work,doc}=info;
-  const current=['hoyo-backshell-v22','hoyo-backshell-v23','hoyo-backshell-v24','hoyo-backshell-v25','hoyo-backshell-v26'].includes(item.id);
+  const current=item.projectId==='zhuoliang-backshell'||['hoyo-backshell-v22','hoyo-backshell-v23','hoyo-backshell-v24','hoyo-backshell-v25','hoyo-backshell-v26'].includes(item.id);
   const label=current?'工作报告与工程资料':project.docs.some(d=>d.kind==='chat')?'工程对话与历史资料':'版本提示词与制作记录';
-  const more='<a class="record-more" href="'+page(work,current?project.docs.find(d=>d.id==='hoyo-report'):undefined)+'">'+icon('book-open')+'<span>'+label+'</span></a>';
+  const more='<a class="record-more" href="'+page(work,current?project.docs.find(d=>d.id===(project.id==='zhuoliang-backshell'?'zl-report':'hoyo-report')):undefined)+'">'+icon('book-open')+'<span>'+label+'</span></a>';
   const direct='<a class="record-download" href="'+esc(doc.file)+'" download="'+esc(doc.name)+'">'+icon('file-down')+'<span>本版提示词 · TXT</span></a>';
   return {more,direct};
 }

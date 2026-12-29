@@ -486,6 +486,67 @@ export const projects = [
     "zip": "records/hoyo-backshell.zip"
   },
   {
+    "id": "zhuoliang-backshell",
+    "title": "灼凉 · Kigurumi 后壳",
+    "short": "灼凉后壳",
+    "desc": "双批转台、四槽与留实裸壳、M3 螺杆及头围试装。",
+    "works": [
+      {
+        "id": "zhuoliang-backshell-v12",
+        "label": "v1.2 ★ 四槽裸壳",
+        "prompt": "zl-brief"
+      },
+      {
+        "id": "zhuoliang-backshell-v11",
+        "label": "v1.1 留实裸壳",
+        "prompt": "zl-brief"
+      },
+      {
+        "id": "zhuoliang-backshell-v10b",
+        "label": "v1.0b 装配试条",
+        "prompt": "zl-brief"
+      },
+      {
+        "id": "zhuoliang-backshell-v10",
+        "label": "v1.0 实拍高斯",
+        "prompt": "zl-brief"
+      }
+    ],
+    "docs": [
+      {
+        "id": "zl-report",
+        "kind": "report",
+        "title": "灼凉后壳 · 工作报告",
+        "source": "制作记录",
+        "note": "两批转台、钢尺复核、四槽与杆件适配。",
+        "file": "records/zhuoliang-backshell/zl-report.txt",
+        "name": "灼凉后壳 · 工作报告.txt",
+        "chars": 3482
+      },
+      {
+        "id": "zl-brief",
+        "kind": "prompt",
+        "title": "双批次转台与装配复核",
+        "source": "工程提示词",
+        "note": "按真实转角校正停顿，并用原配五金核对。",
+        "file": "records/zhuoliang-backshell/zl-brief.txt",
+        "name": "双批次转台与装配复核.txt",
+        "chars": 772
+      },
+      {
+        "id": "zl-check",
+        "kind": "prompt",
+        "title": "下一次拍摄与交付清单",
+        "source": "拍摄指南",
+        "note": "适用于新项目的拍摄前自检。",
+        "file": "records/zhuoliang-backshell/zl-check.txt",
+        "name": "下一次拍摄与交付清单.txt",
+        "chars": 326
+      }
+    ],
+    "zip": "records/zhuoliang-backshell.zip"
+  },
+  {
     "id": "manshanyao",
     "title": "缦山谣 · 环绕与露台漫游",
     "short": "缦山谣",

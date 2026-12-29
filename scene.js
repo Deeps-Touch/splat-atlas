@@ -46,7 +46,7 @@ export async function mount(host, item, source, notify, signal, onManual, lite) 
       mesh=gltf.scene;
       ambient=new THREE.HemisphereLight(0xfff9f4,0xe9e5e0,item.light??2.2);
       key=new THREE.DirectionalLight(0xfff5e6,item.sun??1.8);
-      key.position.set(-8,14,8);scene.add(ambient,key);
+      if(item.projectId==='zhuoliang-backshell')key.position.set(-3,-7,-11);else key.position.set(-8,14,8);scene.add(ambient,key);
       const distance=focus.distanceTo(new THREE.Vector3().fromArray(item.views[0].eye));controls.minDistance=distance*.04;controls.maxDistance=distance*4;
     }else if(pano){
       if(item.type==='pano-video'){

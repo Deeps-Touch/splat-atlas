@@ -9,3 +9,6 @@
 - [作品目录](https://deeps-touch.github.io/splat-atlas/catalog.json)
 - [工程资料索引](https://deeps-touch.github.io/splat-atlas/records/index.js)
 - [站点仓库](https://github.com/Deeps-Touch/splat-atlas)
+
+- [长尾山雀 · 头壳工坊 AI 资料索引](https://deeps-touch.github.io/longtail-tit/llms.txt)
+- [灼凉 · 双批转台与装配报告](https://deeps-touch.github.io/longtail-tit/docs/zhuoliang.md)
