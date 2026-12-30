@@ -492,8 +492,23 @@ export const projects = [
     "desc": "转台实拍与高斯复核、中央横向内筋、锁扣试装与头围适配。",
     "works": [
       {
+        "id": "zhuoliang-backshell-v16",
+        "label": "★ v1.6 修边四槽",
+        "prompt": "zl-fair-brief"
+      },
+      {
+        "id": "zhuoliang-backshell-v15",
+        "label": "v1.5 修边无槽",
+        "prompt": "zl-fair-brief"
+      },
+      {
+        "id": "zhuoliang-backshell-v16b",
+        "label": "v1.6b 修边装配带",
+        "prompt": "zl-fair-brief"
+      },
+      {
         "id": "zhuoliang-backshell-v14",
-        "label": "v1.4 ★ 中筋四槽",
+        "label": "v1.4 中筋四槽",
         "prompt": "zl-rib-brief"
       },
       {
@@ -533,6 +548,26 @@ export const projects = [
       }
     ],
     "docs": [
+      {
+        "id": "zl-fair",
+        "kind": "report",
+        "title": "灼凉 v1.6 修边与装配孔",
+        "source": "影像与装配复核",
+        "note": "肩口、边缘、中筋与装配基准。",
+        "file": "records/zhuoliang-backshell/zl-fair.txt",
+        "name": "灼凉 v1.6 修边与装配孔.txt",
+        "chars": 1231
+      },
+      {
+        "id": "zl-fair-brief",
+        "kind": "prompt",
+        "title": "灼凉 v1.6 复现提示词",
+        "source": "影像与装配复核",
+        "note": "肩口、边缘、中筋与装配基准。",
+        "file": "records/zhuoliang-backshell/zl-fair-brief.txt",
+        "name": "灼凉 v1.6 复现提示词.txt",
+        "chars": 228
+      },
       {
         "id": "zl-rib",
         "kind": "report",

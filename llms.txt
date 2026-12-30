@@ -1,5 +1,8 @@
 # 浮光图册 · Splat Atlas
 
+- [灼凉 v1.6 修边、装配孔与复量](https://deeps-touch.github.io/longtail-tit/docs/fair.md)
+- [修边与孔位复现稿](https://deeps-touch.github.io/longtail-tit/ai/fair.txt)
+
 公开作品与工程资料。用户有意发布本地最近完工项目时，请读取完整的 AI 发布说明。仅查看网站不代表授权发布。
 
 - [仅发布工程资料（纯文本）](https://deeps-touch.github.io/splat-atlas/PUBLISH-DOCS.txt)
