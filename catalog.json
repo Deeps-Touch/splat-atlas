@@ -5,11 +5,11 @@
       "id": "zhuoliang-backshell-v17",
       "projectId": "zhuoliang-backshell",
       "title": "灼凉 · Kigurumi 后壳",
-      "variant": "v1.7.8 原版｜锁扣修复",
+      "variant": "v1.7.9 原版｜锁扣修复",
       "short": "原版｜锁扣修复",
       "series": "原版 · 可切换锁扣",
       "type": "model",
-      "description": "根据实拍调整尾部加强筋，中央留边约 7 mm，两侧提前收弧。双侧锁扣贴边，孔心离边 7.6 mm，孔距 21 mm，胶囊槽 5.8 × 3.6 mm。打印前请试装。",
+      "description": "修平左右加强筋从锁座直段到尾部斜段的起伏，尾部中央留边约 7 mm。双侧锁扣贴边，孔心离边 7.6 mm，孔距 21 mm，胶囊槽 5.8 × 3.6 mm。打印前请试装。",
       "date": "2026-12-31",
       "target": [
         0,
@@ -371,6 +371,32 @@
             0.1161962772893117,
             0.1315712315731824
           ]
+        },
+        {
+          "name": "左侧筋条顺接",
+          "eye": [
+            -0.008394145005577655,
+            0.040196277289311695,
+            0.15457120479775766
+          ],
+          "target": [
+            -0.11339414500557765,
+            0.040196277289311695,
+            0.14757120479775765
+          ]
+        },
+        {
+          "name": "右侧筋条顺接",
+          "eye": [
+            0.007605854994422345,
+            0.040196277289311695,
+            0.15457120479775766
+          ],
+          "target": [
+            0.11260585499442234,
+            0.040196277289311695,
+            0.14757120479775765
+          ]
         }
       ],
       "fov": 48,
@@ -381,8 +407,8 @@
       "original": "https://deeps-touch.github.io/longtail-tit/docs/lock17.html",
       "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.glb",
       "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17_lite.glb",
-      "srcBytes": 6784160,
-      "liteBytes": 2380312,
+      "srcBytes": 6784332,
+      "liteBytes": 2371560,
       "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=back&tool=fit",
       "clip": 0.012,
       "light": 1.85,
@@ -391,23 +417,23 @@
         {
           "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.3mf",
           "label": "原版｜锁扣修复 · 裸壳 3MF",
-          "file": "灼凉_v1.7.8_59cm.3mf",
-          "bytes": 4166966,
-          "download": "灼凉_v1.7.8_59cm.3mf"
+          "file": "灼凉_v1.7.9_59cm.3mf",
+          "bytes": 4166106,
+          "download": "灼凉_v1.7.9_59cm.3mf"
         },
         {
           "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.stl",
           "label": "原版｜锁扣修复 · 裸壳 STL",
-          "file": "灼凉_v1.7.8_59cm.stl",
-          "bytes": 11397784,
-          "download": "灼凉_v1.7.8_59cm.stl"
+          "file": "灼凉_v1.7.9_59cm.stl",
+          "bytes": 11397984,
+          "download": "灼凉_v1.7.9_59cm.stl"
         },
         {
           "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17bare.glb",
           "label": "原版｜锁扣修复 · 裸壳 GLB",
-          "file": "灼凉_v1.7.8_59cm.glb",
-          "bytes": 6248364,
-          "download": "灼凉_v1.7.8_59cm.glb"
+          "file": "灼凉_v1.7.9_59cm.glb",
+          "bytes": 6248536,
+          "download": "灼凉_v1.7.9_59cm.glb"
         }
       ],
       "preferred": true,
