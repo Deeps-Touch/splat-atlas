@@ -1,6 +1,6 @@
-import {createProjects,sortOptions,showEditions} from './projects.js?v=173';
-import {lighting} from './lighting.js?v=173';
-import {filesFor,renderArchive} from './docs.js?v=173';
+import {createProjects,sortOptions,showEditions} from './projects.js?v=174';
+import {lighting} from './lighting.js?v=174';
+import {filesFor,renderArchive} from './docs.js?v=174';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
@@ -53,8 +53,8 @@ function bindHeader(){
   el('library').onclick=()=>localFiles?switchLibrary(published,null):el('folder').click();
   el('folder').onchange=async event=>{try{
     const files=new Map(Array.from(event.target.files,file=>[file.webkitRelativePath.split('/').slice(1).join('/'),file]));
-    if(!files.has('catalog.json?v=173'))throw Error('所选目录根部需要有 catalog.json?v=173');
-    const next=validate(JSON.parse(await files.get('catalog.json?v=173').text()));
+    if(!files.has('catalog.json?v=174'))throw Error('所选目录根部需要有 catalog.json?v=174');
+    const next=validate(JSON.parse(await files.get('catalog.json?v=174').text()));
     for(const item of next)if(!/^https?:\/\//i.test(item.src)&&!files.has(item.src.replace(/^\.\//,'')))throw Error('缺少文件：'+item.src);
     switchLibrary(next,files);notify('已在本机读取 '+next.length+' 件作品');
   }catch(error){notify(error.message)}};
@@ -267,7 +267,7 @@ function viewer(item){
     if(media(item.cover))stage.style.backgroundImage=`linear-gradient(#0c1013aa,#0c1013aa),url("${encodeURI(media(item.cover))}")`;
     const manual=()=>el('spin')?.classList.remove('on');
     try{
-      const {mount}=await import('./scene.js?v=173');if(run!==cycle)return;
+      const {mount}=await import('./scene.js?v=174');if(run!==cycle)return;
       const settings=localFiles&&typeof item.walk==='string'?{...item,sky:item.sky?media(item.sky):null,walk:JSON.parse(await localFiles.get(item.walk).text())}:item;
       const result=await mount(stage,settings,media(lite?item.lite:item.src),(bytes,total)=>{if(signal.aborted)return;el('status').textContent=bytes===total?'正在绘制高斯点':`场景加载中 · ${(bytes/1e6).toFixed(1)} MB`;if(total)el('bar').value=bytes/total},signal,manual,lite);
       if(run!==cycle)return;live=result;loading.hidden=true;
@@ -397,4 +397,4 @@ function route(){
   gallery();
 }
 window.onhashchange=route;
-try{published=items=validate(await (await fetch('./catalog.json?v=173',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
+try{published=items=validate(await (await fetch('./catalog.json?v=174',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
