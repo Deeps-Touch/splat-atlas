@@ -1,6 +1,6 @@
 # 浮光图册 · Splat Atlas
 
-- [河妖 v2.7 与灼凉 v1.7.2 · 锁扣修复](https://deeps-touch.github.io/longtail-tit/docs/lock17.md)
+- [河妖 v2.7.1 与灼凉 v1.7.3 · 锁扣修复](https://deeps-touch.github.io/longtail-tit/docs/lock17.md)
 - [灼凉 v1.6 修边、装配孔与复量](https://deeps-touch.github.io/longtail-tit/docs/fair.md)
 - [修边与孔位复现稿](https://deeps-touch.github.io/longtail-tit/ai/fair.txt)
 
@@ -18,3 +18,13 @@
 - [灼凉 · 双批转台与装配报告](https://deeps-touch.github.io/longtail-tit/docs/zhuoliang.md)
 
 - [灼凉 · 高斯优化与同机位对照](https://deeps-touch.github.io/longtail-tit/docs/splat-v2.txt)
+
+
+## 锁扣贴边 · 河妖 v2.7.1 与灼凉 v1.7.3
+灼凉两组槽和五金一起向壳口移 1.60 mm。河妖 A 侧原来沿底板有约 0.8 mm 高低差，参照 B 侧修整两边。底板下方留出连续直边，向两端渐接原有弧线，保留边缘倒角，再从留实件开槽。
+复核时先隐藏五金，在垂直于锁座的视角检查孔心连线和壳口是否平行。再显示五金，对照底板两脚和壳口。最后回读 59 cm 的 STL、3MF。河妖在底板宽 27.5 mm 范围内取三层截线，孔心到边约 7.60 mm。灼凉实测网格约 7.598–7.599 mm。以上只反映数字模型，实物需用原扣试装。
+
+
+## 灼凉转轴底座 · v1.7.3
+对照转轴端面与斜后方近照，底座从筒耳根部向壳内逐渐变薄。旧版只修了外轮廓，切开仍有一段直壁。这次沿轴向逐段改变三角截面的高度和宽度，用连续弧线接入内壁，向两端收窄。弧度依据照片和标注拟合，尚无实物剖面量测。
+核对时以轴心为原点，分别截取中部和离中心 18、27 mm 的截面。先确认弧线走向和厚度变化，再检查端部收口。轴筒外径约 15 mm、孔径 5.20 mm、长度 29.48 mm，M3 × 75 mm 杆的通道保持不变。
