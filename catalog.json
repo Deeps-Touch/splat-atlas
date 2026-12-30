@@ -2,6 +2,161 @@
   "version": 2,
   "items": [
     {
+      "id": "zhuoliang-backshell-v17",
+      "projectId": "zhuoliang-backshell",
+      "title": "灼凉 · Kigurumi 后壳",
+      "variant": "v1.7 原版｜锁扣修复",
+      "short": "原版｜锁扣修复",
+      "series": "原版 · 可切换锁扣",
+      "type": "model",
+      "description": "商家图同排孔距 21 mm，胶囊槽 5.8 × 3.6 mm。离边约 9.2 mm。修顺边框、筋端和筒耳两侧转角。锁扣可隐藏，打印件不含五金。先试装。",
+      "date": "2026-12-31",
+      "target": [
+        0,
+        0,
+        0.096
+      ],
+      "up": [
+        0,
+        0,
+        -1
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            0.245,
+            -0.373,
+            -0.174
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "内侧",
+          "eye": [
+            0.034,
+            0.067,
+            0.61
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "中筋",
+          "eye": [
+            0.038,
+            0.02,
+            0.285
+          ],
+          "target": [
+            0,
+            0,
+            0.046
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            0,
+            -0.018,
+            -0.418
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "侧面",
+          "eye": [
+            -0.515,
+            -0.067,
+            0.024
+          ],
+          "target": [
+            0,
+            0,
+            0.096
+          ]
+        },
+        {
+          "name": "筒耳",
+          "eye": [
+            0.061,
+            -0.263,
+            0.2076
+          ],
+          "target": [
+            0,
+            -0.144,
+            0.1496
+          ]
+        },
+        {
+          "name": "扣位",
+          "eye": [
+            0.211,
+            -0.0415,
+            0.194
+          ],
+          "target": [
+            0.12,
+            -0.0135,
+            0.144
+          ]
+        }
+      ],
+      "fov": 48,
+      "cover": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.webp",
+      "thumbnail": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.webp",
+      "bg": "#1e3133",
+      "noPose": true,
+      "original": "https://deeps-touch.github.io/longtail-tit/docs/lock17.html",
+      "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.glb",
+      "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17_lite.glb",
+      "srcBytes": 8258288,
+      "liteBytes": 2756396,
+      "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=back&tool=fit",
+      "clip": 0.012,
+      "light": 1.85,
+      "sun": 2.05,
+      "fabrication": [
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.3mf",
+          "label": "原版｜锁扣修复 · 裸壳 3MF",
+          "file": "灼凉_v1.7_59cm.3mf",
+          "bytes": 4179753,
+          "download": "灼凉_v1.7_59cm.3mf"
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.stl",
+          "label": "原版｜锁扣修复 · 裸壳 STL",
+          "file": "灼凉_v1.7_59cm.stl",
+          "bytes": 11395684,
+          "download": "灼凉_v1.7_59cm.stl"
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17bare.glb",
+          "label": "原版｜锁扣修复 · 裸壳 GLB",
+          "file": "灼凉_v1.7_59cm.glb",
+          "bytes": 7722492,
+          "download": "灼凉_v1.7_59cm.glb"
+        }
+      ],
+      "preferred": true,
+      "recommended": "原版｜锁扣修复",
+      "detachable": true,
+      "pair": "zhuoliang-backshell-v16"
+    },
+    {
       "id": "zhuoliang-backshell-v16",
       "projectId": "zhuoliang-backshell",
       "title": "灼凉 · Kigurumi 后壳",
@@ -124,7 +279,7 @@
       "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/fair_lite.glb",
       "srcBytes": 7718168,
       "liteBytes": 2193328,
-      "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=back&tool=fit",
+      "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=v16&tool=fit",
       "clip": 0.012,
       "light": 1.85,
       "sun": 2.05,
@@ -147,9 +302,7 @@
           "file": "灼凉_rib-assembly.webp",
           "bytes": 122696
         }
-      ],
-      "preferred": true,
-      "recommended": "默认推荐 · 修边四槽"
+      ]
     },
     {
       "id": "zhuoliang-backshell-v15",
@@ -1479,6 +1632,153 @@
       }
     },
     {
+      "id": "hoyo-backshell-v27",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v2.7 原版｜锁扣修复",
+      "short": "原版｜锁扣修复",
+      "series": "原版 · 可切换锁扣",
+      "type": "model",
+      "pair": "hoyo-backshell-v23",
+      "description": "商家图同排孔距 21 mm，胶囊槽 5.8 × 3.6 mm。锁座中线离边按 8.8 mm 试配，保留原厚、字牌和 69 个通风孔。锁扣可隐藏，打印件不含五金。先试装。",
+      "date": "2026-12-31",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            -0.368,
+            0.171,
+            0.572
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0.000276,
+            -0.0265,
+            0.0435
+          ],
+          "target": [
+            0.000276,
+            -0.134848,
+            0.021662
+          ]
+        },
+        {
+          "name": "舌片",
+          "eye": [
+            0.02,
+            0.244,
+            0.211
+          ],
+          "target": [
+            0,
+            0.131,
+            0.062
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        },
+        {
+          "name": "凸台",
+          "eye": [
+            0.009,
+            -0.028,
+            0.061
+          ],
+          "target": [
+            0,
+            0.132,
+            0.016
+          ]
+        }
+      ],
+      "fov": 40,
+      "cover": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo27.webp",
+      "thumbnail": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo27.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://deeps-touch.github.io/longtail-tit/docs/lock17.html",
+      "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo27.glb",
+      "srcBytes": 20635052,
+      "sun": 1.28,
+      "light": 2.68,
+      "fabrication": [
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo27.3mf",
+          "label": "原版｜锁扣修复 · 裸壳 3MF",
+          "file": "河妖_v2.7_59cm.3mf",
+          "bytes": 11783937,
+          "download": "河妖_v2.7_59cm.3mf"
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo27.stl",
+          "label": "原版｜锁扣修复 · 裸壳 STL",
+          "file": "河妖_v2.7_59cm.stl",
+          "bytes": 29891884,
+          "download": "河妖_v2.7_59cm.stl"
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo27bare.glb",
+          "label": "原版｜锁扣修复 · 裸壳 GLB",
+          "file": "河妖_v2.7_59cm.glb",
+          "bytes": 20099172,
+          "download": "河妖_v2.7_59cm.glb"
+        }
+      ],
+      "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo27_lite.glb",
+      "liteBytes": 4594904,
+      "preferred": true,
+      "recommended": "原版｜锁扣修复",
+      "detachable": true
+    },
+    {
       "id": "hoyo-backshell-v10",
       "title": "河妖 · Kigurumi 后壳",
       "variant": "v1.0 照片重建",
@@ -2353,8 +2653,7 @@
           "file": "hoyo-mark-v16.zip",
           "bytes": 1670717
         }
-      ],
-      "recommended": "首选试制"
+      ]
     },
     {
       "id": "hoyo-backshell-v17",
@@ -3209,8 +3508,7 @@
       "preview": "media/hoyo-backshell-v22/small.mp4",
       "previewBytes": 8218433,
       "previewHD": "media/hoyo-backshell-v22/preview.mp4",
-      "previewHDBytes": 26172909,
-      "recommended": "首选还原"
+      "previewHDBytes": 26172909
     },
     {
       "id": "hoyo-backshell-v23",

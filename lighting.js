@@ -64,7 +64,15 @@ export function lighting({parent,menu,getScenes,compare=false,hardware=false,sig
  for(const el of many('[data-light]'))el.onclick=()=>{state.light=el.dataset.light;update(true)};
  intensity.oninput=()=>{state.intensity=+intensity.value/100;update(true)};
  angle.oninput=()=>{state.angle=+angle.value;update(true)};
- if(hardware)one('.fittings input').onchange=e=>{fittings=e.target.checked;update()};
+ if(hardware){
+  const key=document.createElement('button'),box=one('.fittings input');
+  key.type='button';key.id='lockSwitch';key.style.cssText='display:inline-flex;justify-content:center;align-items:center;border:0;border-radius:30px;padding:0 12px;background:#274b43;color:white;white-space:nowrap;min-height:36px;width:auto;cursor:pointer;font-size:13px;';key.title='显示或隐藏两侧金属锁扣';
+  const label=()=>{key.textContent=box.checked?'隐藏锁扣':'显示锁扣';key.setAttribute('aria-pressed',String(box.checked))};
+  label();menu.prepend(key);key.onclick=()=>box.click();
+  box.onchange=e=>{fittings=e.target.checked;label();update()};
+  one('[data-reset]').addEventListener('click',label);
+  signal?.addEventListener('abort',()=>key.remove(),{once:true})
+ }
  const events=new AbortController();
  document.addEventListener('pointerdown',e=>{if(!pane.hidden&&!pane.contains(e.target)&&!open.contains(e.target))toggle(false)},{capture:true,signal:events.signal});
  document.addEventListener('keydown',e=>{if(!pane.hidden&&e.key==='Escape'){toggle(false);open.focus()}},{signal:events.signal});
