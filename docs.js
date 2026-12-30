@@ -1,5 +1,5 @@
 import {installPlateCompare} from './plate.js?v=57';
-import {projects} from './records/index.js?v=177';
+import {projects} from './records/index.js?v=178';
 
 const groups=[
   ['prompt','版本提示词','file-text'],
