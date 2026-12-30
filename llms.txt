@@ -1,6 +1,6 @@
 # 浮光图册 · Splat Atlas
 
-- [河妖 v2.7 与灼凉 v1.7.1 · 锁扣修复](https://deeps-touch.github.io/longtail-tit/docs/lock17.md)
+- [河妖 v2.7 与灼凉 v1.7.2 · 锁扣修复](https://deeps-touch.github.io/longtail-tit/docs/lock17.md)
 - [灼凉 v1.6 修边、装配孔与复量](https://deeps-touch.github.io/longtail-tit/docs/fair.md)
 - [修边与孔位复现稿](https://deeps-touch.github.io/longtail-tit/ai/fair.txt)
 

@@ -105,7 +105,7 @@ export const projects = [
         "note": "孔距、离边与试装记录",
         "file": "records/hoyo-backshell/lock17.txt",
         "name": "河妖后壳_lock17.txt",
-        "chars": 1096
+        "chars": 1413
       },
       {
         "id": "run-hoyo-backshell-v27",
@@ -573,7 +573,7 @@ export const projects = [
       },
       {
         "id": "zhuoliang-backshell-v17",
-        "label": "v1.7.1 原版｜锁扣修复",
+        "label": "v1.7.2 原版｜锁扣修复",
         "prompt": "run-zhuoliang-backshell-v17"
       }
     ],
@@ -581,22 +581,22 @@ export const projects = [
       {
         "id": "lock17",
         "kind": "report",
-        "title": "v1.7.1 原版｜锁扣修复",
+        "title": "v1.7.2 原版｜锁扣修复",
         "source": "3018 实拍与商家尺寸图",
         "note": "孔距、离边与试装记录",
         "file": "records/zhuoliang-backshell/lock17.txt",
         "name": "灼凉后壳_lock17.txt",
-        "chars": 1096
+        "chars": 1413
       },
       {
         "id": "run-zhuoliang-backshell-v17",
         "kind": "prompt",
-        "title": "v1.7.1 原版｜锁扣修复",
+        "title": "v1.7.2 原版｜锁扣修复",
         "source": "3018 实拍与商家尺寸图",
         "note": "孔距、离边与试装记录",
         "file": "records/zhuoliang-backshell/run-zhuoliang-backshell-v17.txt",
         "name": "灼凉后壳_run-zhuoliang-backshell-v17.txt",
-        "chars": 1171
+        "chars": 1488
       },
       {
         "id": "zl-fair",
