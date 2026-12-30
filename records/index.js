@@ -98,6 +98,16 @@ export const projects = [
     ],
     "docs": [
       {
+        "id": "guide179",
+        "kind": "report",
+        "title": "双壳修订手册 · 修改意见与验收",
+        "source": "实物反馈与模型复查",
+        "note": "按部位查找与下一轮委托",
+        "file": "records/hoyo-backshell/review179.txt",
+        "name": "双壳修订手册.txt",
+        "chars": 2913
+      },
+      {
         "id": "lock17",
         "kind": "report",
         "title": "v2.7.1 原版｜锁扣修复",
@@ -115,7 +125,7 @@ export const projects = [
         "note": "孔距、离边与试装记录",
         "file": "records/hoyo-backshell/run-hoyo-backshell-v27.txt",
         "name": "河妖后壳_run-hoyo-backshell-v27.txt",
-        "chars": 3654
+        "chars": 3750
       },
       {
         "id": "hoyo-master",
@@ -579,6 +589,16 @@ export const projects = [
     ],
     "docs": [
       {
+        "id": "guide179",
+        "kind": "report",
+        "title": "双壳修订手册 · 修改意见与验收",
+        "source": "实物反馈与模型复查",
+        "note": "按部位查找与下一轮委托",
+        "file": "records/zhuoliang-backshell/review179.txt",
+        "name": "双壳修订手册.txt",
+        "chars": 2913
+      },
+      {
         "id": "lock17",
         "kind": "report",
         "title": "v1.7.9 原版｜锁扣修复",
@@ -596,7 +616,7 @@ export const projects = [
         "note": "孔距、离边与试装记录",
         "file": "records/zhuoliang-backshell/run-zhuoliang-backshell-v17.txt",
         "name": "灼凉后壳_run-zhuoliang-backshell-v17.txt",
-        "chars": 3971
+        "chars": 4067
       },
       {
         "id": "zl-fair",

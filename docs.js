@@ -1,5 +1,5 @@
 import {installPlateCompare} from './plate.js?v=57';
-import {projects} from './records/index.js?v=179';
+import {projects} from './records/index.js?v=179r1';
 
 const groups=[
   ['prompt','版本提示词','file-text'],
@@ -37,6 +37,7 @@ export function filesFor(item,{icon,esc}){
   const label=current?'工作报告与工程资料':project.docs.some(d=>d.kind==='chat')?'工程对话与历史资料':'版本提示词与制作记录';
   const more='<a class="record-more" href="'+page(work,current?project.docs.find(d=>d.id===(project.id==='zhuoliang-backshell'?(item.id==='zhuoliang-backshell-v10c'?'zl-opt2':doc.id==='zl-fair-brief'?'zl-fair':doc.id==='zl-rib-brief'?'zl-rib':'zl-report'):'hoyo-report')):undefined)+'">'+icon('book-open')+'<span>'+label+'</span></a>';
   const direct='<a class="record-download" href="'+esc(doc.file)+'" download="'+esc(doc.name)+'">'+icon('file-down')+'<span>本版提示词 · TXT</span></a>';
+  if(['zhuoliang-backshell-v17','hoyo-backshell-v27'].includes(item.id))return {more:'<a class="record-more" href="docs/review179.html">'+icon('book-open')+'<span>双壳修订手册</span></a>'+more,direct};
   return {more,direct};
 }
 
@@ -184,7 +185,7 @@ export function renderArchive({items,root,header,bindHeader,icon,draw,notify,esc
   document.title=doc.title+' · '+g.short+' · 浮光图册';
   root.innerHTML=header(false,true)+`<main class="wrap docs${enhanced?' docs-shell':''}">
     <div class="doc-heading"><div><h1>工程资料</h1><span>${projects.length} 个项目　/　${all.length} 份文档</span></div>
-      ${prepare}
+      ${enhanced?'<a class="doc-new" href="docs/review179.html">'+icon('book-open')+'双壳修订手册</a>':''}${prepare}
       <a class="doc-publish" href="publish/records.html?${work.standalone?'project='+encodeURIComponent(g.id):'work='+encodeURIComponent(work.id)}">${icon('file-plus-2')}添加资料</a>
       <div class="doc-search">${icon('search')}<input type="search" aria-label="搜索项目或文档" placeholder="搜索项目、版本或文档" autocomplete="off"><div class="doc-results" hidden></div></div>
     </div>
