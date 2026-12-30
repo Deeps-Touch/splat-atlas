@@ -5,11 +5,11 @@
       "id": "zhuoliang-backshell-v17",
       "projectId": "zhuoliang-backshell",
       "title": "灼凉 · Kigurumi 后壳",
-      "variant": "v1.7 原版｜锁扣修复",
+      "variant": "v1.7.1 原版｜锁扣修复",
       "short": "原版｜锁扣修复",
       "series": "原版 · 可切换锁扣",
       "type": "model",
-      "description": "商家图同排孔距 21 mm，胶囊槽 5.8 × 3.6 mm。离边约 9.2 mm。修顺边框、筋端和筒耳两侧转角。锁扣可隐藏，打印件不含五金。先试装。",
+      "description": "商家图同排孔距 21 mm，胶囊槽 5.8 × 3.6 mm。离边约 9.2 mm。修顺边框和筋端，并消除筒耳两侧凸边末端的锯齿状斜纹。锁扣可隐藏，打印件不含五金。先试装。",
       "date": "2026-12-31",
       "target": [
         0,
@@ -122,8 +122,8 @@
       "original": "https://deeps-touch.github.io/longtail-tit/docs/lock17.html",
       "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.glb",
       "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17_lite.glb",
-      "srcBytes": 8258288,
-      "liteBytes": 2756396,
+      "srcBytes": 8253616,
+      "liteBytes": 2752696,
       "workshop": "https://deeps-touch.github.io/longtail-tit/viewer/?model=zhuoliang&variant=back&tool=fit",
       "clip": 0.012,
       "light": 1.85,
@@ -132,23 +132,23 @@
         {
           "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.3mf",
           "label": "原版｜锁扣修复 · 裸壳 3MF",
-          "file": "灼凉_v1.7_59cm.3mf",
-          "bytes": 4179753,
-          "download": "灼凉_v1.7_59cm.3mf"
+          "file": "灼凉_v1.7.1_59cm.3mf",
+          "bytes": 4179614,
+          "download": "灼凉_v1.7.1_59cm.3mf"
         },
         {
           "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17.stl",
           "label": "原版｜锁扣修复 · 裸壳 STL",
-          "file": "灼凉_v1.7_59cm.stl",
+          "file": "灼凉_v1.7.1_59cm.stl",
           "bytes": 11395684,
-          "download": "灼凉_v1.7_59cm.stl"
+          "download": "灼凉_v1.7.1_59cm.stl"
         },
         {
           "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/zl17bare.glb",
           "label": "原版｜锁扣修复 · 裸壳 GLB",
-          "file": "灼凉_v1.7_59cm.glb",
-          "bytes": 7722492,
-          "download": "灼凉_v1.7_59cm.glb"
+          "file": "灼凉_v1.7.1_59cm.glb",
+          "bytes": 7717820,
+          "download": "灼凉_v1.7.1_59cm.glb"
         }
       ],
       "preferred": true,
