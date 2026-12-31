@@ -1,5 +1,10 @@
 # 浮光图册 · Splat Atlas
 
+## 河灼与灼河 · 互换实验 v1.0 · 59 cm
+- [河灼 · 灼凉 v1.7.9 外形，河妖 69 孔宽筋与铭牌](https://deeps-touch.github.io/splat-atlas/swap/v1.html#hz)
+- [灼河 · 河妖 v2.7.1 外形，灼凉 53 孔单拱筋](https://deeps-touch.github.io/splat-atlas/swap/v1.html#zh)
+- 双壳四槽，独立试验版。仅做数字核验，前脸装配和强度待试验。原系列与原调尺工具保持独立。
+
 ## 当前入口 · 资料 R1
 - [双壳修订手册与接手委托](https://deeps-touch.github.io/splat-atlas/docs/review179.md)
 - 灼凉 v1.7.9，河妖 v2.7.1。两壳当前同排孔距 21 mm，旧 19 mm 方案仅作历史参考。先看手册，再按部位查逐版记录。
