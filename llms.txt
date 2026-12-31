@@ -1,10 +1,12 @@
 灼凉 v1.7.11 按实拍精修尾弧与加强筋。保留 v1.7.10、实拍高斯 v1.0d 及更早版本。对照见 https://deeps-touch.github.io/longtail-tit/docs/refine1711.html 。
 
 ## 两个独立后壳项目 · 59 cm 四槽
-- [河灼 · Kigurumi 后壳 v1.1](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=hz11)　以灼凉 v1.7.9 外形为基准。按河妖原牌轮廓重新制作凹刻字牌，69 个三角孔按曲面、宽筋和字牌边界调整位置。保留原轴筒和四槽。
-- [河灼 · Kigurumi 后壳 v1.0](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=hz10)　河灼首版。灼凉壳体配河妖宽筋和 69 孔，保留首版弯曲铭牌以便对照。
-- [灼河 · Kigurumi 后壳 v1.1](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=zh11)　保留河妖 v2.7.1 壳口、舌片、锁座和头顶凸台。按曲面余量向两端展开 53 个三角孔，保留单拱筋和边筋。
-- [灼河 · Kigurumi 后壳 v1.0](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=zh10)　灼河首版。河妖壳体配灼凉单拱筋与 53 孔，保留原始孔位以便对照。
+- [河灼版 v1.2](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=hz12)　灼凉外形和接口。保留 69 孔和原比例字牌，字牌下方改为一道连续宽筋，两侧向锁座过渡。
+- [河灼版 v1.1](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=hz11)　以灼凉 v1.7.9 外形为基准。按河妖原牌轮廓重新制作凹刻字牌，69 个三角孔按曲面、宽筋和字牌边界调整位置。保留原轴筒和四槽。
+- [河灼版 v1.0](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=hz10)　河灼首版。灼凉壳体配河妖宽筋和 69 孔，保留首版弯曲铭牌以便对照。
+- [灼河版 v1.2](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=zh12)　河妖外形和接口。沿灼凉边筋曲线在两侧转弯处内收，按可用区域调整 53 孔排布。保留横向单拱筋。
+- [灼河版 v1.1](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=zh11)　保留河妖 v2.7.1 壳口、舌片、锁座和头顶凸台。按曲面余量向两端展开 53 个三角孔，保留单拱筋和边筋。
+- [灼河版 v1.0](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=zh10)　灼河首版。河妖壳体配灼凉单拱筋与 53 孔，保留原始孔位以便对照。
 
 
 灼凉 v1.7.10 与实拍高斯 v1.0d 于 2027-01-01 更新。保留 v1.7.9 和 v1.0c。说明见 https://deeps-touch.github.io/longtail-tit/docs/refine1710.html 。试装后再打印整壳。
