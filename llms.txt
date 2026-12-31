@@ -1,6 +1,7 @@
 灼凉 v1.7.11 按实拍精修尾弧与加强筋。保留 v1.7.10、实拍高斯 v1.0d 及更早版本。对照见 https://deeps-touch.github.io/longtail-tit/docs/refine1711.html 。
 
 ## 两个独立后壳项目 · 59 cm 四槽
+- [灼河版 v1.3](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?model=zh&variant=zh13&view=15&quality=high)　从原灼凉提取横筋、边筋和壳口间距，修顺两侧交汇处。53 个三角孔按对应曲面重新定位，保留河妖外形与接口。
 - [河灼版 v1.3](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?model=hz&variant=hz13&view=12&quality=high)　对齐原河妖字牌两侧的筋线和牌底弧线，修顺上方横筋，重新定位 13 个三角孔。保留灼凉外形和接口。
 - [河灼版 v1.2](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=hz12)　灼凉外形和接口。保留 69 孔和原比例字牌，字牌下方改为一道连续宽筋，两侧向锁座过渡。
 - [河灼版 v1.1](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?variant=hz11)　以灼凉 v1.7.9 外形为基准。按河妖原牌轮廓重新制作凹刻字牌，69 个三角孔按曲面、宽筋和字牌边界调整位置。保留原轴筒和四槽。

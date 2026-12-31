@@ -144,7 +144,7 @@ function viewer(item){
   const sw=!localFiles&&/^(hz|zh)(10|11|12|13)$/.test(item.swap||'')?item.swap:'',baseURL='/longtail-tit/swap/',sx='?model='+sw.slice(0,2)+'&variant='+sw;
   const custom=!!sw||item.projectId==='zhuoliang-backshell'&&!!zlKey;
   const inspect=sw?baseURL+'inspect.html'+sx:factory+'inspect/?model=zhuoliang&variant='+zlKey;
-  const comparison=sw?baseURL+(sw==='hz13'?'compare13':sw.endsWith('10')?'compare11':'compare')+'.html'+sx:custom&&(item.type==='splat'?factory+'gscompare/':factory+'compare/?model=zhuoliang&a='+zlKey+'&b='+({back:'v1710',v1710:'back',v179:'v1710',v16:'back',solid:'v13',strip:'v14b',v14:'back',v13:'solid',v14b:'strip',v12:'back',v11:'solid',v10b:'strip'})[zlKey]);
+  const comparison=sw?baseURL+(sw==='zh13'?'comparezh13':sw==='hz13'?'compare13':sw.endsWith('10')?'compare11':'compare')+'.html'+sx:custom&&(item.type==='splat'?factory+'gscompare/':factory+'compare/?model=zhuoliang&a='+zlKey+'&b='+({back:'v1710',v1710:'back',v179:'v1710',v16:'back',solid:'v13',strip:'v14b',v14:'back',v13:'solid',v14b:'strip',v12:'back',v11:'solid',v10b:'strip'})[zlKey]);
   const printable=custom||printVersion!==undefined;
   const printPart=printVersion==='8'?'balance':printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
   const workshop=sw?baseURL+'print.html'+sx:printVersion==='17'?factory+'print/?series=v9&part=back&origin=v27':custom?factory+'viewer/?model=zhuoliang&variant='+(item.type==='splat'?'back':zlKey):printable?'print/?series='+ (printVersion==='16'?'v8':printVersion==='15'?'v7':printVersion==='14'?'v6':(+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(+printVersion>=13?'&origin=v'+(+printVersion+10):''):'';
@@ -399,4 +399,4 @@ function route(){
   gallery();
 }
 window.onhashchange=route;
-try{published=items=validate(await (await fetch('./catalog.json?v=hz130',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
+try{published=items=validate(await (await fetch('./catalog.json?v=zh130',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
