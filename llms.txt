@@ -1,3 +1,5 @@
+灼凉 v1.7.10 与实拍高斯 v1.0d 于 2027-01-01 更新。保留 v1.7.9 和 v1.0c。说明见 https://deeps-touch.github.io/longtail-tit/docs/refine1710.html 。试装后再打印整壳。
+
 # 浮光图册 · Splat Atlas
 
 ## 河灼与灼河 · 互换实验 v1.0 · 59 cm

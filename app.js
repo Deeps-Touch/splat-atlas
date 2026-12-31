@@ -1,6 +1,6 @@
-import {createProjects,sortOptions,showEditions} from './projects.js?v=179';
-import {lighting} from './lighting.js?v=179';
-import {filesFor,renderArchive} from './docs.js?v=179r1';
+import {createProjects,sortOptions,showEditions} from './projects.js?v=1710';
+import {lighting} from './lighting.js?v=1710';
+import {filesFor,renderArchive} from './docs.js?v=1710r1';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
@@ -53,8 +53,8 @@ function bindHeader(){
   el('library').onclick=()=>localFiles?switchLibrary(published,null):el('folder').click();
   el('folder').onchange=async event=>{try{
     const files=new Map(Array.from(event.target.files,file=>[file.webkitRelativePath.split('/').slice(1).join('/'),file]));
-    if(!files.has('catalog.json?v=179'))throw Error('所选目录根部需要有 catalog.json?v=179');
-    const next=validate(JSON.parse(await files.get('catalog.json?v=179').text()));
+    if(!files.has('catalog.json?v=1710'))throw Error('所选目录根部需要有 catalog.json?v=1710');
+    const next=validate(JSON.parse(await files.get('catalog.json?v=1710').text()));
     for(const item of next)if(!/^https?:\/\//i.test(item.src)&&!files.has(item.src.replace(/^\.\//,'')))throw Error('缺少文件：'+item.src);
     switchLibrary(next,files);notify('已在本机读取 '+next.length+' 件作品');
   }catch(error){notify(error.message)}};
@@ -130,7 +130,7 @@ function gallery(){
 }
 function viewer(item){
   const splat=item.type==='splat'||item.type==='model',immersive=splat||item.type.startsWith('pano'),hasMovie=!!media(item.preview);
-  let lite=!!item.lite&&(item.projectId==='zhuoliang-backshell'||(!item.src.endsWith('.sog')||item.walk)&&((item.id!=='torch-v11'||(navigator.deviceMemory||4)<4)&&matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true)),controller,live,cycle=0;
+  let lite=!!item.lite&&!(item.id==='zhuoliang-backshell-v10d'&&(matchMedia('(min-width: 980px) and (pointer: fine)').matches && !navigator.connection?.saveData))&&(item.projectId==='zhuoliang-backshell'||(!item.src.endsWith('.sog')||item.walk)&&((item.id!=='torch-v11'||(navigator.deviceMemory||4)<4)&&matchMedia('(max-width:850px),(pointer:coarse)').matches||navigator.connection?.saveData===true)),controller,live,cycle=0;
   document.body.className='viewing';document.title=item.title+' · '+(item.id==='1223-babaozhou'?'12.23 高斯测试':'浮光图册');
   const external=safeURL(item.original||'');
   root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${esc(previous)}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(fullTitle(item))}</strong><small>${esc([labels[item.type],stamp(item)].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${item.type!=='link'?button('download','download','下载'):''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
@@ -139,10 +139,10 @@ function viewer(item){
   const archive=!localFiles&&filesFor(item,{icon,esc});
   const printVersion=item.id==='hoyo-backshell-v27'?'17':item.id==='hoyo-backshell-v26'?'16':item.id==='hoyo-backshell-v25'?'15':item.id==='hoyo-backshell-v24'?'14':item.id==='hoyo-backshell-v23'?'13':item.id==='hoyo-backshell-v22'?'12':item.id==='hoyo-backshell-v21'?'11':item.id==='hoyo-backshell-v20'?'10':/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
   const factory='https://deeps-touch.github.io/longtail-tit/';
-  const zlKey=({'zhuoliang-backshell-v17':'back','zhuoliang-backshell-v16':'v16','zhuoliang-backshell-v15':'solid','zhuoliang-backshell-v16b':'strip','zhuoliang-backshell-v14':'v14','zhuoliang-backshell-v13':'v13','zhuoliang-backshell-v14b':'v14b','zhuoliang-backshell-v12':'v12','zhuoliang-backshell-v11':'v11','zhuoliang-backshell-v10b':'v10b','zhuoliang-backshell-v10':'scan','zhuoliang-backshell-v10c':'scan2'})[item.id];
+  const zlKey=({'zhuoliang-backshell-v1710':'back','zhuoliang-backshell-v17':'v179','zhuoliang-backshell-v10d':'scan3','zhuoliang-backshell-v16':'v16','zhuoliang-backshell-v15':'solid','zhuoliang-backshell-v16b':'strip','zhuoliang-backshell-v14':'v14','zhuoliang-backshell-v13':'v13','zhuoliang-backshell-v14b':'v14b','zhuoliang-backshell-v12':'v12','zhuoliang-backshell-v11':'v11','zhuoliang-backshell-v10b':'v10b','zhuoliang-backshell-v10':'scan','zhuoliang-backshell-v10c':'scan2'})[item.id];
   const custom=item.projectId==='zhuoliang-backshell'&&!!zlKey;
   const inspect=factory+'inspect/?model=zhuoliang&variant='+zlKey;
-  const comparison=custom&&(item.type==='splat'?factory+'gscompare/':factory+'compare/?model=zhuoliang&a='+zlKey+'&b='+({back:'v16',v16:'back',solid:'v13',strip:'v14b',v14:'back',v13:'solid',v14b:'strip',v12:'back',v11:'solid',v10b:'strip'})[zlKey]);
+  const comparison=custom&&(item.type==='splat'?factory+'gscompare/':factory+'compare/?model=zhuoliang&a='+zlKey+'&b='+({back:'v179',v179:'back',v16:'back',solid:'v13',strip:'v14b',v14:'back',v13:'solid',v14b:'strip',v12:'back',v11:'solid',v10b:'strip'})[zlKey]);
   const printable=custom||printVersion!==undefined;
   const printPart=printVersion==='8'?'balance':printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
   const workshop=printVersion==='17'?factory+'print/?series=v9&part=back&origin=v27':custom?factory+'viewer/?model=zhuoliang&variant='+(item.type==='splat'?'back':zlKey):printable?'print/?series='+ (printVersion==='16'?'v8':printVersion==='15'?'v7':printVersion==='14'?'v6':(+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(+printVersion>=13?'&origin=v'+(+printVersion+10):''):'';
@@ -267,7 +267,7 @@ function viewer(item){
     if(media(item.cover))stage.style.backgroundImage=`linear-gradient(#0c1013aa,#0c1013aa),url("${encodeURI(media(item.cover))}")`;
     const manual=()=>el('spin')?.classList.remove('on');
     try{
-      const {mount}=await import('./scene.js?v=179');if(run!==cycle)return;
+      const {mount}=await import('./scene.js?v=1710');if(run!==cycle)return;
       const settings=localFiles&&typeof item.walk==='string'?{...item,sky:item.sky?media(item.sky):null,walk:JSON.parse(await localFiles.get(item.walk).text())}:item;
       const result=await mount(stage,settings,media(lite?item.lite:item.src),(bytes,total)=>{if(signal.aborted)return;el('status').textContent=bytes===total?'正在绘制高斯点':`场景加载中 · ${(bytes/1e6).toFixed(1)} MB`;if(total)el('bar').value=bytes/total},signal,manual,lite);
       if(run!==cycle)return;live=result;loading.hidden=true;
@@ -397,4 +397,4 @@ function route(){
   gallery();
 }
 window.onhashchange=route;
-try{published=items=validate(await (await fetch('./catalog.json?v=179',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
+try{published=items=validate(await (await fetch('./catalog.json?v=1710',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
