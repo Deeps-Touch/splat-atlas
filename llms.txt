@@ -1,3 +1,9 @@
+## 河妖 v2.7.2 锁舌直边 · 2027.01.01
+锁舌根部两侧改成直立侧壁，修顺舌背与环筋的衔接，细化两侧短台和相邻方台。保留舌顶弧线、69 个通风孔和四槽锁座。先试印锁舌与锁座，核对前脸装配。
+- [修订记录与试装要点](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/run-hoyo-backshell-v28.txt)
+- [新版与试件](https://deeps-touch.github.io/splat-atlas/docs/hoyo272.html) · [两版同机位对比](https://deeps-touch.github.io/longtail-tit/compare/?model=hoyo&a=v27&b=v28) · [打印工作台](https://deeps-touch.github.io/longtail-tit/print/?series=v10&part=back&origin=v28)
+- 上一版为河妖 v2.7.1。灼凉、河灼版和灼河版保持各自版本。
+
 灼凉 v1.7.11 按实拍精修尾弧与加强筋。保留 v1.7.10、实拍高斯 v1.0d 及更早版本。对照见 https://deeps-touch.github.io/longtail-tit/docs/refine1711.html 。
 
 ## 两个独立后壳项目 · 59 cm 四槽
@@ -24,7 +30,7 @@
 
 ## 当前入口 · 资料 R1
 - [双壳修订手册与接手委托](https://deeps-touch.github.io/splat-atlas/docs/review179.md)
-- 灼凉 v1.7.9，河妖 v2.7.1。两壳当前同排孔距 21 mm，旧 19 mm 方案仅作历史参考。先看手册，再按部位查逐版记录。
+- 灼凉 v1.7.9，河妖 v2.7.1。该批次两壳同排孔距 21 mm，旧 19 mm 方案仅作历史参考。先看手册，再按部位查逐版记录。
 
 
 ## 灼凉 v1.7.9 · 两侧加强筋顺接
