@@ -1,5 +1,11 @@
 # 浮光图册 · Splat Atlas
 
+## 河妖后壳与头壳设计台
+
+[头壳设计台 1.3](https://deeps-touch.github.io/longtail-tit/designer/) · [使用图解](https://deeps-touch.github.io/longtail-tit/designer/guide/) · [v2.7.7 舌根近看](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v33?quality=full&view=2) · [与 v2.7.6 对比](https://deeps-touch.github.io/longtail-tit/designer/change/)
+
+在「装配精修」中选择锁舌，先近看两侧，再按需解锁。主版、少退和多退均提供整壳及局部试件。v2.7.7 保持 v2.7.6 的放平角和耳后让位量，只把舌根两侧与壳口的交接改成直角。请在网站内下载，仓库中的受保护资源需通过站点打开。
+
 ## AI 发布助手
 
 [复制发布指令](https://deeps-touch.github.io/splat-atlas/publish/) · [给 AI 的纯文本网址](https://deeps-touch.github.io/splat-atlas/PUBLISH.txt) · [下载便携包](https://deeps-touch.github.io/splat-atlas/publish/atlas-publish.zip)
