@@ -97,7 +97,7 @@ function gallery(){
   const hero=!item?'':`<section class="hero"><div class="reel">${picture(item,item.cover)}${item.preview?`<video id="film" ${item.id==='guitar-699'?'data-portrait':''} muted playsinline loop preload="metadata"  poster="${esc(media(item.cover))}" src="${esc(media(item.preview))}"></video>`:''}</div><div class="shade"></div>
     <div class="heroText"><div class="kicker"><b></b> 精选作品 <span>/</span> ${esc(item.date?.replaceAll('-','.'))}</div><h1>${esc(item.title)}</h1>
     <div class="sub">${icon(glyphs[item.type])}${labels[item.type]}<em></em>${esc(item.series||'个人作品')}${item.count?`<em></em>${Number(item.count).toLocaleString('en-US')} 点`:''}</div>
-    <div class="heroActions"><a class="primary" href="${link(item)}">${item.type==='splat'||item.type==='model'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
+    <div class="heroActions">${item.swap&&!localFiles?'<a href="/longtail-tit/swap/notes.html">互换项目档案 ↗</a>':''}<a class="primary" href="${link(item)}">${item.type==='splat'||item.type==='model'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
     ${item.preview?`<div class="movie">${button('play','play','播放预览')}<span>动态预览</span><div><i id="progress"></i></div></div>`:''}</section>`;
   root.innerHTML=header()+`<main class="wrap home">${hero}<div class="tools"><h2>${localFiles?'本地作品':'全部作品'} <sup id="number"></sup></h2>${filters()}<label class="projectSort">${icon('arrow-down-wide-narrow')}<select aria-label="项目排序" id="projectSort">${sortOptions(projectOrder)}</select></label><div class="switch">${button('grid','layout-grid','网格视图')}${button('list','list','列表视图')}</div></div><div id="cards"></div><footer><span>© Deeps-Touch</span><a href="/cutbook/3dgs/">3DGS 制作指南 ↗</a><a href="/1217-pages/">所有页面 ↗</a><span>SPLAT ATLAS</span></footer></main>`;
   if(picks.length>1){
@@ -141,10 +141,10 @@ function viewer(item){
   const printVersion=item.id==='hoyo-backshell-v27'?'17':item.id==='hoyo-backshell-v26'?'16':item.id==='hoyo-backshell-v25'?'15':item.id==='hoyo-backshell-v24'?'14':item.id==='hoyo-backshell-v23'?'13':item.id==='hoyo-backshell-v22'?'12':item.id==='hoyo-backshell-v21'?'11':item.id==='hoyo-backshell-v20'?'10':/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
   const factory='https://deeps-touch.github.io/longtail-tit/';
   const zlKey=({'zhuoliang-backshell-v1711':'back','zhuoliang-backshell-v1710':'v1710','zhuoliang-backshell-v17':'v179','zhuoliang-backshell-v10d':'scan3','zhuoliang-backshell-v16':'v16','zhuoliang-backshell-v15':'solid','zhuoliang-backshell-v16b':'strip','zhuoliang-backshell-v14':'v14','zhuoliang-backshell-v13':'v13','zhuoliang-backshell-v14b':'v14b','zhuoliang-backshell-v12':'v12','zhuoliang-backshell-v11':'v11','zhuoliang-backshell-v10b':'v10b','zhuoliang-backshell-v10':'scan','zhuoliang-backshell-v10c':'scan2'})[item.id];
-  const sw=!localFiles&&/^(hz|zh)(10|11|12|13)$/.test(item.swap||'')?item.swap:'',baseURL='/longtail-tit/swap/',sx='?model='+sw.slice(0,2)+'&variant='+sw;
+  const sw=!localFiles&&/^(hz|zh)(10|11|12|13|14)$/.test(item.swap||'')?item.swap:'',baseURL='/longtail-tit/swap/',sx='?model='+sw.slice(0,2)+'&variant='+sw;
   const custom=!!sw||item.projectId==='zhuoliang-backshell'&&!!zlKey;
   const inspect=sw?baseURL+'inspect.html'+sx:factory+'inspect/?model=zhuoliang&variant='+zlKey;
-  const comparison=sw?baseURL+(sw==='zh13'?'comparezh13':sw==='hz13'?'compare13':sw.endsWith('10')?'compare11':'compare')+'.html'+sx:custom&&(item.type==='splat'?factory+'gscompare/':factory+'compare/?model=zhuoliang&a='+zlKey+'&b='+({back:'v1710',v1710:'back',v179:'v1710',v16:'back',solid:'v13',strip:'v14b',v14:'back',v13:'solid',v14b:'strip',v12:'back',v11:'solid',v10b:'strip'})[zlKey]);
+  const comparison=sw?baseURL+(sw==='zh13'?'comparezh13':sw==='hz14'?'compare14':sw==='hz13'?'compare13':sw.endsWith('10')?'compare11':'compare')+'.html'+sx:custom&&(item.type==='splat'?factory+'gscompare/':factory+'compare/?model=zhuoliang&a='+zlKey+'&b='+({back:'v1710',v1710:'back',v179:'v1710',v16:'back',solid:'v13',strip:'v14b',v14:'back',v13:'solid',v14b:'strip',v12:'back',v11:'solid',v10b:'strip'})[zlKey]);
   const printable=custom||printVersion!==undefined;
   const printPart=printVersion==='8'?'balance':printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
   const workshop=sw?baseURL+'print.html'+sx:printVersion==='17'?factory+'print/?series=v9&part=back&origin=v27':custom?factory+'viewer/?model=zhuoliang&variant='+(item.type==='splat'?'back':zlKey):printable?'print/?series='+ (printVersion==='16'?'v8':printVersion==='15'?'v7':printVersion==='14'?'v6':(+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(+printVersion>=13?'&origin=v'+(+printVersion+10):''):'';
@@ -157,7 +157,7 @@ function viewer(item){
       const text=item.type==='splat'?'高斯对比':'版本对比';
       root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="compareVersions" aria-label="'+text+'" title="'+text+'">'+icon('columns-2')+'<span>'+text+'</span></button>');
       el('compareVersions').onclick=()=>location.assign(comparison);
-      const options=sw?[['单版细看',inspect],['版本对比',comparison],['测量',workshop+'&tool=measure'],['切片',workshop+'&tool=slice'],['重量拆分',baseURL+'report.html#'+sw]]:[['单版细看',inspect],['版本对比',item.type==='splat'?factory+'compare/?model=zhuoliang&a=back&b=v12':comparison],['高斯对比',factory+'gscompare/'],['测量',workshop+'&tool=measure'],['切片',workshop+'&tool=slice'],['制作资料',factory+'#docs/zhuoliang'],['修边与孔位报告',factory+'docs/fair.html'],['中筋修订报告',factory+'docs/rib.html']];
+      const options=sw?[['单版细看',inspect],['版本对比',comparison],['测量',workshop+'&tool=measure'],['切片',workshop+'&tool=slice'],['重量拆分',baseURL+'report.html#'+sw],['历次报告与经验',baseURL+'notes.html']]:[['单版细看',inspect],['版本对比',item.type==='splat'?factory+'compare/?model=zhuoliang&a=back&b=v12':comparison],['高斯对比',factory+'gscompare/'],['测量',workshop+'&tool=measure'],['切片',workshop+'&tool=slice'],['制作资料',factory+'#docs/zhuoliang'],['修边与孔位报告',factory+'docs/fair.html'],['中筋修订报告',factory+'docs/rib.html']];
       el('details').insertAdjacentHTML('afterbegin','<div class="zlLinks">'+options.map(([name,url])=>'<a href="'+esc(url)+'">'+name+' ↗</a>').join('')+'</div>');
       root.querySelector('.viewer').classList.add('withZl');
     }
@@ -399,4 +399,4 @@ function route(){
   gallery();
 }
 window.onhashchange=route;
-try{published=items=validate(await (await fetch('./catalog.json?v=zh130',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
+try{published=items=validate(await (await fetch('./catalog.json?v=hz140',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
