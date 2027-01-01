@@ -19,6 +19,8 @@
 灼凉 v1.7.11 按实拍精修尾弧与加强筋。保留 v1.7.10、实拍高斯 v1.0d 及更早版本。对照见 https://deeps-touch.github.io/longtail-tit/docs/refine1711.html 。
 
 ## 两个独立后壳项目 · 59 cm 四槽
+- [灼河 v1.7 尾弧复核](https://deeps-touch.github.io/longtail-tit/swap/report17.html#zh17)　以灼凉 v1.7.11 为参照，调整尾筋弧度与两侧过渡。保留河妖外形、四槽锁座、v2.7.3 双阶锁舌和 53 个三角孔。
+- [原灼凉、灼河 v1.6 与 v1.7 同机位尾弧](https://deeps-touch.github.io/longtail-tit/swap/comparezh17.html?view=tail&mode=three&light=side)　实物配合与强度待验证。
 - [互换版 v1.6 结构复核](https://deeps-touch.github.io/longtail-tit/swap/report16.html)　59 cm 四槽。前脸实配与强度待验证。
 - [河灼版 v1.6](https://deeps-touch.github.io/longtail-tit/swap/compare16.html?model=hz)　四槽锁台从边筋向壳口延伸。修顺轴筒两侧肩部和铭牌上沿，保留灼凉接口及 69 孔。
 - [灼河版 v1.6](https://deeps-touch.github.io/longtail-tit/swap/comparezh16.html?model=zh)　沿用河妖的外形和四槽锁座。移植河妖 v2.7.3 双阶锁舌，对照灼凉 v1.7.11 调整尾弧与边筋留边，保留 53 孔。
