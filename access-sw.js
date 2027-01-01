@@ -25,7 +25,7 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url),p=url.pathname;
  if(url.origin!==location.origin||req.method!=='GET')return;
- const file=/^\/longtail-tit\/viewer\/files\/(?:(fair|smooth|trial|zl17|zl17bare|zl1710|zl1710bare|zl1711|zl1711bare|hoyo27|hoyo27bare|hoyo272|hoyo272bare|hoyo272blank|hoyo272trial|hoyo273|hoyo273bare|hoyo273blank|hoyo273trial|hoyo274|hoyo274bare|hoyo274blank|hoyo274trial|hoyo275|hoyo275bare|hoyo275blank|hoyo275trial|hoyo27[67](?:bare|blank|less|more|trial(?:less|more)?|ear)?)(_lite)?\.(stl|3mf|glb|bin)|scan3(?:_lite)?\.ply|ZL_(?:Fair|17|1710|1711)Sizing\.zip)$/.test(p);
+ const file=/^\/longtail-tit\/viewer\/files\/(?:(fair|smooth|trial|zl17|zl17bare|zl1710|zl1710bare|zl1711|zl1711bare|hoyo27|hoyo27bare|hoyo272|hoyo272bare|hoyo272blank|hoyo272trial|hoyo273|hoyo273bare|hoyo273blank|hoyo273trial|hoyo274|hoyo274bare|hoyo274blank|hoyo274trial|hoyo275|hoyo275bare|hoyo275blank|hoyo275trial|hoyo27[678](?:bare|blank|less|more|trial(?:less|more)?|earB?)?)(_lite)?\.(stl|3mf|glb|bin)|scan3(?:_lite)?\.ply|ZL_(?:Fair|17|1710|1711)Sizing\.zip)$/.test(p);
  if(!file&&!(req.mode==='navigate'&&/(\/|\.html)$/.test(p)))return;
  event.respondWith((async()=>{
   const key=await valid().catch(()=>null);
@@ -34,7 +34,7 @@ self.addEventListener('fetch',event=>{
   if(!r.ok||!key||r.redirected)return r;
   if(file){
    let body=await decrypt(new Uint8Array(await r.arrayBuffer()),key,p);
-   if(/^\/longtail-tit\/viewer\/files\/hoyo27[67][a-z_]*\.(?:glb|stl)$/.test(p)){
+   if(/^\/longtail-tit\/viewer\/files\/hoyo27[678][a-z_]*\.(?:glb|stl)$/.test(p)){
     body=await new Response(new Blob([body]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
    }
    const mime=p.endsWith('.glb')?'model/gltf-binary':'application/octet-stream';

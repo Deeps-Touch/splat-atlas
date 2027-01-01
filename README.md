@@ -1,5 +1,9 @@
 # 浮光图册 · Splat Atlas
 
+河妖 **v2.7.8 双侧耳后** · 59 cm 四槽。两侧回缩 1.05 mm，内收 0.35 mm，沿用 v2.7.7 舌根直角。
+[2.7.5 至 2.7.8 差异热图](https://deeps-touch.github.io/longtail-tit/compare/?model=hoyo&a=v31&b=v34&m=heat&max=.5) · [头壳设计台](https://deeps-touch.github.io/longtail-tit/designer/?model=hy&rev=278&view=earB) · [查看双侧](https://deeps-touch.github.io/longtail-tit/inspect/?model=hoyo&variant=v34&quality=high&view=2)
+
+
 ## 河妖后壳与头壳设计台
 
 [头壳设计台 1.3](https://deeps-touch.github.io/longtail-tit/designer/) · [使用图解](https://deeps-touch.github.io/longtail-tit/designer/guide/) · [v2.7.7 舌根近看](https://deeps-touch.github.io/splat-atlas/#work/hoyo-backshell-v33?quality=full&view=2) · [与 v2.7.6 对比](https://deeps-touch.github.io/longtail-tit/designer/change/)
