@@ -25,7 +25,7 @@ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',event=>{
  const req=event.request,url=new URL(req.url),p=url.pathname;
  if(url.origin!==location.origin||req.method!=='GET')return;
- const file=/^\/longtail-tit\/viewer\/files\/(?:(fair|smooth|trial|zl17|zl17bare|zl1710|zl1710bare|zl1711|zl1711bare|hoyo27|hoyo27bare|hoyo272|hoyo272bare|hoyo272blank|hoyo272trial)(_lite)?\.(stl|3mf|glb|bin)|scan3(?:_lite)?\.ply|ZL_(?:Fair|17|1710|1711)Sizing\.zip)$/.test(p);
+ const file=/^\/longtail-tit\/viewer\/files\/(?:(fair|smooth|trial|zl17|zl17bare|zl1710|zl1710bare|zl1711|zl1711bare|hoyo27|hoyo27bare|hoyo272|hoyo272bare|hoyo272blank|hoyo272trial|hoyo273|hoyo273bare|hoyo273blank|hoyo273trial)(_lite)?\.(stl|3mf|glb|bin)|scan3(?:_lite)?\.ply|ZL_(?:Fair|17|1710|1711)Sizing\.zip)$/.test(p);
  if(!file&&!(req.mode==='navigate'&&/(\/|\.html)$/.test(p)))return;
  event.respondWith((async()=>{
   const key=await valid().catch(()=>null);

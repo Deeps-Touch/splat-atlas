@@ -1,6 +1,6 @@
 import {createProjects,sortOptions,showEditions} from './projects.js?v=1711';
 import {lighting} from './lighting.js?v=1711';
-import {filesFor,renderArchive} from './docs.js?v=hy272';
+import {filesFor,renderArchive} from './docs.js?v=hy273';
 const root=document.querySelector('#app');
 const labels={model:'三维模型',splat:'高斯泼溅',photo:'照片',video:'视频',pano:'360° 全景','pano-video':'360° 视频',link:'外部视频'};
 const glyphs={model:'shapes',splat:'box',photo:'image',video:'film',pano:'orbit','pano-video':'view',link:'external-link'};
@@ -92,12 +92,12 @@ function card(item){
    '</div><div class="caption"><div><h3>'+(item.recommended?'<span class="trialStar" title="'+esc(item.recommended)+'">★</span> ':'')+esc(title)+'</h3><small>'+esc(note)+'</small></div>'+icon('arrow-up-right')+'</div></a>'+action+'</article>'
 }
 function gallery(){
-  const picks=projects().collapse(items).filter(x=>projects().members(x).some(t=>['splat','model'].includes(t.type))).sort((a,b)=>+(!localFiles&&b.id==='hoyo-backshell-v28')-+(!localFiles&&a.id==='hoyo-backshell-v28')).slice(0,6);
+  const picks=projects().collapse(items).filter(x=>projects().members(x).some(t=>['splat','model'].includes(t.type))).sort((a,b)=>+(!localFiles&&b.id==='hoyo-backshell-v29')-+(!localFiles&&a.id==='hoyo-backshell-v29')).slice(0,6);
   const item=picks[featured]||items[0];previous='#gallery';
   const hero=!item?'':`<section class="hero"><div class="reel">${picture(item,item.cover)}${item.preview?`<video id="film" ${item.id==='guitar-699'?'data-portrait':''} muted playsinline loop preload="metadata"  poster="${esc(media(item.cover))}" src="${esc(media(item.preview))}"></video>`:''}</div><div class="shade"></div>
     <div class="heroText"><div class="kicker"><b></b> 精选作品 <span>/</span> ${esc(item.date?.replaceAll('-','.'))}</div><h1>${esc(item.title)}</h1>
     <div class="sub">${icon(glyphs[item.type])}${labels[item.type]}<em></em>${esc(item.series||'个人作品')}${item.count?`<em></em>${Number(item.count).toLocaleString('en-US')} 点`:''}</div>
-    <div class="heroActions">${item.id==='hoyo-backshell-v28'&&!localFiles?'<a href="docs/hoyo272.html">锁舌改动与试件 ↗</a>':''}${item.swap&&!localFiles?'<a href="/longtail-tit/swap/notes.html">互换项目档案 ↗</a>':''}<a class="primary" href="${link(item)}${item.id==='hoyo-backshell-v28'?'?view=2':''}">${item.id==='hoyo-backshell-v28'?'近看锁舌':item.type==='splat'||item.type==='model'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
+    <div class="heroActions">${item.id==='hoyo-backshell-v29'&&!localFiles?'<a href="docs/hoyo273.html">锁舌改动与试件 ↗</a>':''}${item.swap&&!localFiles?'<a href="/longtail-tit/swap/notes.html">互换项目档案 ↗</a>':''}<a class="primary" href="${link(item)}${item.id==='hoyo-backshell-v29'?'?view=2':''}">${item.id==='hoyo-backshell-v29'?'近看台阶':item.type==='splat'||item.type==='model'?'进入三维场景':'打开作品'} ${icon('arrow-up-right')}</a>${localFiles?'':button('share','share-2','分享作品')}</div></div>
     ${item.preview?`<div class="movie">${button('play','play','播放预览')}<span>动态预览</span><div><i id="progress"></i></div></div>`:''}</section>`;
   root.innerHTML=header()+`<main class="wrap home">${hero}<div class="tools"><h2>${localFiles?'本地作品':'全部作品'} <sup id="number"></sup></h2>${filters()}<label class="projectSort">${icon('arrow-down-wide-narrow')}<select aria-label="项目排序" id="projectSort">${sortOptions(projectOrder)}</select></label><div class="switch">${button('grid','layout-grid','网格视图')}${button('list','list','列表视图')}</div></div><div id="cards"></div><footer><span>© Deeps-Touch</span><a href="/cutbook/3dgs/">3DGS 制作指南 ↗</a><a href="/1217-pages/">所有页面 ↗</a><span>SPLAT ATLAS</span></footer></main>`;
   if(picks.length>1){
@@ -135,10 +135,10 @@ function viewer(item){
   document.body.className='viewing';document.title=item.title+' · '+(item.id==='1223-babaozhou'?'12.23 高斯测试':'浮光图册');
   const external=safeURL(item.original||'');
   root.innerHTML=`<main class="viewer"><div id="stage"></div><div class="topView"><a href="${esc(previous)}" class="round" aria-label="返回">${icon('arrow-left')}</a><div class="viewName"><strong>${esc(fullTitle(item))}</strong><small>${esc([labels[item.type],stamp(item)].filter(Boolean).join('　·　'))}</small></div><div class="viewMenu">${item.lite?'<select id="quality" aria-label="模型画质"><option value="lite">轻量</option><option value="full">高清</option></select>':''}${item.type!=='link'?button('download','download','下载'):''}${button('info','info','作品信息')}${localFiles?'':button('share','share-2','分享作品')}${button('fullscreen','maximize','全屏')}</div></div>
-  <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">${item.id==='hoyo-backshell-v28'?'锁舌修订说明':'打开原件链接'} ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
+  <div id="loading" role="status"></div><div id="bottom"></div><article hidden id="details"><div class="map-title"><h2>${esc(item.title)}</h2>${button('close','x','关闭')}</div><p>${esc(item.description||item.series)}</p><p id="stats"></p>${item.place?`<p>${esc(item.place)}</p>`:''}${item.original&&external?`<a href="${esc(external)}" target="_blank" rel="noopener">${item.id==='hoyo-backshell-v29'?'锁舌修订说明':'打开原件链接'} ↗</a>`:''}${localFiles&&item.archive?`<p>本地原件：${esc(item.archive)}</p>`:''}${immersive?'<hr><p>拖动旋转，滚轮或按钮缩放。高斯场景支持双指捏合、双指平移和鼠标右键平移。按 R 复位，按 F 切换全屏。</p>':''}</article></main>`;
   const stage=el('stage'),bottom=el('bottom'),loading=el('loading');
   const archive=!localFiles&&filesFor(item,{icon,esc});
-  const printVersion=item.id==='hoyo-backshell-v28'?'18':item.id==='hoyo-backshell-v27'?'17':item.id==='hoyo-backshell-v26'?'16':item.id==='hoyo-backshell-v25'?'15':item.id==='hoyo-backshell-v24'?'14':item.id==='hoyo-backshell-v23'?'13':item.id==='hoyo-backshell-v22'?'12':item.id==='hoyo-backshell-v21'?'11':item.id==='hoyo-backshell-v20'?'10':/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
+  const printVersion=item.id==='hoyo-backshell-v29'?'19':item.id==='hoyo-backshell-v28'?'18':item.id==='hoyo-backshell-v27'?'17':item.id==='hoyo-backshell-v26'?'16':item.id==='hoyo-backshell-v25'?'15':item.id==='hoyo-backshell-v24'?'14':item.id==='hoyo-backshell-v23'?'13':item.id==='hoyo-backshell-v22'?'12':item.id==='hoyo-backshell-v21'?'11':item.id==='hoyo-backshell-v20'?'10':/^hoyo-backshell-v1([0-9])$/.exec(item.id)?.[1];
   const factory='https://deeps-touch.github.io/longtail-tit/';
   const zlKey=({'zhuoliang-backshell-v1711':'back','zhuoliang-backshell-v1710':'v1710','zhuoliang-backshell-v17':'v179','zhuoliang-backshell-v10d':'scan3','zhuoliang-backshell-v16':'v16','zhuoliang-backshell-v15':'solid','zhuoliang-backshell-v16b':'strip','zhuoliang-backshell-v14':'v14','zhuoliang-backshell-v13':'v13','zhuoliang-backshell-v14b':'v14b','zhuoliang-backshell-v12':'v12','zhuoliang-backshell-v11':'v11','zhuoliang-backshell-v10b':'v10b','zhuoliang-backshell-v10':'scan','zhuoliang-backshell-v10c':'scan2'})[item.id];
   const sw=!localFiles&&/^(hz|zh)(10|11|12|13|14|15)$/.test(item.swap||'')?item.swap:'',baseURL='/longtail-tit/swap/',sx='?model='+sw.slice(0,2)+'&variant='+sw;
@@ -147,7 +147,7 @@ function viewer(item){
   const comparison=sw?baseURL+(sw==='zh15'?'comparezh15':sw==='hz15'?'compare15':sw==='zh13'?'comparezh13':sw==='hz14'?'compare14':sw==='hz13'?'compare13':sw.endsWith('10')?'compare11':'compare')+'.html'+sx:custom&&(item.type==='splat'?factory+'gscompare/':factory+'compare/?model=zhuoliang&a='+zlKey+'&b='+({back:'v1710',v1710:'back',v179:'v1710',v16:'back',solid:'v13',strip:'v14b',v14:'back',v13:'solid',v14b:'strip',v12:'back',v11:'solid',v10b:'strip'})[zlKey]);
   const printable=custom||printVersion!==undefined;
   const printPart=printVersion==='8'?'balance':printVersion==='3'?'mark':['4','7'].includes(printVersion)?'light':'back';
-  const workshop=sw?baseURL+'print.html'+sx:printVersion==='18'?factory+'print/?series=v10&part=back&origin=v28':printVersion==='17'?factory+'print/?series=v9&part=back&origin=v27':custom?factory+'viewer/?model=zhuoliang&variant='+(item.type==='splat'?'back':zlKey):printable?'print/?series='+ (printVersion==='16'?'v8':printVersion==='15'?'v7':printVersion==='14'?'v6':(+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(+printVersion>=13?'&origin=v'+(+printVersion+10):''):'';
+  const workshop=sw?baseURL+'print.html'+sx:printVersion==='19'?factory+'print/?series=v11&part=back&origin=v29':printVersion==='18'?factory+'print/?series=v10&part=back&origin=v28':printVersion==='17'?factory+'print/?series=v9&part=back&origin=v27':custom?factory+'viewer/?model=zhuoliang&variant='+(item.type==='splat'?'back':zlKey):printable?'print/?series='+ (printVersion==='16'?'v8':printVersion==='15'?'v7':printVersion==='14'?'v6':(+printVersion>=12)?'v5':printVersion==='11'?'v4':printVersion==='10'?'v3':+printVersion>=5?'v2':'v1')+'&part='+printPart+(+printVersion>=13?'&origin=v'+(+printVersion+10):''):'';
   const printUrl=custom?workshop+'&tool=fit':workshop;
   const printButton=printable?'<a class="workshopLink" href="'+printUrl+'">'+icon('printer')+'<span>打印工作台</span></a>':'';
   if(printable){
@@ -162,7 +162,7 @@ function viewer(item){
       root.querySelector('.viewer').classList.add('withZl');
     }
     if(!localFiles&&!custom){
-      const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19','16,20','20,21','21,22','22,23','23,24','24,25','25,26','23,27','27,28'];
+      const pairMap=['10,15','11,19','12,16','13,16','14,17','15,19','12,16','16,17','16,18','11,19','16,20','20,21','21,22','22,23','23,24','24,25','25,26','23,27','27,28','28,29'];
       const [va,vb]=pairMap[+printVersion].split(',');
       const compare=(+printVersion>=17?factory:'')+'compare/?a=v'+va+'&b=v'+vb+(+vb>=20&&+vb<=22?'&view=0.000276,-0.0265,0.0435,0.000276,-0.134848,0.021662':'');
       root.querySelector('.viewMenu').insertAdjacentHTML('afterbegin','<button id="compareVersions" aria-label="版本对比" title="版本对比 · 并排、滑动和毫米热图">'+icon('columns-2')+'<span>版本对比</span></button>');
@@ -173,7 +173,7 @@ function viewer(item){
   const downloads=printButton+(sw?['3mf','stl','glb'].map(ext=>'<a href="#asset-'+sw+'.'+ext+'" download="'+item.title+'_'+item.version+'_59cm.'+ext+'">'+icon('download')+'<span>59 cm · '+ext.toUpperCase()+'</span></a>').join(''):downloadLinks(item))+(archive?archive.direct+archive.more:''),pair=item.pair&&items.find(entry=>entry.id===item.pair);
   if(archive)el('details').insertAdjacentHTML('beforeend',archive.more);
   if(item.walk)el('details').insertAdjacentHTML('beforeend','<p>步行模式 · WASD 移动，拖动环视，空格跳跃，Shift 加速。准星瞄准附近地面，E 搭建，Q 拆除，R 回起点，Esc 退出。方块仅保存在此浏览器中。墙体与台阶碰撞为近似范围。</p>');
-  el('details').insertAdjacentHTML('beforeend',`<dl class="metadata"><dt>${item.id==='hoyo-backshell-v28'?'修订日期':'拍摄时间'}</dt><dd>${esc(stamp(item)||'未记录')}</dd>${item.filename?`<dt>文件名</dt><dd>${esc(item.filename)}</dd>`:''}${item.width?`<dt>原图尺寸</dt><dd>${item.width} × ${item.height}</dd>`:''}${isLocated(item)?`<dt>GPS · WGS84</dt><dd>${item.location.join(', ')}</dd>`:''}</dl>${isLocated(item)?'<button id="locate">'+icon('map-pin')+' 在地图中查看</button>':''}`);
+  el('details').insertAdjacentHTML('beforeend',`<dl class="metadata"><dt>${['hoyo-backshell-v29','hoyo-backshell-v28'].includes(item.id)?'修订日期':'拍摄时间'}</dt><dd>${esc(stamp(item)||'未记录')}</dd>${item.filename?`<dt>文件名</dt><dd>${esc(item.filename)}</dd>`:''}${item.width?`<dt>原图尺寸</dt><dd>${item.width} × ${item.height}</dd>`:''}${isLocated(item)?`<dt>GPS · WGS84</dt><dd>${item.location.join(', ')}</dd>`:''}</dl>${isLocated(item)?'<button id="locate">'+icon('map-pin')+' 在地图中查看</button>':''}`);
   if(el('locate'))el('locate').onclick=()=>{mapState={focus:item.id};kind=query=year='';location.hash='#map'};
   if(el('download')){
     root.querySelector('.viewer').insertAdjacentHTML('beforeend',`<div id="saveList" hidden><div>下载文件${button('closeSave','x','关闭下载')}</div>${downloads}</div>`);
@@ -216,7 +216,7 @@ function viewer(item){
   document.addEventListener('fullscreenchange',fsChange);
   function keys(event){if(live?.walk?.active)return;if(['SELECT','INPUT'].includes(event.target.tagName))return;if(event.key==='Escape'){el('details').hidden=true;if(el('saveList'))el('saveList').hidden=true}if(event.key==='ArrowLeft')root.querySelector('.prev')?.click();if(event.key==='ArrowRight')root.querySelector('.next')?.click();if(event.key.toLowerCase()==='r')el('reset')?.click();if(event.key.toLowerCase()==='f')el('fullscreen').click()}
   document.addEventListener('keydown',keys);
-  if(item.id==='hoyo-backshell-v28'&&new URLSearchParams(location.hash.split('?')[1]).get('quality')==='full')lite=false; if(el('quality')){el('quality').value=lite?'lite':'full';el('quality').onchange=()=>{lite=el('quality').value==='lite';load()}}
+  if(['hoyo-backshell-v29','hoyo-backshell-v28'].includes(item.id)&&new URLSearchParams(location.hash.split('?')[1]).get('quality')==='full')lite=false; if(el('quality')){el('quality').value=lite?'lite':'full';el('quality').onchange=()=>{lite=el('quality').value==='lite';load()}}
   function movie(message=''){
     cycle++;stop();const src=media(item.preview)||media(item.cover);
     stage.innerHTML=hasMovie?`<video class="screen" autoplay muted controls loop playsinline src="${esc(src)}"></video>`:`<img class="screen" src="${esc(src)}" alt="${esc(item.title)}">`;
@@ -399,4 +399,4 @@ function route(){
   gallery();
 }
 window.onhashchange=route;
-try{published=items=validate(await (await fetch('./catalog.json?v=swap150',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}
+try{published=items=validate(await (await fetch('./catalog.json?v=hy273',{cache:'no-cache'})).json());route()}catch(error){root.innerHTML='<p class="empty">图册加载失败，请检查网络后刷新。</p>';console.error(error)}

@@ -1,3 +1,9 @@
+## 河妖 v2.7.3 锁舌双阶 · 2027.01.01
+锁舌左右增加窄台面和第二道转折，重做台阶下沿，外端渐收。微调舌顶弧线，修整方台旁两个通风孔的孔缘。保留直立侧壁、其余 67 孔、字牌和四槽锁座。需试印确认。
+- [修订记录与试装要点](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/run-hoyo-backshell-v29.txt)
+- [新版与试件](https://deeps-touch.github.io/splat-atlas/docs/hoyo273.html) · [两版同机位对比](https://deeps-touch.github.io/longtail-tit/compare/?model=hoyo&a=v28&b=v29) · [打印工作台](https://deeps-touch.github.io/longtail-tit/print/?series=v11&part=back&origin=v29)
+- 上一版为河妖 v2.7.2。灼凉、河灼版和灼河版保持各自版本。
+
 ## 河妖 v2.7.2 锁舌直边 · 2027.01.01
 锁舌根部两侧改成直立侧壁，修顺舌背与环筋的衔接，细化两侧短台和相邻方台。保留舌顶弧线、69 个通风孔和四槽锁座。先试印锁舌与锁座，核对前脸装配。
 - [修订记录与试装要点](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/run-hoyo-backshell-v28.txt)
