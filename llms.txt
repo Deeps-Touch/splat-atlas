@@ -7,6 +7,9 @@
 灼凉 v1.7.11 按实拍精修尾弧与加强筋。保留 v1.7.10、实拍高斯 v1.0d 及更早版本。对照见 https://deeps-touch.github.io/longtail-tit/docs/refine1711.html 。
 
 ## 两个独立后壳项目 · 59 cm 四槽
+- [互换版 v1.5 结构复核](https://deeps-touch.github.io/longtail-tit/swap/report15.html)　59 cm 四槽。前脸实配与强度待验证。
+- [河灼版 v1.5](https://deeps-touch.github.io/longtail-tit/swap/compare15.html?model=hz)　保留灼凉外形、轴筒和四槽锁座。参照河妖的宽筋截面修顺三道横筋与边筋，按左右对应关系重排 69 孔，保留凹刻铭牌。
+- [灼河版 v1.5](https://deeps-touch.github.io/longtail-tit/swap/comparezh15.html?model=zh)　保留河妖外形、舌片、凸台和四槽锁座。按灼凉 v1.7.11 调整边筋与尾部两侧的过渡，在单拱筋两侧重排 53 个三角孔。
 - [互换项目历次报告与建模经验](https://deeps-touch.github.io/longtail-tit/swap/notes.html)
 - [河灼版 v1.4](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?model=hz&variant=hz14&view=13&quality=high)　按原河妖的三道横筋和周边宽筋重建四个孔区，调整 69 孔并保留灼凉轴筒与锁座。
 - [灼河版 v1.3](https://deeps-touch.github.io/longtail-tit/swap/inspect.html?model=zh&variant=zh13&view=15&quality=high)　从原灼凉提取横筋、边筋和壳口间距，修顺两侧交汇处。53 个三角孔按对应曲面重新定位，保留河妖外形与接口。
