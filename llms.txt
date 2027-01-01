@@ -1,3 +1,9 @@
+## 河妖 v2.7.5 舌背及窄棱精修 · 2027.01.01
+修整舌背后，舌尖中央厚 4.40 mm，向两端渐薄至 3.30 mm，均按圆角前的截面计。前脸贴合面在 v2.7.4 基础上继续内退，中央增加 0.10 mm、两端增加 0.06 mm，累计分别为 0.30 mm 和 0.22 mm。两侧斜面顺着壳内方向延长过渡，保留原来的止挡面。从内壁看，右侧窄棱中段压低 0.18 mm，左侧中段压低 0.11 mm。请先用锁舌试件与前脸试装，核对实际间隙。
+- [修订记录与试装要点](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/run-hoyo-backshell-v31.txt)
+- [新版与试件](https://deeps-touch.github.io/splat-atlas/docs/hoyo275.html) · [两版同机位对比](https://deeps-touch.github.io/longtail-tit/compare/?model=hoyo&a=v30&b=v31) · [打印工作台](https://deeps-touch.github.io/longtail-tit/print/?series=v13&part=back&origin=v31)
+- 上一版为河妖 v2.7.4。灼凉、河灼版和灼河版保持各自版本。
+
 ## 河妖 v2.7.4 锁舌内退 · 2027.01.01
 59 cm 基准版的锁舌向内退，中心处内退 0.20 mm，向两肩逐渐过渡到约 0.16 mm。两侧台阶的凸棱降低，下沿按原件轮廓重新拟合。锁舌宽度、厚度和伸出长度不变。实际间隙尚未确认，请先试印锁舌并与前脸试装。
 - [修订记录与试装要点](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/run-hoyo-backshell-v30.txt)

@@ -10164,6 +10164,430 @@
       }
     },
     {
+      "id": "hoyo-backshell-v31",
+      "title": "河妖 · Kigurumi 后壳",
+      "variant": "v2.7.5 舌背及窄棱精修",
+      "short": "舌背及窄棱精修",
+      "series": "v2.7.5 · 舌背及窄棱精修",
+      "type": "model",
+      "pair": "hoyo-backshell-v30",
+      "description": "修整舌背后，舌尖中央厚 4.40 mm，向两端渐薄至 3.30 mm，均按圆角前的截面计。前脸贴合面在 v2.7.4 基础上继续内退，中央增加 0.10 mm、两端增加 0.06 mm，累计分别为 0.30 mm 和 0.22 mm。两侧斜面顺着壳内方向延长过渡，保留原来的止挡面。从内壁看，右侧窄棱中段压低 0.18 mm，左侧中段压低 0.11 mm。请先用锁舌试件与前脸试装，核对实际间隙。",
+      "date": "2027-01-01",
+      "target": [
+        0,
+        0,
+        0
+      ],
+      "views": [
+        {
+          "name": "整体",
+          "eye": [
+            -0.368,
+            0.171,
+            0.572
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "锁舌全貌",
+          "eye": [
+            0,
+            -0.055,
+            0.117
+          ],
+          "target": [
+            0,
+            0.135,
+            0.056
+          ],
+          "close": true
+        },
+        {
+          "name": "左台阶",
+          "eye": [
+            -0.06,
+            0.08,
+            0.1
+          ],
+          "target": [
+            -0.039,
+            0.132,
+            0.051
+          ],
+          "close": true
+        },
+        {
+          "name": "右台阶",
+          "eye": [
+            0.06,
+            0.08,
+            0.1
+          ],
+          "target": [
+            0.039,
+            0.132,
+            0.051
+          ],
+          "close": true
+        },
+        {
+          "name": "台阶近看",
+          "eye": [
+            -0.046,
+            0.101,
+            0.083
+          ],
+          "target": [
+            -0.03,
+            0.133,
+            0.051
+          ],
+          "close": true
+        },
+        {
+          "name": "左孔缘",
+          "eye": [
+            -0.022,
+            0.066,
+            0.008
+          ],
+          "target": [
+            -0.039,
+            0.134,
+            -0.01
+          ],
+          "close": true
+        },
+        {
+          "name": "右孔缘",
+          "eye": [
+            0.022,
+            0.066,
+            0.008
+          ],
+          "target": [
+            0.039,
+            0.134,
+            -0.012
+          ],
+          "close": true
+        },
+        {
+          "name": "舌顶弧线",
+          "eye": [
+            0,
+            0.042,
+            0.087
+          ],
+          "target": [
+            0,
+            0.128,
+            0.066
+          ],
+          "close": true
+        },
+        {
+          "name": "装入方向",
+          "eye": [
+            -9.6e-05,
+            0.055795,
+            0.208729
+          ],
+          "target": [
+            -7.4e-05,
+            0.134778,
+            0.055937
+          ],
+          "close": true
+        },
+        {
+          "name": "前脸贴合面",
+          "eye": [
+            -0.046,
+            0.097,
+            0.122
+          ],
+          "target": [
+            -0.031,
+            0.135,
+            0.054
+          ],
+          "close": true
+        },
+        {
+          "name": "锁舌侧看",
+          "eye": [
+            -0.094,
+            0.111,
+            0.074
+          ],
+          "target": [
+            -0.017,
+            0.131,
+            0.061
+          ],
+          "close": true
+        },
+        {
+          "name": "右侧凸棱",
+          "eye": [
+            0.049654,
+            0.076483,
+            0.050575
+          ],
+          "target": [
+            0.039906,
+            0.132424,
+            0.051348
+          ],
+          "close": true
+        },
+        {
+          "name": "左侧凸棱",
+          "eye": [
+            -0.050344,
+            0.07693,
+            0.050792
+          ],
+          "target": [
+            -0.040093,
+            0.132782,
+            0.051522
+          ],
+          "close": true
+        },
+        {
+          "name": "沿舌尖仰看",
+          "eye": [
+            -0.000261,
+            0.03799,
+            0.169132
+          ],
+          "target": [
+            -8.4e-05,
+            0.132083,
+            0.056795
+          ],
+          "close": true
+        },
+        {
+          "name": "舌尖厚度",
+          "eye": [
+            0,
+            0.081,
+            0.147
+          ],
+          "target": [
+            0,
+            0.128,
+            0.068
+          ],
+          "close": true
+        },
+        {
+          "name": "左舌根",
+          "eye": [
+            -0.056,
+            0.063,
+            0.108
+          ],
+          "target": [
+            -0.024,
+            0.133,
+            0.052
+          ],
+          "close": true
+        },
+        {
+          "name": "右舌根",
+          "eye": [
+            0.056,
+            0.063,
+            0.108
+          ],
+          "target": [
+            0.024,
+            0.133,
+            0.052
+          ],
+          "close": true
+        },
+        {
+          "name": "舌背",
+          "eye": [
+            0.005,
+            0.065,
+            0.016
+          ],
+          "target": [
+            0,
+            0.128,
+            0.046
+          ],
+          "close": true
+        },
+        {
+          "name": "内腔",
+          "eye": [
+            0.0,
+            0.0,
+            0.71422
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "外壁",
+          "eye": [
+            -0.2814,
+            0.1876,
+            -0.62176
+          ],
+          "target": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "name": "字牌",
+          "eye": [
+            0.000276,
+            -0.0265,
+            0.0435
+          ],
+          "target": [
+            0.000276,
+            -0.134848,
+            0.021662
+          ]
+        },
+        {
+          "name": "装配孔",
+          "eye": [
+            -0.241,
+            -0.043,
+            0.126
+          ],
+          "target": [
+            -0.108,
+            0,
+            0.048
+          ]
+        },
+        {
+          "name": "凸台",
+          "eye": [
+            0.009,
+            -0.028,
+            0.061
+          ],
+          "target": [
+            0,
+            0.132,
+            0.016
+          ]
+        },
+        {
+          "name": "锁座 A",
+          "eye": [
+            -0.2153849348242322,
+            -0.010077347970225905,
+            0.07581524220668363
+          ],
+          "up": [
+            -0.24359267475589827,
+            -0.033033059375700675,
+            -0.9693149260140115
+          ],
+          "target": [
+            -0.109235,
+            2.7e-05,
+            0.048795000000000005
+          ],
+          "close": true
+        },
+        {
+          "name": "锁座 B",
+          "eye": [
+            0.21414599476377424,
+            -0.010082049115370783,
+            0.08016365576005835
+          ],
+          "up": [
+            0.28461761642615463,
+            -0.02020349956545615,
+            -0.9584282085921737
+          ],
+          "target": [
+            0.10920099999999999,
+            1.7e-05,
+            0.048786
+          ],
+          "close": true
+        }
+      ],
+      "fov": 40,
+      "cover": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275.webp",
+      "thumbnail": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275.webp",
+      "bg": "#253136",
+      "noPose": true,
+      "original": "https://deeps-touch.github.io/longtail-tit/swap/",
+      "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275.glb",
+      "srcBytes": 16788924,
+      "sun": 1.28,
+      "light": 2.68,
+      "fabrication": [
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275.3mf",
+          "label": "舌背及窄棱精修 · 裸壳 3MF",
+          "file": "河妖_v2.7.5_59cm.3mf",
+          "bytes": 10961032,
+          "download": "河妖_v2.7.5_59cm.3mf"
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275.stl",
+          "label": "舌背及窄棱精修 · 裸壳 STL",
+          "file": "河妖_v2.7.5_59cm.stl",
+          "bytes": 30091584,
+          "download": "河妖_v2.7.5_59cm.stl"
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275bare.glb",
+          "label": "舌背及窄棱精修 · 裸壳 GLB",
+          "file": "河妖_v2.7.5_59cm.glb",
+          "bytes": 16297608,
+          "download": "河妖_v2.7.5_59cm.glb"
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275trial.stl",
+          "label": "锁舌试件 · STL",
+          "file": "河妖_v2.7.5_59cm_锁舌试件.stl",
+          "download": "河妖_v2.7.5_59cm_锁舌试件.stl",
+          "bytes": 1682784
+        },
+        {
+          "href": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275trial.3mf",
+          "label": "锁舌试件 · 3MF",
+          "file": "河妖_v2.7.5_59cm_锁舌试件.3mf",
+          "download": "河妖_v2.7.5_59cm_锁舌试件.3mf",
+          "bytes": 677442
+        }
+      ],
+      "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo275_lite.glb",
+      "liteBytes": 4619852,
+      "preferred": true,
+      "recommended": "舌背及窄棱精修",
+      "detachable": true
+    },
+    {
       "id": "hoyo-backshell-v30",
       "title": "河妖 · Kigurumi 后壳",
       "variant": "v2.7.4 锁舌内退",
@@ -10476,6 +10900,62 @@
             0.048786
           ],
           "close": true
+        },
+        {
+          "name": "右侧凸棱",
+          "eye": [
+            0.049654,
+            0.076483,
+            0.050575
+          ],
+          "target": [
+            0.039906,
+            0.132424,
+            0.051348
+          ],
+          "close": true
+        },
+        {
+          "name": "左侧凸棱",
+          "eye": [
+            -0.050344,
+            0.07693,
+            0.050792
+          ],
+          "target": [
+            -0.040093,
+            0.132782,
+            0.051522
+          ],
+          "close": true
+        },
+        {
+          "name": "沿舌尖仰看",
+          "eye": [
+            -0.000261,
+            0.03799,
+            0.169132
+          ],
+          "target": [
+            -8.4e-05,
+            0.132083,
+            0.056795
+          ],
+          "close": true
+        },
+        {
+          "name": "舌尖厚度",
+          "eye": [
+            0,
+            0.081,
+            0.147
+          ],
+          "target": [
+            0,
+            0.128,
+            0.068
+          ],
+          "close": true
         }
       ],
       "fov": 40,
@@ -10483,7 +10963,7 @@
       "thumbnail": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo274.webp",
       "bg": "#253136",
       "noPose": true,
-      "original": "https://deeps-touch.github.io/longtail-tit/swap/",
+      "original": "https://deeps-touch.github.io/splat-atlas/docs/hoyo274.html",
       "src": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo274.glb",
       "srcBytes": 16788924,
       "sun": 1.28,
@@ -10527,8 +11007,6 @@
       ],
       "lite": "https://deeps-touch.github.io/longtail-tit/viewer/files/hoyo274_lite.glb",
       "liteBytes": 4619544,
-      "preferred": true,
-      "recommended": "锁舌内退",
       "detachable": true
     },
     {
