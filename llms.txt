@@ -1,3 +1,9 @@
+## 河妖 v2.7.4 锁舌内退 · 2027.01.01
+59 cm 基准版的锁舌向内退，中心处内退 0.20 mm，向两肩逐渐过渡到约 0.16 mm。两侧台阶的凸棱降低，下沿按原件轮廓重新拟合。锁舌宽度、厚度和伸出长度不变。实际间隙尚未确认，请先试印锁舌并与前脸试装。
+- [修订记录与试装要点](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/run-hoyo-backshell-v30.txt)
+- [新版与试件](https://deeps-touch.github.io/splat-atlas/docs/hoyo274.html) · [两版同机位对比](https://deeps-touch.github.io/longtail-tit/compare/?model=hoyo&a=v29&b=v30) · [打印工作台](https://deeps-touch.github.io/longtail-tit/print/?series=v12&part=back&origin=v30)
+- 上一版为河妖 v2.7.3。灼凉、河灼版和灼河版保持各自版本。
+
 ## 河妖 v2.7.3 锁舌双阶 · 2027.01.01
 锁舌左右增加窄台面和第二道转折，重做台阶下沿，外端渐收。微调舌顶弧线，修整方台旁两个通风孔的孔缘。保留直立侧壁、其余 67 孔、字牌和四槽锁座。需试印确认。
 - [修订记录与试装要点](https://deeps-touch.github.io/splat-atlas/records/hoyo-backshell/run-hoyo-backshell-v29.txt)

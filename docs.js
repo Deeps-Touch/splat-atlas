@@ -1,8 +1,8 @@
 import {installPlateCompare} from './plate.js?v=57';
 import {projects as originalProjects} from './records/index.js?v=179r1';
 const projects=originalProjects.map(p=>p.id!=='hoyo-backshell'||p.works.some(w=>w.id==='hoyo-backshell-v28')?p:{...p,
- works:[{id:'hoyo-backshell-v29',prompt:'run-hoyo-backshell-v29',label:'v2.7.3 锁舌双阶'},{id:'hoyo-backshell-v28',prompt:'run-hoyo-backshell-v28',label:'v2.7.2 锁舌直边'},...p.works],
- docs:[{id:'run-hoyo-backshell-v29',title:'河妖 v2.7.3 · 锁舌双阶',source:'2027.01.01',note:'台阶近看与试装',kind:'prompt',chars:664,file:'records/hoyo-backshell/run-hoyo-backshell-v29.txt',name:'河妖_v2.7.3_锁舌双阶.txt'},{id:'run-hoyo-backshell-v28',title:'河妖 v2.7.2 · 锁舌直边',source:'2027.01.01',note:'锁舌、舌根与锁座试装',kind:'prompt',chars:771,file:'records/hoyo-backshell/run-hoyo-backshell-v28.txt',name:'河妖_v2.7.2_锁舌直边.txt'},...p.docs]});
+ works:[{id:'hoyo-backshell-v30',prompt:'run-hoyo-backshell-v30',label:'v2.7.4 锁舌内退'},{id:'hoyo-backshell-v29',prompt:'run-hoyo-backshell-v29',label:'v2.7.3 锁舌双阶'},{id:'hoyo-backshell-v28',prompt:'run-hoyo-backshell-v28',label:'v2.7.2 锁舌直边'},...p.works],
+ docs:[{id:'run-hoyo-backshell-v30',title:'河妖 v2.7.4 · 锁舌内退',source:'2027.01.01',note:'锁舌位置与台阶贴合',kind:'prompt',chars:704,file:'records/hoyo-backshell/run-hoyo-backshell-v30.txt',name:'河妖_v2.7.4_锁舌内退.txt'},{id:'run-hoyo-backshell-v29',title:'河妖 v2.7.3 · 锁舌双阶',source:'2027.01.01',note:'台阶近看与试装',kind:'prompt',chars:664,file:'records/hoyo-backshell/run-hoyo-backshell-v29.txt',name:'河妖_v2.7.3_锁舌双阶.txt'},{id:'run-hoyo-backshell-v28',title:'河妖 v2.7.2 · 锁舌直边',source:'2027.01.01',note:'锁舌、舌根与锁座试装',kind:'prompt',chars:771,file:'records/hoyo-backshell/run-hoyo-backshell-v28.txt',name:'河妖_v2.7.2_锁舌直边.txt'},...p.docs]});
 
 const groups=[
   ['prompt','版本提示词','file-text'],
@@ -40,6 +40,7 @@ export function filesFor(item,{icon,esc}){
   const label=current?'工作报告与工程资料':project.docs.some(d=>d.kind==='chat')?'工程对话与历史资料':'版本提示词与制作记录';
   const more='<a class="record-more" href="'+page(work,current?project.docs.find(d=>d.id===(project.id==='zhuoliang-backshell'?(item.id==='zhuoliang-backshell-v10c'?'zl-opt2':doc.id==='zl-fair-brief'?'zl-fair':doc.id==='zl-rib-brief'?'zl-rib':'zl-report'):'hoyo-report')):undefined)+'">'+icon('book-open')+'<span>'+label+'</span></a>';
   const direct='<a class="record-download" href="'+esc(doc.file)+'" download="'+esc(doc.name)+'">'+icon('file-down')+'<span>本版提示词 · TXT</span></a>';
+  if(item.id==='hoyo-backshell-v30')return {more:'<a class="record-more" href="docs/hoyo274.html">'+icon('book-open')+'<span>锁舌图文说明与试件</span></a>'+more,direct};
   if(item.id==='hoyo-backshell-v29')return {more:'<a class="record-more" href="docs/hoyo273.html">'+icon('book-open')+'<span>台阶图文说明与试件</span></a>'+more,direct};
   if(item.id==='hoyo-backshell-v28')return {more:'<a class="record-more" href="docs/hoyo272.html">'+icon('book-open')+'<span>锁舌图文说明与试件</span></a>'+more,direct};
   if(['zhuoliang-backshell-v17','hoyo-backshell-v27'].includes(item.id))return {more:'<a class="record-more" href="docs/review179.html">'+icon('book-open')+'<span>双壳修订手册</span></a>'+more,direct};
